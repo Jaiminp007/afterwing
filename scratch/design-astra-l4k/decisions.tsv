@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-11-29T19:43:43Z	design	Test a dense reversal law and a raw pair-likelihood competitor	The exact state space can be huge even if the action only needs a few posterior moments	protocol.md	tuning locked, holdout untouched
+2026-11-29T19:44:16Z	freeze	Lock the tuning winners unchanged, including the contextual depth-1 predictor	The strong depth-1 control invalidates headroom for the wrapped L2; the oracle screen and conditional measurement remain informative	hold.json	one held-out batch launched
+2026-11-29T19:44:29Z	conditional	Run the prelocked META3 and two matched shams once on the same held-out seeds	The oracle passed the positive-d4 trigger against the locked flat posterior	learned.json	conditional batch launched
+2026-11-29T19:47:18Z	verdict	Stop without practice or final	The learned gradient equals a raw-data likelihood gradient and a stronger flat learner wins on every held-out world	analysis.json	L4 not shown

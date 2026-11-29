@@ -1,0 +1,181 @@
+{
+  "seeds": [
+    954017,
+    954018,
+    954019,
+    954020,
+    954021,
+    954022,
+    954023,
+    954024,
+    954025,
+    954026,
+    954027,
+    954028,
+    954029,
+    954030,
+    954031,
+    954032
+  ],
+  "specs": [
+    {
+      "kind": "direct",
+      "name": "direct_1",
+      "rate": 0.2
+    },
+    {
+      "kind": "l2",
+      "name": "l2_1",
+      "bias": -1.3
+    },
+    {
+      "kind": "share",
+      "name": "share_5",
+      "n": 48,
+      "share": 0.12
+    },
+    {
+      "kind": "joint",
+      "name": "joint_0",
+      "n": 12,
+      "share": 0
+    },
+    {
+      "kind": "pairs",
+      "name": "pairs_2",
+      "rate": 0.3
+    },
+    {
+      "kind": "cavity",
+      "name": "cavity_1",
+      "rate": 1
+    },
+    {
+      "kind": "marginal",
+      "name": "marginal_2",
+      "rate": 0.25
+    },
+    {
+      "kind": "recursive",
+      "name": "recursive_2",
+      "rate": 0.25
+    },
+    {
+      "kind": "evo",
+      "name": "evo_0",
+      "mutation": 0
+    },
+    {
+      "name": "ORACLE3",
+      "kind": "oracle"
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_0",
+      "index": 0
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_1",
+      "index": 1
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_2",
+      "index": 2
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_3",
+      "index": 3
+    }
+  ],
+  "hash": {
+    "arms.mjs": "3606f312d9cd9bc1fd1149267e494c142dcdb273459bf22c290b23d34f8dda32",
+    "world.mjs": "447df800ebb263651896b54725d408c3d0dbd9f3eef264a8d5a112b4f6c8be50",
+    "screen.mjs": "2384f99ac1518d06dad7894882f1dd68f4bca913a69256eba465b9a7870cd99f",
+    "protocol.md": "a6311661c6aed2ceb1906af1b96832a1c9a9c2925ce40e3a996a7d325d89b754"
+  },
+  "wins": {
+    "fixed": {
+      "kind": "direct",
+      "name": "direct_1",
+      "rate": 0.2
+    },
+    "bases": {
+      "kind": "l2",
+      "name": "l2_1",
+      "bias": -1.3
+    },
+    "shares": {
+      "kind": "share",
+      "name": "share_5",
+      "n": 48,
+      "share": 0.12
+    },
+    "joint": {
+      "kind": "joint",
+      "name": "joint_0",
+      "n": 12,
+      "share": 0
+    },
+    "pairs": {
+      "kind": "pairs",
+      "name": "pairs_2",
+      "rate": 0.3
+    },
+    "cavity": {
+      "kind": "cavity",
+      "name": "cavity_1",
+      "rate": 1
+    },
+    "marginal": {
+      "kind": "marginal",
+      "name": "marginal_2",
+      "rate": 0.25
+    },
+    "recursive": {
+      "kind": "recursive",
+      "name": "recursive_2",
+      "rate": 0.25
+    },
+    "evos": {
+      "kind": "evo",
+      "name": "evo_0",
+      "mutation": 0
+    },
+    "metas": {
+      "kind": "meta",
+      "name": "meta_2",
+      "rate": 0.25
+    },
+    "F": {
+      "kind": "cavity",
+      "name": "cavity_1",
+      "rate": 1
+    }
+  },
+  "conditional": [
+    {
+      "kind": "meta",
+      "name": "meta_2",
+      "rate": 0.25
+    },
+    {
+      "name": "NOWRITE",
+      "kind": "nowrite",
+      "rate": 0.25
+    },
+    {
+      "name": "SHAM",
+      "kind": "sham",
+      "rate": 0.25
+    }
+  ],
+  "mate": {
+    "kind": "marginal",
+    "name": "marginal_2",
+    "rate": 0.25
+  },
+  "lockedAt": "2026-11-29T19:44:16.217Z"
+}

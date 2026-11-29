@@ -1,0 +1,322 @@
+{
+  "seeds": [
+    954001,
+    954002,
+    954003,
+    954004,
+    954005,
+    954006,
+    954007,
+    954008,
+    954009,
+    954010,
+    954011,
+    954012,
+    954013,
+    954014,
+    954015,
+    954016
+  ],
+  "specs": [
+    {
+      "kind": "local",
+      "name": "local_0",
+      "carry": false,
+      "rate": 0.15
+    },
+    {
+      "kind": "local",
+      "name": "local_1",
+      "carry": false,
+      "rate": 0.45
+    },
+    {
+      "kind": "local",
+      "name": "local_2",
+      "carry": false,
+      "rate": 0.8
+    },
+    {
+      "kind": "local",
+      "name": "local_3",
+      "carry": false,
+      "rate": 1
+    },
+    {
+      "kind": "local",
+      "name": "local_4",
+      "carry": true,
+      "rate": 0.15
+    },
+    {
+      "kind": "local",
+      "name": "local_5",
+      "carry": true,
+      "rate": 0.45
+    },
+    {
+      "kind": "local",
+      "name": "local_6",
+      "carry": true,
+      "rate": 0.8
+    },
+    {
+      "kind": "local",
+      "name": "local_7",
+      "carry": true,
+      "rate": 1
+    },
+    {
+      "kind": "direct",
+      "name": "direct_0",
+      "rate": 0.05
+    },
+    {
+      "kind": "direct",
+      "name": "direct_1",
+      "rate": 0.2
+    },
+    {
+      "kind": "direct",
+      "name": "direct_2",
+      "rate": 0.5
+    },
+    {
+      "kind": "direct",
+      "name": "direct_3",
+      "rate": 1
+    },
+    {
+      "kind": "l2",
+      "name": "l2_0",
+      "bias": -3
+    },
+    {
+      "kind": "l2",
+      "name": "l2_1",
+      "bias": -1.3
+    },
+    {
+      "kind": "l2",
+      "name": "l2_2",
+      "bias": -0.45
+    },
+    {
+      "kind": "l2",
+      "name": "l2_3",
+      "axis": 0,
+      "scale": 0.25
+    },
+    {
+      "kind": "l2",
+      "name": "l2_4",
+      "axis": 1,
+      "scale": 0.25
+    },
+    {
+      "kind": "l2",
+      "name": "l2_5",
+      "axis": 2,
+      "scale": 0.25
+    },
+    {
+      "kind": "l2",
+      "name": "l2_6",
+      "axis": 0,
+      "scale": 1
+    },
+    {
+      "kind": "l2",
+      "name": "l2_7",
+      "axis": 1,
+      "scale": 1
+    },
+    {
+      "kind": "l2",
+      "name": "l2_8",
+      "axis": 2,
+      "scale": 1
+    },
+    {
+      "kind": "share",
+      "name": "share_0",
+      "n": 12,
+      "share": 0
+    },
+    {
+      "kind": "share",
+      "name": "share_1",
+      "n": 12,
+      "share": 0.015
+    },
+    {
+      "kind": "share",
+      "name": "share_2",
+      "n": 12,
+      "share": 0.12
+    },
+    {
+      "kind": "share",
+      "name": "share_3",
+      "n": 48,
+      "share": 0
+    },
+    {
+      "kind": "share",
+      "name": "share_4",
+      "n": 48,
+      "share": 0.015
+    },
+    {
+      "kind": "share",
+      "name": "share_5",
+      "n": 48,
+      "share": 0.12
+    },
+    {
+      "kind": "joint",
+      "name": "joint_0",
+      "n": 12,
+      "share": 0
+    },
+    {
+      "kind": "joint",
+      "name": "joint_1",
+      "n": 12,
+      "share": 0.015
+    },
+    {
+      "kind": "joint",
+      "name": "joint_2",
+      "n": 48,
+      "share": 0
+    },
+    {
+      "kind": "joint",
+      "name": "joint_3",
+      "n": 48,
+      "share": 0.015
+    },
+    {
+      "kind": "pairs",
+      "name": "pairs_0",
+      "rate": 0.025
+    },
+    {
+      "kind": "pairs",
+      "name": "pairs_1",
+      "rate": 0.09
+    },
+    {
+      "kind": "pairs",
+      "name": "pairs_2",
+      "rate": 0.3
+    },
+    {
+      "kind": "cavity",
+      "name": "cavity_0",
+      "rate": 0.5
+    },
+    {
+      "kind": "cavity",
+      "name": "cavity_1",
+      "rate": 1
+    },
+    {
+      "kind": "cavity",
+      "name": "cavity_2",
+      "rate": 1.5
+    },
+    {
+      "kind": "marginal",
+      "name": "marginal_0",
+      "rate": 0.025
+    },
+    {
+      "kind": "marginal",
+      "name": "marginal_1",
+      "rate": 0.09
+    },
+    {
+      "kind": "marginal",
+      "name": "marginal_2",
+      "rate": 0.25
+    },
+    {
+      "kind": "recursive",
+      "name": "recursive_0",
+      "rate": 0.025
+    },
+    {
+      "kind": "recursive",
+      "name": "recursive_1",
+      "rate": 0.09
+    },
+    {
+      "kind": "recursive",
+      "name": "recursive_2",
+      "rate": 0.25
+    },
+    {
+      "kind": "evo",
+      "name": "evo_0",
+      "mutation": 0
+    },
+    {
+      "kind": "evo",
+      "name": "evo_1",
+      "mutation": 0.04
+    },
+    {
+      "kind": "evo",
+      "name": "evo_2",
+      "mutation": 0.18
+    },
+    {
+      "kind": "meta",
+      "name": "meta_0",
+      "rate": 0.025
+    },
+    {
+      "kind": "meta",
+      "name": "meta_1",
+      "rate": 0.09
+    },
+    {
+      "kind": "meta",
+      "name": "meta_2",
+      "rate": 0.25
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_0",
+      "index": 0
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_1",
+      "index": 1
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_2",
+      "index": 2
+    },
+    {
+      "kind": "hindsight",
+      "name": "hindsight_3",
+      "index": 3
+    },
+    {
+      "name": "ORACLE3",
+      "kind": "oracle"
+    }
+  ],
+  "hash": {
+    "arms.mjs": "3606f312d9cd9bc1fd1149267e494c142dcdb273459bf22c290b23d34f8dda32",
+    "world.mjs": "447df800ebb263651896b54725d408c3d0dbd9f3eef264a8d5a112b4f6c8be50",
+    "screen.mjs": "2384f99ac1518d06dad7894882f1dd68f4bca913a69256eba465b9a7870cd99f",
+    "protocol.md": "a6311661c6aed2ceb1906af1b96832a1c9a9c2925ce40e3a996a7d325d89b754"
+  },
+  "lockedAt": "2026-11-29T19:43:43.751Z"
+}

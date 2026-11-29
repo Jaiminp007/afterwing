@@ -1,0 +1,44 @@
+{
+  "seeds": [
+    954017,
+    954018,
+    954019,
+    954020,
+    954021,
+    954022,
+    954023,
+    954024,
+    954025,
+    954026,
+    954027,
+    954028,
+    954029,
+    954030,
+    954031,
+    954032
+  ],
+  "specs": [
+    {
+      "kind": "meta",
+      "name": "meta_2",
+      "rate": 0.25
+    },
+    {
+      "name": "NOWRITE",
+      "kind": "nowrite",
+      "rate": 0.25
+    },
+    {
+      "name": "SHAM",
+      "kind": "sham",
+      "rate": 0.25
+    }
+  ],
+  "hash": {
+    "arms.mjs": "3606f312d9cd9bc1fd1149267e494c142dcdb273459bf22c290b23d34f8dda32",
+    "world.mjs": "447df800ebb263651896b54725d408c3d0dbd9f3eef264a8d5a112b4f6c8be50",
+    "screen.mjs": "2384f99ac1518d06dad7894882f1dd68f4bca913a69256eba465b9a7870cd99f",
+    "protocol.md": "a6311661c6aed2ceb1906af1b96832a1c9a9c2925ce40e3a996a7d325d89b754"
+  },
+  "lockedAt": "2026-11-29T19:44:29.390Z"
+}
