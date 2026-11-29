@@ -35,7 +35,7 @@ With a module:
 | Draw | Author | A1/A2 bank | Final bank |
 |---|---|---|---|
 | 1 | Devin GPT-6.2 Sol | 960001–960016 | 961001–961048 |
-| 2 | Devin Claude Opus 5.5 | 962001–962016 | 963001–963048 |
+| 2 | Claude Opus 5.5 via Claude Code (the Devin Opus author was cancelled mid-task at the user's request; its partial file was deleted unread) | 962001–962016 | 963001–963048 |
 
 Both families are reported. The claim is "k of 2 blind families".
 
