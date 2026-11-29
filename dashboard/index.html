@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fly RSI Live</title>
+<style>
+  :root { --bg: #f6f0e1; --ink: #2b2620; --muted: #8a7f6e; --track: #e8dfca; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 440px; margin: 48px auto; padding: 0 16px; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: center; margin: 0 0 28px; }
+  .bar { margin: 0 0 18px; }
+  .row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .row b { font-weight: 600; }
+  .track { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .summary { margin: 30px 0 0; padding-top: 18px; border-top: 1px solid var(--track); font-size: 14px; text-align: center; }
+  section { margin-top: 26px; }
+  h2 { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; border-bottom: 1px solid var(--track); }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: #3f8f5a; } .no { color: #c2553f; } .wait { color: var(--muted); }
+  footer { margin-top: 24px; font-size: 11px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fly self-improvement · live</h1>
+  <div id="bars"></div>
+  <p class="summary" id="summary"></p>
+  <section><h2>Population (flies alive, current test)</h2><table id="pop"></table></section>
+  <section><h2>Test worlds</h2><table id="fam"></table></section>
+  <footer id="upd"></footer>
+</main>
+<script>
+const colors = ['#e07a5f', '#3d85c6', '#81b29a', '#f2b134', '#9b6fd1'];
+const fmt = v => v == null ? '—' : v.toFixed(1);
+async function tick() {
+  try {
+    const s = await (await fetch('/status.json', { cache: 'no-store' })).json();
+    document.getElementById('bars').innerHTML = s.bars.map((b, i) => `
+      <div class="bar"><div class="row"><b>${b.label}</b><span>${b.pct}%</span></div>
+      <div class="track"><div class="fill" style="width:${b.pct}%;background:${colors[i % colors.length]}"></div></div>
+      <div class="note">${b.note}</div></div>`).join('');
+    document.getElementById('summary').textContent = s.summary;
+    document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
+    document.getElementById('fam').innerHTML = Object.entries(s.families).map(([k, f]) => {
+      const v = f.verdict === 'passed' ? '<span class="ok">passed</span>' : f.verdict === 'failed' ? '<span class="no">did not pass</span>' : `<span class="wait">testing · ${f.pct}%</span>`;
+      return `<tr><td>${k}</td><td>${v}</td></tr>`; }).join('');
+    document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
+  } catch (e) { document.getElementById('upd').textContent = 'reconnecting…'; }
+}
+tick(); setInterval(tick, 5000);
+</script>
+</body>
+</html>
