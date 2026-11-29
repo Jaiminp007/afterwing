@@ -131,3 +131,10 @@ The bar and integrity rules are unchanged. The new constraint follows from phase
     - **(a) also fails:** the wrapped L2 is 1.62 below a contextual FIXED learner.
   - **Neon L4-K:** cancelled to save Devin credit (the user asked to limit usage).
   - **Principle (L4-K).** L2's realized performance is a function of the observations, so any signal L3 learns from can be computed directly by a flat learner within the same budget. Against a functionally defined "strongest same-information flat learner", META3 is itself a member of the flat class, and the gate cannot be won except by a budget asymmetry. This is the joint-state theorem, now with a constructive identity.
+- [x] **Fable ruling on the inlining argument (`scratch/judge-fable-inlining/ruling.md`, 2026-11-29): L4 as specified is not achievable in any world, by any design.**
+  - The conclusion stands, but step 2 of the proof was wrong: a component is a property of dataflow, not of source layout.
+  - No principled reading of the Class F exclusion removes the twin. Excluding by depth fails because depth belongs to a description, not a function.
+  - The blind-world-plus-library form, and its 5%, are **withdrawn**.
+  - Any measured pass could come only from an omitted comparator, and would be voided at review.
+  - **Report: L4 NOT SHOWN, bar unmoved.** Exploratory L4-K finding: the third level learns, +1.55 flies over its no-write and EVO-R arms (16/16).
+  - Any passable L4 needs a new gate authorized by the user. Only "less design or tuning effort" escapes the identity, and it is unassessed.
