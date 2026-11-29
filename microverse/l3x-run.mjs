@@ -19,13 +19,10 @@ if (!isMainThread) {
 } else {
   const [out, world, seedSpec, armSpec, ...kv] = process.argv.slice(2);
   if (!out || !world || !seedSpec || !armSpec) { console.error('usage: l3x-run.mjs out.json world.mjs seeds arms [k=v]'); process.exit(2); }
-  const files = ['microverse/l3x.mjs', 'microverse/l3x-run.mjs', 'microverse/l3x-score.mjs', world.replaceAll('\', '/')];
+  const files = ['microverse/l3x.mjs', 'microverse/l3x-run.mjs', 'microverse/l3x-score.mjs', world.split(String.fromCharCode(92)).join('/')];
   const preDirty = execSync(`git status --porcelain ${files.join(' ')}`).toString().trim();
   const untracked = files.filter(f => !execSync(`git ls-files -- ${f}`).toString().trim());
-  if (preDirty || untracked.length) { console.error('REFUSING: uncommitted code
-' + preDirty + '
-' + untracked.join('
-')); process.exit(3); }
+  if (preDirty || untracked.length) { console.error(['REFUSING: uncommitted code', preDirty, ...untracked].join(' | ')); process.exit(3); }
   const sha = Object.fromEntries(files.map(f => [f, createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 12)]));
   const seeds = seedSpec.split(',').flatMap(r => { const [a, b = a] = r.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
   const extra = Object.fromEntries(kv.map(s => { const [k, v] = s.split('='); return [k, Number.isNaN(+v) ? v : +v]; }));
