@@ -138,3 +138,21 @@ The bar and integrity rules are unchanged. The new constraint follows from phase
   - Any measured pass could come only from an omitted comparator, and would be voided at review.
   - **Report: L4 NOT SHOWN, bar unmoved.** Exploratory L4-K finding: the third level learns, +1.55 flies over its no-write and EVO-R arms (16/16).
   - Any passable L4 needs a new gate authorized by the user. Only "less design or tuning effort" escapes the identity, and it is unassessed.
+- [x] **L4-S (self-tuning, a new labeled gate; the user delegated the choice).** Defaults were frozen before any run (`scratch/l4s-defaults.md`). **Feasibility screen: NO-GO** (16 exposed seeds, 4 per blind family; `results/l4s/screen-*.ndjson`).
+
+  | Arm | Flies |
+  |---|---|
+  | FIXED_DEF | 84.27 |
+  | L2_DEF | 81.37 (L2 gain −2.91) |
+  | META3P | 84.12 (+2.75 over L2) |
+  | EVOR | 83.71 |
+  | SHAREADQ | 83.62 |
+  | SHAREKF | 83.27 |
+  | SHAM randsign | 82.91 |
+  | SHAM no-write | 81.37 |
+
+  - With a negative L2 gain the 1.5× inequality holds only trivially, and is not claimed.
+  - META3's margins over EVOR and the flat mixtures are about 0.4–0.5 flies.
+  - The defaults may not be retuned after the screen. Not registered, no final.
+  - Finding: META3 repairs a harmful default L2 (+2.75 flies), but no more than evolution or a flat mixture does.
+- **L4 closed NOT SHOWN.** No honest route remains under the original gate (Fable inlining ruling), and the one new gate tried fails its own pre-declared screen. Further gate redefinitions would amount to searching over definitions. Final bank 938001–938048 never used.
