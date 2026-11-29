@@ -1,11 +1,57 @@
 {
  "bars": [
-  { "label": "Overall progress", "pct": 5, "note": "designing the new world" },
-  { "label": "Keeps getting better, faster", "pct": 0, "note": "not tested yet" },
-  { "label": "Builds a lasting world", "pct": 0, "note": "not tested yet" },
-  { "label": "Proven necessary (controls)", "pct": 0, "note": "not tested yet" },
-  { "label": "Current run", "pct": 0, "note": "idle" }
+  {
+   "label": "Overall progress",
+   "pct": 5,
+   "note": "designing the new world"
+  },
+  {
+   "label": "Keeps getting better, faster",
+   "pct": 0,
+   "note": "not tested yet"
+  },
+  {
+   "label": "Builds a lasting world",
+   "pct": 0,
+   "note": "not tested yet"
+  },
+  {
+   "label": "Proven necessary (controls)",
+   "pct": 0,
+   "note": "not tested yet"
+  },
+  {
+   "label": "Current run",
+   "pct": 0,
+   "note": "idle"
+  }
  ],
  "popTitle": "The planet (first exploration run)",
- "population": { "Highest structure built": null, "Total structures": null, "Flies alive": null }
+ "population": {
+  "Highest structure built": null,
+  "Total structures": null,
+  "Flies alive": null
+ },
+ "achieved": [
+  {
+   "title": "L2: learning to learn",
+   "line": "Flies that tune their own learning beat flies with fixed learning."
+  },
+  {
+   "title": "L3: improving the improver",
+   "line": "An inherited sense of where to search beats fixed, evolved and fake versions, in its own world and 1 of 3 outside worlds."
+  },
+  {
+   "title": "L4 at the L3 standard",
+   "line": "A third level that improves the second gave 2.58\u00d7 the gain, but only in the world it was built for."
+  },
+  {
+   "title": "Strict L4",
+   "line": "Proven impossible as originally defined: a hierarchy is itself a flat learner."
+  },
+  {
+   "title": "Next: the planet",
+   "line": "Flies that keep getting better, build a lasting world, and need both to do it."
+  }
+ ]
 }
