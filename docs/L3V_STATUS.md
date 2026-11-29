@@ -167,3 +167,4 @@ The bar and integrity rules are unchanged. The new constraint follows from phase
 
 ## Generality goal (2026-11-29)
 - [x] L4-X registered and frozen before any world exists (`scratch/l4x-reg.md`). Blind authors: L4-X draws 1 (Sol) and 2 (Opus), and L3-X draw 3 (Astra+Sol). All 3 Devin calls are used.
+- [x] **Generality round done.** L4-X: 0 of 2 blind families (both fail at stage B). L3-X: 1 of 3 (draw 3 fails at B). Ladder state updated in FLY_RSI_LOG.md.

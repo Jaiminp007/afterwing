@@ -1,1 +1,1 @@
-Running the practice test in the second outside-written world: does the learner that improves how another learner learns beat it by enough? (the first world said no)
+Done: tested both learners in outside-written worlds. The lower level (L3) held in 1 of 3; the top level (L4) held only in the world it was built for.

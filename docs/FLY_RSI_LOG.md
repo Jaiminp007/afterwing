@@ -556,3 +556,33 @@ Output: `results/l4d/FINAL-gate.txt`.
 | L3 | shown in the constructed L3-V world, and in 1 of 2 blind-drawn families (L3-X draw 2) |
 | L4 at the L3 standard | **shown** (L4-D2) |
 | Strict L4 | not achievable as specified |
+
+
+## Generality round (2026-11-29): L4 at the L3 standard is shown in 0 of 2 blind families; L3 is shown in 1 of 3
+
+The protocols were frozen before any world existed: L4-X (`scratch/l4x-reg.md`) and L3-X (`scratch/l3x-reg.md`). Every world was written by a third party who never saw the learner.
+
+**L4-X.** The frozen L4-D2 learner and gate were run in two blind linear-feature families.
+
+| Family | Author | Stage A locks | Stage B (48 practice seeds) | Verdict |
+|---|---|---|---|---|
+| draw 1, `l4x-world-1.mjs` (patch shifts, seasons, succession) | Devin GPT-6.2 Sol | FIXED .03 81.38; L2BEST = AUTO .1 82.40; META3 82.29 | FIXED 83.74, L2BEST 84.66, META3 84.76; ratio 1.12×; d₄ −0.70 (19/48) | **fails at B**; no final; bank 961001–961048 unused |
+| draw 2, `l4x-world-2.mjs` (drift, switch, seasonal, rotate, sparse-flip, core-mix) | Claude Opus 5.5 via Claude Code (replaced a Devin Opus author cancelled at the user's request) | FIXED .03 89.95; L2BEST = COVDW .005 93.57; META3 93.41 | FIXED 89.37, L2BEST 93.02, META3 91.87; ratio 0.68×; d₄ −5.96 (13/48) | **fails at B**; no final; bank 963001–963048 unused |
+
+In both blind families, META3 roughly ties or slightly beats plain Autostep: +0.11 flies in draw 1 and +0.30 in draw 2. It does not beat the best same-channel L2 by the 1.5× margin. In draw 2, a matrix-preconditioned L2 (COVDW) outperformed META3 outright. **The L4-D2 pass does not generalize to these blind families.** It holds only in the world it was designed for.
+
+**L3-X draw 3** (`l3x-world-3.mjs`, Devin Astra+Sol: seasonal mixtures and pair turnover):
+- **Stage A:** FIXED_U 52.77, EVO-R SV25 56.79.
+- **Stage B** (`results/l3x/d3-B-gates.json`): the positive margins pass (META − EVO-R +1.28, − SHAM +3.93, − FIXED +4.23, all p < .01), but d = +2.35 has p .011 and f wins 24/48 against the 33 required.
+- **Verdict:** **fails at B**; no final; bank 965001–965048 unused.
+
+## Ladder state (2026-11-29, after the generality round)
+
+| Level | Status |
+|---|---|
+| L2 | shown |
+| L3 | shown in its constructed world (L3-V) and in **1 of 3** blind-drawn families (L3-X draw 2). Two blind families failed at stage B, both with positive margins. |
+| L4 at the L3 standard | shown **only in its constructed world** (L4-D2: final 2.58×, with caveats); **0 of 2** blind families |
+| Strict L4 | not achievable as specified (inlining argument) |
+
+**Honest reading.** Bounded self-improvement is real but narrow here. L3's inherited search prior transfers to some outside worlds, not most. L4's frame-learning gain is specific to the world it was designed in. A strong flat or matrix L2 matches it elsewhere. Devin calls used this round: 2 (Sol, Astra+Sol). The Devin Opus call was cancelled.
