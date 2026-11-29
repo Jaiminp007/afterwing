@@ -1,0 +1,131 @@
+{
+ "arms": [
+  {
+   "name": "M3_12_5",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "inheritQ": true,
+   "l3": "learn",
+   "l3Rule": "du_both",
+   "eta3": 0.12,
+   "s2Min": 1.5,
+   "qHalf": 5
+  },
+  {
+   "name": "M3_18_8",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "inheritQ": true,
+   "l3": "learn",
+   "l3Rule": "du_both",
+   "eta3": 0.18,
+   "s2Min": 1.5,
+   "qHalf": 8
+  },
+  {
+   "name": "M3_24_10",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "inheritQ": true,
+   "l3": "learn",
+   "l3Rule": "du_both",
+   "eta3": 0.24,
+   "s2Min": 1.5,
+   "qHalf": 10
+  },
+  {
+   "name": "EVO_E0",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0
+  },
+  {
+   "name": "EVO_J0.1",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0.1,
+   "nRot": 4,
+   "angScale": 0.4
+  },
+  {
+   "name": "EVO_J0.25",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0.25,
+   "nRot": 4,
+   "angScale": 0.4
+  },
+  {
+   "name": "EVO_J0.5",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0.5,
+   "nRot": 4,
+   "angScale": 0.4
+  },
+  {
+   "name": "EVO_SV0",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0,
+   "standing": true,
+   "nRot": 4,
+   "angScale": 0.4
+  },
+  {
+   "name": "EVO_SV0.25",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0.25,
+   "standing": true,
+   "nRot": 4,
+   "angScale": 0.4
+  },
+  {
+   "name": "EVO_SV0.5",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0.5,
+   "standing": true,
+   "nRot": 4,
+   "angScale": 0.4
+  }
+ ]
+}
