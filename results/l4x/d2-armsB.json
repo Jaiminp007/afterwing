@@ -1,0 +1,93 @@
+{
+ "arms": [
+  {
+   "name": "FIXED",
+   "kind": "fixed",
+   "alpha": 0.03,
+   "cls": "fixed"
+  },
+  {
+   "name": "L2BEST",
+   "kind": "cov_dw",
+   "a0": 0.01,
+   "a1": 0.25,
+   "rho": 0.005,
+   "slowRho": 0.005,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "cov"
+  },
+  {
+   "name": "AUTO",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "auto"
+  },
+  {
+   "name": "META3",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "inheritQ": true,
+   "l3": "learn",
+   "l3Rule": "du_both",
+   "eta3": 0.12,
+   "s2Min": 1.5,
+   "qHalf": 5
+  },
+  {
+   "name": "SHAM_SIGN",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "inheritQ": true,
+   "l3": "shamwalk",
+   "l3Rule": "du_both",
+   "eta3": 0.12,
+   "s2Min": 1.5,
+   "qHalf": 5
+  },
+  {
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0,
+   "standing": true,
+   "name": "SHAM_FRAME"
+  },
+  {
+   "name": "EVOR",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "l3": "evor",
+   "pm": 0
+  },
+  {
+   "name": "RESET",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "usesQ": true,
+   "inheritL2": true,
+   "inheritQ": false,
+   "l3": "reset",
+   "l3Rule": "du_both",
+   "eta3": 0.12,
+   "s2Min": 1.5,
+   "qHalf": 5
+  }
+ ]
+}
