@@ -1,0 +1,78 @@
+{
+ "stage": "A2",
+ "source": "results/l4d/A1.ndjson",
+ "head": "2eb9eaab9f0f40fb8e0e40dd00412e28b79d7a58",
+ "sha": {
+  "microverse/l4d.mjs": "720db9dfd0b0",
+  "microverse/l4d-run.mjs": "ef4b1da8c024",
+  "microverse/l4d-score.mjs": "41470dc66820",
+  "docs/paper/stats.mjs": "8e070d2c6382",
+  "results/l4d/armsA1.json": "ea25ffa6cecd"
+ },
+ "FIXED": {
+  "name": "FIX_0.05",
+  "kind": "fixed",
+  "alpha": 0.05,
+  "cls": "fixed"
+ },
+ "L2BEST": {
+  "name": "AUTO_0.18",
+  "kind": "l2",
+  "l2": "autostep",
+  "mu": 0.18,
+  "inheritL2": true,
+  "cls": "l2",
+  "fam": "auto"
+ },
+ "AUTO": {
+  "name": "AUTO_0.18",
+  "kind": "l2",
+  "l2": "autostep",
+  "mu": 0.18,
+  "inheritL2": true,
+  "cls": "l2",
+  "fam": "auto"
+ },
+ "means": {
+  "FIXED": 88.660625,
+  "L2BEST": 89.96375,
+  "AUTO": 89.96375
+ },
+ "source2": "results/l4d/A2.ndjson",
+ "head2": "47b9a8284cab17527cf1ae8c4597ebd73c0dd287",
+ "sha2": {
+  "microverse/l4d.mjs": "720db9dfd0b0",
+  "microverse/l4d-run.mjs": "ef4b1da8c024",
+  "microverse/l4d-score.mjs": "41470dc66820",
+  "docs/paper/stats.mjs": "8e070d2c6382",
+  "results/l4d/armsA2.json": "e943a1eda06f"
+ },
+ "META3": {
+  "name": "M3_18_8",
+  "kind": "l2",
+  "l2": "autostep",
+  "mu": 0.18,
+  "usesQ": true,
+  "inheritL2": true,
+  "inheritQ": true,
+  "l3": "learn",
+  "l3Rule": "du_both",
+  "eta3": 0.18,
+  "s2Min": 1.5,
+  "qHalf": 8
+ },
+ "EVOR": {
+  "name": "EVO_E0",
+  "kind": "l2",
+  "l2": "autostep",
+  "mu": 0.18,
+  "usesQ": true,
+  "inheritL2": true,
+  "l3": "evor",
+  "pm": 0
+ },
+ "means2": {
+  "META3": 92.025,
+  "EVOR": 89.96375
+ }
+}
