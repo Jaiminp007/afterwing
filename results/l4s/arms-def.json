@@ -1,0 +1,107 @@
+{
+ "arms": [
+  {
+   "kind": "kalRW",
+   "q": 0.001,
+   "R": 1,
+   "name": "FIXED_DEF"
+  },
+  {
+   "kind": "kalADQ",
+   "rho": 0.01,
+   "q0": 0.001,
+   "R": 1,
+   "inheritL2": true,
+   "name": "L2_DEF"
+  },
+  {
+   "kind": "l3",
+   "name": "META3P_DEF",
+   "base": {
+    "kind": "kalADQ",
+    "rho": 0.01,
+    "q0": 0.001,
+    "R": 1,
+    "inheritL2": true,
+    "name": "L2_DEF"
+   },
+   "l3": "pair",
+   "n": 16,
+   "tau": 50,
+   "c": 0.5,
+   "eta": 0.1
+  },
+  {
+   "kind": "l3",
+   "name": "SHAM_NOWRITE",
+   "base": {
+    "kind": "kalADQ",
+    "rho": 0.01,
+    "q0": 0.001,
+    "R": 1,
+    "inheritL2": true,
+    "name": "L2_DEF"
+   },
+   "l3": "pair_nowrite",
+   "n": 16,
+   "tau": 50,
+   "c": 0.5,
+   "eta": 0.1
+  },
+  {
+   "kind": "l3",
+   "name": "SHAM_RANDSIGN",
+   "base": {
+    "kind": "kalADQ",
+    "rho": 0.01,
+    "q0": 0.001,
+    "R": 1,
+    "inheritL2": true,
+    "name": "L2_DEF"
+   },
+   "l3": "pair_randsign",
+   "n": 16,
+   "tau": 50,
+   "c": 0.5,
+   "eta": 0.1
+  },
+  {
+   "kind": "l3",
+   "l3": "evo",
+   "name": "EVOR_DEF",
+   "base": {
+    "kind": "kalADQ",
+    "rho": 0.01,
+    "q0": 0.001,
+    "R": 1,
+    "inheritL2": true,
+    "name": "L2_DEF"
+   },
+   "pm": 0.1,
+   "sm": 0.25,
+   "standing": true,
+   "width": 3
+  },
+  {
+   "family": "SHAREKF",
+   "kind": "shareKF",
+   "name": "SHAREKF_DEF",
+   "adaptive": false,
+   "rate": 1,
+   "share": 0.03,
+   "R": 1
+  },
+  {
+   "family": "SHAREADQ",
+   "kind": "shareKF",
+   "name": "SHAREADQ_DEF",
+   "adaptive": true,
+   "rate": 1,
+   "share": 0.03,
+   "R": 1
+  }
+ ],
+ "extraModules": [
+  "microverse/l4h-classf.mjs"
+ ]
+}
