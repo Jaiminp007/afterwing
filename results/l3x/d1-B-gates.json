@@ -1,0 +1,206 @@
+{
+ "file": "results/l3x/d1-B.json",
+ "commit": "b7dfa0498c9a973e6454892c5d2a90dd2165d9ba",
+ "n": 48,
+ "lock": {
+  "stage": "A",
+  "seeds": [
+   956001,
+   956002,
+   956003,
+   956004,
+   956005,
+   956006,
+   956007,
+   956008,
+   956009,
+   956010,
+   956011,
+   956012,
+   956013,
+   956014,
+   956015,
+   956016
+  ],
+  "commit": "47b9a8284cab17527cf1ae8c4597ebd73c0dd287",
+  "fixed": "FIXED_DECK",
+  "evor": "EVOR:J25",
+  "means": {
+   "FIXED_DECK": 50.193125,
+   "FIXED_U": 50.084375,
+   "EVOR:J25": 51.0125,
+   "EVOR:SV25": 50.9,
+   "EVOR:L25": 50.785625,
+   "EVOR:L10": 50.5425,
+   "EVOR:J50": 50.513125,
+   "EVOR:L50": 50.336875,
+   "EVOR:E0": 50.084375,
+   "EVOR:J10": 49.565
+  }
+ },
+ "ratio": 1.893,
+ "skillRatio": 2.307,
+ "allGatesPass": false,
+ "gates": [
+  {
+   "name": "META - EVO-R",
+   "mean": 1.7415,
+   "ci95": [
+    0.832,
+    2.876
+   ],
+   "wins": "34/48",
+   "p": 0.00006807042396417273,
+   "bar": ">= 1, p < .01",
+   "pass": true
+  },
+  {
+   "name": "META - SHAM",
+   "mean": 1.8648,
+   "ci95": [
+    0.876,
+    2.977
+   ],
+   "wins": "37/48",
+   "p": 0.0002119814882135529,
+   "bar": ">= 1, p < .01",
+   "pass": true
+  },
+  {
+   "name": "META - FIXED (FIXED_DECK)",
+   "mean": 1.4135,
+   "ci95": [
+    0.416,
+    2.55
+   ],
+   "wins": "34/48",
+   "p": 0.004948585144934015,
+   "bar": ">= 1, p < .01",
+   "pass": true
+  },
+  {
+   "name": "d = (META-NOREV) - 1.5(FIXED-NOREV)",
+   "mean": 0.6217,
+   "ci95": [
+    -0.186,
+    1.45
+   ],
+   "wins": "29/48",
+   "p": 0.0743855532134674,
+   "bar": "> 0, p < .01",
+   "pass": false
+  },
+  {
+   "name": "f = d - (METAOFF-NOREV)",
+   "mean": 0.6217,
+   "ci95": [
+    -0.186,
+    1.45
+   ],
+   "wins": "29/48",
+   "p": 0.0743855532134674,
+   "bar": "> 0, p < .01",
+   "pass": false,
+   "signP": 0.0967063264309693,
+   "signBar": ">= 33/48"
+  },
+  {
+   "name": "FIXED - NOREV",
+   "mean": 1.5837,
+   "ci95": [
+    0.644,
+    2.693
+   ],
+   "wins": "33/48",
+   "p": 0.0005267461227518311,
+   "bar": "> 0, p < .01",
+   "pass": true
+  }
+ ],
+ "descriptive": {
+  "arms": {
+   "NOREV": {
+    "pop": 47.836,
+    "skill": 0,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "METAOFF": {
+    "pop": 47.836,
+    "skill": 0,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "META": {
+    "pop": 50.833,
+    "skill": 0.022,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "SHAM": {
+    "pop": 48.968,
+    "skill": 0.0088,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "FIXED_DECK": {
+    "pop": 49.42,
+    "skill": 0.0095,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "EVOR:J25": {
+    "pop": 49.092,
+    "skill": 0.0118,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "META_RESET": {
+    "pop": 48.956,
+    "skill": 0.0116,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "REUSE": {
+    "pop": 50.762,
+    "skill": 0.0205,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   }
+  },
+  "contrasts": {
+   "META - REUSE": {
+    "name": "META - REUSE",
+    "mean": 0.0712,
+    "ci95": [
+     -0.447,
+     0.603
+    ],
+    "wins": "25/48",
+    "p": 0.3970532661716497,
+    "bar": "> 0, p < .01",
+    "pass": false
+   },
+   "META - META_RESET": {
+    "name": "META - META_RESET",
+    "mean": 1.8773,
+    "ci95": [
+     0.888,
+     2.98
+    ],
+    "wins": "32/48",
+    "p": 0.00018905471949892672,
+    "bar": "> 0, p < .01",
+    "pass": true
+   }
+  }
+ }
+}

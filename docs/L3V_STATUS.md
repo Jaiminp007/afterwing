@@ -161,3 +161,4 @@ The bar and integrity rules are unchanged. The new constraint follows from phase
 - [x] **L4-D2** registered and frozen (`scratch/l4d-reg.md`). Pre-freeze review: Astra+Sol, about 90%, 3 fixes applied. Next: A1 on 955001–955016.
 - [x] **L3-X** registered and frozen (`scratch/l3x-reg.md`): `l3x.mjs` (L3-V plus a pluggable rule, bit-identical without a module, 13 fixtures), runner and scorer. Next: blind draws 1 (Neon) and 2 (Opus).
 - Devin calls used: 1 (the L4-D2 review).
+- [x] **L3-X done: L3 shown in blind family 2** (Opus): final 959001–959048 passes all gates, ratio 2.71×, d +3.09, p 7.8e-6. **Not shown in blind family 1** (Neon): stage B d p .074. Logged in FLY_RSI_LOG.md.

@@ -1,0 +1,206 @@
+{
+ "file": "results/l3x/d2-F.json",
+ "commit": "b7dfa0498c9a973e6454892c5d2a90dd2165d9ba",
+ "n": 48,
+ "lock": {
+  "stage": "A",
+  "seeds": [
+   957001,
+   957002,
+   957003,
+   957004,
+   957005,
+   957006,
+   957007,
+   957008,
+   957009,
+   957010,
+   957011,
+   957012,
+   957013,
+   957014,
+   957015,
+   957016
+  ],
+  "commit": "375bad4e28c024ae5552d73bb52909e6a1544b3f",
+  "fixed": "FIXED_U",
+  "evor": "EVOR:J50",
+  "means": {
+   "FIXED_U": 50.858125,
+   "FIXED_DECK": 50.695625,
+   "EVOR:J50": 52.98375,
+   "EVOR:SV25": 52.46875,
+   "EVOR:J10": 52.45125,
+   "EVOR:L50": 52.360625,
+   "EVOR:J25": 52.0825,
+   "EVOR:L25": 51.694375,
+   "EVOR:E0": 50.858125,
+   "EVOR:L10": 50.845
+  }
+ },
+ "ratio": 2.71,
+ "skillRatio": 2.522,
+ "allGatesPass": true,
+ "gates": [
+  {
+   "name": "META - EVO-R",
+   "mean": 1.4612,
+   "ci95": [
+    0.799,
+    2.148
+   ],
+   "wins": "34/48",
+   "p": 0.00006244386285203518,
+   "bar": ">= 1, p < .01",
+   "pass": true
+  },
+  {
+   "name": "META - SHAM",
+   "mean": 4.2556,
+   "ci95": [
+    2.543,
+    6.142
+   ],
+   "wins": "34/48",
+   "p": 0.0000015504999240079087,
+   "bar": ">= 1, p < .01",
+   "pass": true
+  },
+  {
+   "name": "META - FIXED (FIXED_U)",
+   "mean": 4.361,
+   "ci95": [
+    2.681,
+    6.232
+   ],
+   "wins": "37/48",
+   "p": 1.8188197614676938e-7,
+   "bar": ">= 1, p < .01",
+   "pass": true
+  },
+  {
+   "name": "d = (META-NOREV) - 1.5(FIXED-NOREV)",
+   "mean": 3.0861,
+   "ci95": [
+    1.787,
+    4.49
+   ],
+   "wins": "35/48",
+   "p": 0.00000783846456542392,
+   "bar": "> 0, p < .01",
+   "pass": true
+  },
+  {
+   "name": "f = d - (METAOFF-NOREV)",
+   "mean": 3.0861,
+   "ci95": [
+    1.787,
+    4.49
+   ],
+   "wins": "35/48",
+   "p": 0.00000783846456542392,
+   "bar": "> 0, p < .01",
+   "pass": true,
+   "signP": 0.0010440536669982258,
+   "signBar": ">= 33/48"
+  },
+  {
+   "name": "FIXED - NOREV",
+   "mean": 2.5498,
+   "ci95": [
+    1.27,
+    4.04
+   ],
+   "wins": "34/48",
+   "p": 0.00004855136750592237,
+   "bar": "> 0, p < .01",
+   "pass": true
+  }
+ ],
+ "descriptive": {
+  "arms": {
+   "NOREV": {
+    "pop": 48.179,
+    "skill": 0,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "METAOFF": {
+    "pop": 48.179,
+    "skill": 0,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "META": {
+    "pop": 55.09,
+    "skill": 0.048,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "SHAM": {
+    "pop": 50.834,
+    "skill": 0.0189,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "FIXED_U": {
+    "pop": 50.729,
+    "skill": 0.019,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "EVOR:J50": {
+    "pop": 53.628,
+    "skill": 0.0401,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "META_RESET": {
+    "pop": 51.26,
+    "skill": 0.0234,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   },
+   "REUSE": {
+    "pop": 54.856,
+    "skill": 0.0477,
+    "extinct": [],
+    "alphaShareOnS": 0,
+    "correctPerEvBite": 0
+   }
+  },
+  "contrasts": {
+   "META - REUSE": {
+    "name": "META - REUSE",
+    "mean": 0.2331,
+    "ci95": [
+     -0.367,
+     0.816
+    ],
+    "wins": "26/48",
+    "p": 0.22395330154029836,
+    "bar": "> 0, p < .01",
+    "pass": false
+   },
+   "META - META_RESET": {
+    "name": "META - META_RESET",
+    "mean": 3.8294,
+    "ci95": [
+     2.283,
+     5.517
+    ],
+    "wins": "35/48",
+    "p": 0.000001691541690718168,
+    "bar": "> 0, p < .01",
+    "pass": true
+   }
+  }
+ }
+}

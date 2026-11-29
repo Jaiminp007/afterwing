@@ -484,3 +484,29 @@ No L3 arm was run on any draw. The final bank 938001–938048 is unused.
 **Structural reading.** When L2 has headroom, the L3 object is a choice among L2 settings made by realized performance. A flat learner reproduces that choice within the same compute, by mixing the outputs of L2 copies at fixed settings (fixed-share) or by filtering over the joint state. L3 escapes only if the setting space is too large to mix and does not factorize. In that case, L3's own search from noisy realized performance suffers too. This is the joint-state theorem from phase 1, now measured with oracles.
 
 The Devin quota is exhausted, so no named advisor is available until it resets.
+
+
+## L3-X: L3 beyond its constructed world. **L3 SHOWN in 1 of 2 blind-drawn world families** (2026-11-29)
+
+The frozen L3-V learner (`microverse/l3x.mjs`, `l3v.mjs` verbatim with a pluggable food rule; bit-identical without a module, 13 fixtures) was run under L3-V's own unchanged gate and scorer. The world families were written by independent third parties who never saw the learner. The only scope given to them was that nutritiousness depends on time-varying interactions between pairs of odor bits. Registration: FLY_RSI_GOALS.md, section L3-X.
+
+| Family | Author | Stage A lock | Stage B (48 practice seeds) | Final |
+|---|---|---|---|---|
+| draw 2, `l3x-world-2.mjs` (seasonal, drift, punctuated, flipping, rotating, mixed) | Devin Claude Opus 5.5 | FIXED_U 50.86, EVO-R J50 52.98 | **all gates pass**, ratio 3.54× | **all gates pass** on 959001–959048 (run once) |
+| draw 1, `l3x-world-1.mjs` (punctuated-sparse, seasonal, core-periphery, drift, keystone, mosaic) | Devin Gemini 4 Neon | FIXED_DECK 50.19, EVO-R J25 51.01 | **fails** the d gate: +0.62, 29/48, p .074 (ratio 1.89×) | not run; bank 958001–958048 unused |
+
+**Draw 2 final** (`results/l3x/d2-F-gates.json`):
+
+| Gate | Result |
+|---|---|
+| Ratio | 2.71× |
+| d = (META − NOREV) − 1.5 (FIXED − NOREV) | +3.09 flies, 35/48, p 7.8e-6 |
+| f (factorial) | +3.09, 35/48 |
+| META − EVO-R | +1.46, 34/48, p 6.2e-5 |
+| META − SHAM | +4.26, 34/48, p 1.6e-6 |
+| META − FIXED | +4.36, 37/48, p 1.8e-7 |
+| FIXED − NOREV | +2.55, p 4.9e-5 |
+
+Descriptive means: META 55.09, REUSE 54.86, EVO-R 53.63, META_RESET 51.26, SHAM 50.83, FIXED 50.73, NOREV 48.18.
+
+**Claim.** L3, an inherited, experience-updated proposal prior beating fixed, mutation-only and sham search at the 1.5× bar, **is shown in one independently drawn, blind world family**. It is not shown in the other, where the margins were positive but d missed significance. So this is not "everywhere". It is one blind family out of two, beyond the world L3-V was built for. The L3-V caveat still applies: at depth 2, the necessity of the hierarchy is not tested. In family 2, REUSE (re-proposing cached validated masks) came within 0.23 flies of META, so much of the gain may come from remembering validated structure.
