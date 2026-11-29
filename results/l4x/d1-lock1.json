@@ -1,0 +1,42 @@
+{
+ "stage": "A1",
+ "source": "results/l4x/d1-A1.ndjson",
+ "head": "cd0823ff9352c39753731922b55b4bd36b60a0b2",
+ "sha": {
+  "microverse/l4x.mjs": "62623679c4db",
+  "microverse/l4x-run.mjs": "ab0f23d63b74",
+  "microverse/l4x-score.mjs": "bf5995a3ddc7",
+  "docs/paper/stats.mjs": "8e070d2c6382",
+  "results/l4x/armsA1.json": "ea25ffa6cecd",
+  "microverse/l4x-world-1.mjs": "6a8a1dcd2335"
+ },
+ "FIXED": {
+  "name": "FIX_0.03",
+  "kind": "fixed",
+  "alpha": 0.03,
+  "cls": "fixed"
+ },
+ "L2BEST": {
+  "name": "AUTO_0.1",
+  "kind": "l2",
+  "l2": "autostep",
+  "mu": 0.1,
+  "inheritL2": true,
+  "cls": "l2",
+  "fam": "auto"
+ },
+ "AUTO": {
+  "name": "AUTO_0.1",
+  "kind": "l2",
+  "l2": "autostep",
+  "mu": 0.1,
+  "inheritL2": true,
+  "cls": "l2",
+  "fam": "auto"
+ },
+ "means": {
+  "FIXED": 81.383125,
+  "L2BEST": 82.40125,
+  "AUTO": 82.40125
+ }
+}
