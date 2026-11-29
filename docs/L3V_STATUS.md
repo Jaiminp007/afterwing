@@ -156,3 +156,8 @@ The bar and integrity rules are unchanged. The new constraint follows from phase
   - The defaults may not be retuned after the screen. Not registered, no final.
   - Finding: META3 repairs a harmful default L2 (+2.75 flies), but no more than evolution or a flat mixture does.
 - **L4 closed NOT SHOWN.** No honest route remains under the original gate (Fable inlining ruling), and the one new gate tried fails its own pre-declared screen. Further gate redefinitions would amount to searching over definitions. Final bank 938001–938048 never used.
+
+## Goal (2026-11-29): L4 at the L3 standard, and L3 beyond its constructed world
+- [x] **L4-D2** registered and frozen (`scratch/l4d-reg.md`). Pre-freeze review: Astra+Sol, about 90%, 3 fixes applied. Next: A1 on 955001–955016.
+- [x] **L3-X** registered and frozen (`scratch/l3x-reg.md`): `l3x.mjs` (L3-V plus a pluggable rule, bit-identical without a module, 13 fixtures), runner and scorer. Next: blind draws 1 (Neon) and 2 (Opus).
+- Devin calls used: 1 (the L4-D2 review).

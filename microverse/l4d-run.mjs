@@ -19,6 +19,7 @@ if (isMainThread) {
   const dirty = execSync(`git status --porcelain -- ${files.map(f => JSON.stringify(f)).join(' ')}`, { cwd: repo }).toString().trim();
   const untracked = files.filter(f => !execSync(`git ls-files -- ${JSON.stringify(f)}`, { cwd: repo }).toString().trim());
   if (dirty || untracked.length) { console.error('REFUSING: uncommitted or untracked code:\n' + dirty + '\n' + untracked.join('\n')); process.exit(3); }
+  if (fs.existsSync(opt.out)) { console.error('REFUSING: output exists (never overwrite a batch): ' + opt.out); process.exit(4); }
   const head = execSync('git rev-parse HEAD', { cwd: repo }).toString().trim();
   const sha = Object.fromEntries(files.map(f => [f, createHash('sha256').update(fs.readFileSync(path.join(repo, f))).digest('hex').slice(0, 12)]));
   const spec = JSON.parse(fs.readFileSync(opt.arms, 'utf8'));
