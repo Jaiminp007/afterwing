@@ -1,0 +1,237 @@
+{
+ "arms": [
+  {
+   "name": "FIX_0.015",
+   "kind": "fixed",
+   "alpha": 0.015,
+   "cls": "fixed"
+  },
+  {
+   "name": "FIX_0.03",
+   "kind": "fixed",
+   "alpha": 0.03,
+   "cls": "fixed"
+  },
+  {
+   "name": "FIX_0.04",
+   "kind": "fixed",
+   "alpha": 0.04,
+   "cls": "fixed"
+  },
+  {
+   "name": "FIX_0.05",
+   "kind": "fixed",
+   "alpha": 0.05,
+   "cls": "fixed"
+  },
+  {
+   "name": "FIX_0.065",
+   "kind": "fixed",
+   "alpha": 0.065,
+   "cls": "fixed"
+  },
+  {
+   "name": "FIX_0.08",
+   "kind": "fixed",
+   "alpha": 0.08,
+   "cls": "fixed"
+  },
+  {
+   "name": "IDBD_0.005",
+   "kind": "l2",
+   "l2": "idbd",
+   "theta": 0.005,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "idbd"
+  },
+  {
+   "name": "IDBD_0.015",
+   "kind": "l2",
+   "l2": "idbd",
+   "theta": 0.015,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "idbd"
+  },
+  {
+   "name": "IDBD_0.03",
+   "kind": "l2",
+   "l2": "idbd",
+   "theta": 0.03,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "idbd"
+  },
+  {
+   "name": "IDBD_0.06",
+   "kind": "l2",
+   "l2": "idbd",
+   "theta": 0.06,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "idbd"
+  },
+  {
+   "name": "AUTO_0.1",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.1,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "auto"
+  },
+  {
+   "name": "AUTO_0.18",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.18,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "auto"
+  },
+  {
+   "name": "AUTO_0.25",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.25,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "auto"
+  },
+  {
+   "name": "AUTO_0.35",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.35,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "auto"
+  },
+  {
+   "name": "AUTO_0.5",
+   "kind": "l2",
+   "l2": "autostep",
+   "mu": 0.5,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "auto"
+  },
+  {
+   "name": "RMS_0.1",
+   "kind": "rms",
+   "rho": 0.05,
+   "eta": 0.1,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "rms"
+  },
+  {
+   "name": "RMS_0.2",
+   "kind": "rms",
+   "rho": 0.05,
+   "eta": 0.2,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "rms"
+  },
+  {
+   "name": "SNR_0.25",
+   "kind": "snr",
+   "rho": 0.08,
+   "eta": 0.25,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "snr"
+  },
+  {
+   "name": "COVW_02",
+   "kind": "cov_w",
+   "a0": 0.01,
+   "a1": 0.25,
+   "rho": 0.02,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "cov"
+  },
+  {
+   "name": "COVDW_0.005",
+   "kind": "cov_dw",
+   "a0": 0.01,
+   "a1": 0.25,
+   "rho": 0.005,
+   "slowRho": 0.005,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "cov"
+  },
+  {
+   "name": "COVDW_0.01",
+   "kind": "cov_dw",
+   "a0": 0.01,
+   "a1": 0.25,
+   "rho": 0.01,
+   "slowRho": 0.005,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "cov"
+  },
+  {
+   "name": "COVDW_0.03",
+   "kind": "cov_dw",
+   "a0": 0.01,
+   "a1": 0.25,
+   "rho": 0.03,
+   "slowRho": 0.01,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "cov"
+  },
+  {
+   "name": "COVDT_01",
+   "kind": "cov_dtrace",
+   "a0": 0.01,
+   "a1": 0.25,
+   "rho": 0.01,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "cov"
+  },
+  {
+   "name": "DIR_DU_1",
+   "kind": "direct_du",
+   "mu": 0.25,
+   "dGain": 1,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "direct"
+  },
+  {
+   "name": "DIR_DU_2.5",
+   "kind": "direct_du",
+   "mu": 0.25,
+   "dGain": 2.5,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "direct"
+  },
+  {
+   "name": "DIR_DT_1.5",
+   "kind": "direct_dtrace",
+   "mu": 0.25,
+   "dGain": 1.5,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "direct"
+  },
+  {
+   "name": "DIR_DT_3",
+   "kind": "direct_dtrace",
+   "mu": 0.25,
+   "dGain": 3,
+   "inheritL2": true,
+   "cls": "l2",
+   "fam": "direct"
+  }
+ ]
+}
