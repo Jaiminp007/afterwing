@@ -73,5 +73,6 @@ function status() {
 
 http.createServer((req, res) => {
   if (req.url.startsWith('/status.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(status())); }
+  if (req.url.startsWith('/favicon.svg')) { res.writeHead(200, { 'content-type': 'image/svg+xml' }); return res.end(fs.readFileSync(path.join(here, 'favicon.svg'))); }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(fs.readFileSync(path.join(here, 'index.html')));
 }).listen(port, '0.0.0.0', () => console.log(`dashboard on :${port}`));

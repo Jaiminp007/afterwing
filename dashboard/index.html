@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afterwing</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f0e1'/%3E%3Cpath d='M12 44c8-20 22-30 40-32-6 6-9 12-10 18 4-1 7-1 10 0-8 4-14 8-18 14-5-2-12-2-22 0z' fill='%23e07a5f'/%3E%3Cpath d='M18 42c7-10 16-17 28-22' stroke='%232b2620' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root { --bg: #f6f0e1; --ink: #2b2620; --muted: #8a7f6e; --track: #e8dfca; }
   * { box-sizing: border-box; }
@@ -34,7 +34,7 @@
 </head>
 <body>
 <header>
-  <h1>Afterwing</h1>
+  <h1><img src="/favicon.svg" alt="" width="26" height="26" style="vertical-align:-4px;margin-right:6px">Afterwing</h1>
   <p>Simulated flies that evolve and learn, used to test whether a mind can improve how it improves itself.</p>
 </header>
 <a class="gh" href="https://github.com/Jaiminp007/afterwing" target="_blank" rel="noopener" aria-label="GitHub repository">
@@ -44,7 +44,6 @@
   <div id="bars"></div>
   <p class="summary" id="summary"></p>
   <section><h2>Population (flies alive, current test)</h2><table id="pop"></table></section>
-  <section><h2>Test worlds</h2><table id="fam"></table></section>
   <footer id="upd"></footer>
 </main>
 <script>
@@ -59,9 +58,6 @@ async function tick() {
       <div class="note">${b.note}</div></div>`).join('');
     document.getElementById('summary').textContent = s.summary;
     document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
-    document.getElementById('fam').innerHTML = Object.entries(s.families).map(([k, f]) => {
-      const v = f.verdict === 'passed' ? '<span class="ok">passed</span>' : f.verdict === 'failed' ? '<span class="no">did not pass</span>' : `<span class="wait">testing · ${f.pct}%</span>`;
-      return `<tr><td>${k}</td><td>${v}</td></tr>`; }).join('');
     document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
   } catch (e) { document.getElementById('upd').textContent = 'reconnecting…'; }
 }
