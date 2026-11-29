@@ -71,10 +71,18 @@ function status() {
   };
 }
 
+// Current goal: if dashboard/live.json exists, it drives the page (written by the planet runs / by hand).
+// It has { bars:[{label,pct,note}], population:{label:value}, popTitle }, and summary.txt gives the line.
+const legacy = status;
+function current() {
+  const live = json('dashboard/live.json');
+  if (!live) return legacy();
+  return { updated: new Date().toISOString(), summary: exists('dashboard/summary.txt') ? fs.readFileSync(R('dashboard/summary.txt'), 'utf8').trim() : '', ...live };
+}
 // --snapshot: write dashboard/status.json (published on branch l3-continue for the public page).
-if (process.argv[2] === '--snapshot') { fs.writeFileSync(path.join(here, 'status.json'), JSON.stringify(status(), null, 1)); console.log('wrote dashboard/status.json'); process.exit(0); }
+if (process.argv[2] === '--snapshot') { fs.writeFileSync(path.join(here, 'status.json'), JSON.stringify(current(), null, 1)); console.log('wrote dashboard/status.json'); process.exit(0); }
 http.createServer((req, res) => {
-  if (req.url.startsWith('/status.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(status())); }
+  if (req.url.startsWith('/status.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(current())); }
   if (req.url.startsWith('/favicon.svg')) { res.writeHead(200, { 'content-type': 'image/svg+xml' }); return res.end(fs.readFileSync(path.join(here, 'favicon.svg'))); }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(fs.readFileSync(path.join(here, 'index.html')));
 }).listen(port, '0.0.0.0', () => console.log(`dashboard on :${port}`));

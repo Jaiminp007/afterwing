@@ -1,0 +1,11 @@
+{
+ "bars": [
+  { "label": "Overall progress", "pct": 5, "note": "designing the new world" },
+  { "label": "Keeps getting better, faster", "pct": 0, "note": "not tested yet" },
+  { "label": "Builds a lasting world", "pct": 0, "note": "not tested yet" },
+  { "label": "Proven necessary (controls)", "pct": 0, "note": "not tested yet" },
+  { "label": "Current run", "pct": 0, "note": "idle" }
+ ],
+ "popTitle": "The planet (first exploration run)",
+ "population": { "Highest structure built": null, "Total structures": null, "Flies alive": null }
+}

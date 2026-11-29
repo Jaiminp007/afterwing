@@ -1,1 +1,1 @@
-Done: tested both learners in outside-written worlds. The lower level (L3) held in 1 of 3; the top level (L4) held only in the world it was built for.
+New goal: building a world where flies learn crafts by practice, pass them to their children, and build ever-higher structures that make the next ones easier.

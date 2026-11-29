@@ -46,12 +46,12 @@
 <main>
   <div id="bars"></div>
   <p class="summary" id="summary"></p>
-  <section><h2>Population (flies alive, current test)</h2><table id="pop"></table></section>
+  <section><h2 id="popTitle">Population (flies alive, current test)</h2><table id="pop"></table></section>
   <footer id="upd"></footer>
 </main>
 <script>
 const colors = ['#e07a5f', '#3d85c6', '#81b29a', '#f2b134', '#9b6fd1'];
-const fmt = v => v == null ? '—' : v.toFixed(1);
+const fmt = v => v == null ? '—' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : v;
 async function tick() {
   try {
     const src = location.hostname.endsWith('vercel.app') ? 'https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now() : '/status.json';
@@ -61,6 +61,7 @@ async function tick() {
       <div class="track"><div class="fill" style="width:${b.pct}%;background:${colors[i % colors.length]}"></div></div>
       <div class="note">${b.note}</div></div>`).join('');
     document.getElementById('summary').textContent = s.summary;
+    if (s.popTitle) document.getElementById('popTitle').textContent = s.popTitle;
     document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
     document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
   } catch (e) { document.getElementById('upd').textContent = 'reconnecting…'; }
