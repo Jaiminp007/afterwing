@@ -1,0 +1,85 @@
+{
+ "updated": "2026-11-29T23:36:09.835Z",
+ "summary": "Done: tested both learners in outside-written worlds. The lower level (L3) held in 1 of 3; the top level (L4) held only in the world it was built for.",
+ "bars": [
+  {
+   "label": "Overall progress",
+   "pct": 100,
+   "note": "5 of 5 test worlds decided"
+  },
+  {
+   "label": "Current run",
+   "pct": 100,
+   "note": "idle"
+  },
+  {
+   "label": "Improvement vs target",
+   "pct": 74,
+   "note": "1.12x of the 1.5x needed"
+  },
+  {
+   "label": "L3 holds in new worlds",
+   "pct": 33,
+   "note": "1 of 3 passed"
+  },
+  {
+   "label": "L4 holds in new worlds",
+   "pct": 0,
+   "note": "0 of 2 passed (1 needed)"
+  }
+ ],
+ "population": {
+  "Fixed learner": 83.74354166666667,
+  "Self-tuning learner (L2)": 84.65583333333332,
+  "Learner that improves L2 (L3 on top)": 84.76270833333334
+ },
+ "families": {
+  "L4 world 1": {
+   "pct": 100,
+   "verdict": "failed",
+   "ratio": 1.12,
+   "active": null,
+   "means": {
+    "FIXED": 83.74354166666667,
+    "META3": 84.76270833333334,
+    "SHAM_SIGN": 84.55874999999999,
+    "L2BEST": 84.65583333333332,
+    "AUTO": 84.65583333333332,
+    "SHAM_FRAME": 83.11125,
+    "EVOR": 84.65583333333332,
+    "RESET": 84.69958333333334
+   }
+  },
+  "L4 world 2": {
+   "pct": 100,
+   "verdict": "failed",
+   "ratio": 0.68,
+   "active": null,
+   "means": {
+    "FIXED": 89.3714583333333,
+    "META3": 91.8710416666667,
+    "SHAM_SIGN": 91.70770833333334,
+    "AUTO": 91.57104166666669,
+    "SHAM_FRAME": 88.968125,
+    "L2BEST": 93.023125,
+    "EVOR": 91.57104166666669,
+    "RESET": 91.75729166666667
+   }
+  },
+  "L3 world 1": {
+   "pct": 100,
+   "verdict": "failed",
+   "ratio": 1.893
+  },
+  "L3 world 2": {
+   "pct": 100,
+   "verdict": "passed",
+   "ratio": 2.71
+  },
+  "L3 world 3": {
+   "pct": 100,
+   "verdict": "failed",
+   "ratio": 2.125
+  }
+ }
+}

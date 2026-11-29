@@ -51,7 +51,8 @@ const colors = ['#e07a5f', '#3d85c6', '#81b29a', '#f2b134', '#9b6fd1'];
 const fmt = v => v == null ? '—' : v.toFixed(1);
 async function tick() {
   try {
-    const s = await (await fetch('/status.json', { cache: 'no-store' })).json();
+    const src = location.hostname.endsWith('vercel.app') ? 'https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now() : '/status.json';
+    const s = await (await fetch(src, { cache: 'no-store' })).json();
     document.getElementById('bars').innerHTML = s.bars.map((b, i) => `
       <div class="bar"><div class="row"><b>${b.label}</b><span>${b.pct}%</span></div>
       <div class="track"><div class="fill" style="width:${b.pct}%;background:${colors[i % colors.length]}"></div></div>
@@ -61,7 +62,7 @@ async function tick() {
     document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
   } catch (e) { document.getElementById('upd').textContent = 'reconnecting…'; }
 }
-tick(); setInterval(tick, 5000);
+tick(); setInterval(tick, location.hostname.endsWith('vercel.app') ? 60000 : 5000);
 </script>
 </body>
 </html>
