@@ -510,3 +510,49 @@ The frozen L3-V learner (`microverse/l3x.mjs`, `l3v.mjs` verbatim with a pluggab
 Descriptive means: META 55.09, REUSE 54.86, EVO-R 53.63, META_RESET 51.26, SHAM 50.83, FIXED 50.73, NOREV 48.18.
 
 **Claim.** L3, an inherited, experience-updated proposal prior beating fixed, mutation-only and sham search at the 1.5× bar, **is shown in one independently drawn, blind world family**. It is not shown in the other, where the margins were positive but d missed significance. So this is not "everywhere". It is one blind family out of two, beyond the world L3-V was built for. The L3-V caveat still applies: at depth 2, the necessity of the hierarchy is not tested. In family 2, REUSE (re-proposing cached validated masks) came within 0.23 flies of META, so much of the gain may come from remembering validated structure.
+
+
+## L4-D2: **L4 SHOWN AT THE L3 STANDARD (named comparators)** (2026-11-29)
+
+**This is not the strict L4.** The strict gate, beating any same-information flat learner, is unachievable by any design (`docs/L4_INLINING_ARGUMENT.md`; Fable, `scratch/judge-fable-inlining/ruling.md`). This result uses the named-comparator standard that L3-V passed under. Registration: FLY_RSI_GOALS.md, section L4-D2 (`scratch/l4d-reg.md`).
+
+- **World:** Gemini's orthogonal-frame microverse (`microverse/l4d.mjs`).
+- **Design changes:** the audit's fair complaints were fixed before freeze. Gemini's punitive permuted sham was replaced by a sign-ablation sham (SHAM_SIGN) and a founder-frame control (SHAM_FRAME). Fair same-channel DIRECT readers were added, and oracle-frame readers dropped.
+- **Pre-freeze review:** Astra+Sol required three fixes, all applied (`scratch/review-astra-l4d2/report.md`).
+- **Stage A** (955001–955016): FIXED α .05; L2BEST = AUTO μ .18, which won the full named L2 grid, DIRECT included; META3 η₃ .18, qHalf 8; EVO-R locked E0.
+
+| | FIXED | L2BEST = AUTO | META3 | SHAM_SIGN | SHAM_FRAME | EVO-R | RESET | Ratio | d₄ |
+|---|---|---|---|---|---|---|---|---|---|
+| Stage B (48 practice seeds) | 87.86 | 89.43 | 91.71 | 89.17 | 88.64 | 89.43 | 89.88 | 2.45× | +2.98, 43/48, p 2.3e-9 |
+| **Final (938001–938048, run once)** | **87.68** | **89.22** | **91.64** | **88.93** | **88.38** | **89.22** | **89.87** | **2.58×** | **+3.31, 43/48, p 5.5e-12** |
+
+**Final gates, all PASS:**
+
+| Gate | Result |
+|---|---|
+| L2BEST − FIXED | +1.53, 47/48, p 7.1e-15 |
+| META3 − AUTO | +2.42, 48/48, p 3.6e-15 |
+| META3 − SHAM_SIGN | +2.71, 48/48 |
+| META3 − SHAM_FRAME | +3.26, 48/48 |
+| META3 − EVO-R | +2.42, 48/48 |
+| META3 − RESET | +1.77, 47/48 |
+
+Output: `results/l4d/FINAL-gate.txt`.
+
+**Claim.** In this world, an inherited, experience-updated L3 frame makes L2's step-size learning pay off **2.58×** as much as the best constant same-channel L2 does. The ratio is measured against the fixed learner, on a fresh bank. It beats plain L2, a sign-ablated sham, a founder-frame control, evolution and no-inheritance.
+
+**Caveats** (each must accompany the claim):
+1. **The flat learners still win.** A flat block Kalman (102.73 vs 92.22) and a full raw Kalman (93.36) matched or beat this hierarchy on the earlier review holdout. The hierarchy is shown to help L2, not to be *necessary*.
+2. **SHAM_FRAME failed** the pre-declared noninferiority rule: −0.84 against AUTO, lower CI bound −1.15. Beating it supports no mechanism claim. META3 > AUTO carries the result.
+3. **EVO-R locked E0,** which is identical to AUTO. That contrast duplicates META3 − AUTO and is not independent evidence.
+4. **Mediation:** the inherited frame Q carries reward-direction information, per the audit's point 4.
+5. **Exposure:** Gemini's design and its constants were tuned on 3001–3016. The practice seeds were used in other L4 worlds.
+
+## Ladder state (2026-11-29)
+
+| Level | Status |
+|---|---|
+| L2 | shown |
+| L3 | shown in the constructed L3-V world, and in 1 of 2 blind-drawn families (L3-X draw 2) |
+| L4 at the L3 standard | **shown** (L4-D2) |
+| Strict L4 | not achievable as specified |

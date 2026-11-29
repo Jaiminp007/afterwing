@@ -162,3 +162,5 @@ The bar and integrity rules are unchanged. The new constraint follows from phase
 - [x] **L3-X** registered and frozen (`scratch/l3x-reg.md`): `l3x.mjs` (L3-V plus a pluggable rule, bit-identical without a module, 13 fixtures), runner and scorer. Next: blind draws 1 (Neon) and 2 (Opus).
 - Devin calls used: 1 (the L4-D2 review).
 - [x] **L3-X done: L3 shown in blind family 2** (Opus): final 959001–959048 passes all gates, ratio 2.71×, d +3.09, p 7.8e-6. **Not shown in blind family 1** (Neon): stage B d p .074. Logged in FLY_RSI_LOG.md.
+- [x] **L4-D2 final (938001–938048): GATE PASS**, ratio 2.58×, d₄ +3.31, p 5.5e-12. **L4 shown at the L3 standard**, with its caveats (flat learners win; SHAM_FRAME not noninferior; EVO-R = AUTO). Logged.
+- **Goal complete.** Both registered fresh finals passed, each labeled: L4 at the L3 standard, and L3 in blind family 2. Family 1 is NOT SHOWN, logged. Devin calls used: 3.

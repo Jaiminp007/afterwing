@@ -1,0 +1,16 @@
+FINAL: n 48; FIXED 87.68  L2BEST 89.22  AUTO 89.22  META3 91.64  SHAM_SIGN 88.93  SHAM_FRAME 88.38  EVOR 89.22  RESET 89.87
+L2 gain 1.53; ratio 2.58x (needs >= 1.5)
+L2BEST - FIXED                1.53 flies  CI [1.28, 1.81]  47/48  p 7.11e-15  PASS
+d4 = 2M3 - 3L2 + F            3.31 flies  CI [2.65, 3.98]  43/48  p 5.45e-12  PASS
+META3 - AUTO                  2.42 flies  CI [2.15, 2.70]  48/48  p 3.55e-15  PASS
+META3 - SHAM_SIGN             2.71 flies  CI [2.43, 3.00]  48/48  p 3.55e-15  PASS
+META3 - SHAM_FRAME            3.26 flies  CI [2.96, 3.56]  48/48  p 3.55e-15  PASS
+META3 - EVOR                  2.42 flies  CI [2.15, 2.70]  48/48  p 3.55e-15  PASS
+META3 - RESET                 1.77 flies  CI [1.48, 2.08]  47/48  p 1.78e-14  PASS
+sham noninferiority vs AUTO (lower CI bound > -1.0 fly):
+SHAM_SIGN - AUTO             -0.29 flies  CI [-0.45, -0.12]  15/48  p 9.99e-1  FAIL
+  SHAM_SIGN: noninferior
+SHAM_FRAME - AUTO            -0.84 flies  CI [-1.15, -0.53]  11/48  p 1.00e+0  FAIL
+  SHAM_FRAME: NOT noninferior (mechanism attribution void)
+META3 - L2BEST (descriptive)    2.42 flies  CI [2.15, 2.70]  48/48  p 3.55e-15  PASS
+GATE PASS
