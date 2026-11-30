@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T23:59:53.561Z",
- "summary": "New goal: building a world where flies learn crafts by practice, pass them to their children, and build ever-higher structures that make the next ones easier.",
+ "updated": "2026-11-30T00:07:39.758Z",
+ "summary": "Trying three different ways to build a world where flies keep getting better, faster: first tries grew too fast and filled the planet, so the designs are being reworked.",
  "bars": [
   {
    "label": "Overall progress",
-   "pct": 5,
-   "note": "designing the new world"
+   "pct": 12,
+   "note": "three designs being explored in parallel"
   },
   {
    "label": "Keeps getting better, faster",
@@ -30,9 +30,9 @@
  ],
  "popTitle": "The planet (first exploration run)",
  "population": {
-  "Highest structure built": null,
-  "Total structures": null,
-  "Flies alive": null
+  "Planet size tried": "128 x 128",
+  "Highest structure (first try)": 176,
+  "Flies alive (first try)": 8000
  },
  "achieved": [
   {
