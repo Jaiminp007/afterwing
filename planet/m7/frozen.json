@@ -1,0 +1,13 @@
+{
+ "note": "sha256 references frozen with the milestone-7 registration, before any family was drawn",
+ "sha256": {
+  "planet/m7/world.mjs": "a0f07ee911c1c4923b2f23dd5fe155bcd9bf3c91a4d6b64e8b3dbec781264376",
+  "planet/m7/gate.mjs": "dd280d9f5a3a2becfcc257e27ac2cd57005c38a4ddaa26093a5e98a9065f7c1d",
+  "planet/m7/stage.mjs": "56455e7ce1d7a755c95b4a227ad1a6d0573c67bfc22ee1bda95acd6475b10490",
+  "planet/m7/validate.mjs": "17bcece9fe57acb01534dd51151256b9b54ddb9d11e73dbac39d5dbd99a22c38",
+  "planet/m7/check.mjs": "1cf701d04f9c08291c4697294307834d5791605734b39f24700230b1fbde66c6",
+  "planet/m7/toy-family.mjs": "495ed0b971b2c48c3382a896d0bc14921f3cc80de868b0f3d929a5ca4e6143cd",
+  "planet/final-m7.mjs": "9b7c0e847e5924bb0b7e6b3eb1aae89ed9ffcf58a86a2a46226160c27d77dfc0",
+  "blind/m7-draw-brief.md": "0c9f9eea1f01024d0318e95969c3d19137315be9b897ae040b9fe728c0512c2b"
+ }
+}

@@ -1078,3 +1078,34 @@ The re-check also counted SHUFFLE's activity on the 16 amended exploration world
 - **That every constant external budget fails.** A fixed external curriculum also passes (a).
 - **That new mathematical forms are discovered.** There are only 289 coefficient pairs.
 - **That the rise persists past T1.** At 320k the solve rate is at its ceiling. With a fixed population, solves per tick can never exceed the population, so "never fades" is impossible in principle when capability is solves.
+
+## Milestone 7 registration: blind universes (frozen before any world family exists)
+
+**Question.** Do milestone 6's gains hold in worlds written by outsiders who never saw the learner? Every earlier positive result ran in worlds built for its method. L3-X and L4-X tested this for L3 and L4: L3 passed in 1 of 3 blind families, and L4 in 0 of 2.
+
+**Code, frozen before any draw** (`planet/m7/`, references in `planet/m7/frozen.json`):
+- **`world.mjs`:** design I2's world with a pluggable forest. Without a forest it is identical to I2 on all 7 arms (fixture).
+- **`gate.mjs`:** I2's gate, verbatim.
+- **`stage.mjs`:** the I2 stage runner, taking a family module.
+- **`validate.mjs`:** structural validation, using dev seeds 1–2 and no arms: determinism, ranges, unique ids over 20,000 breadth-first sites per plot, and at least two frequencies.
+- **`check.mjs`:** fixtures. `toy-family.mjs` is the registrant's toy family, used for fixtures only.
+- **`planet/final-m7.mjs`:** the runner. It has the same guards as E2 and I2, and binds the family file's hash into every record.
+
+**Arms and gate.** The I2 learner, arms and gate are unchanged (`planet/design-i2/definitions.md`): (a), (b), headroom, the late window, (c), (d), (e) and integrity. Every test is an exact sign test over 48 seeds with an integer tail, p < .01, ties counted as non-wins.
+
+**Draws.** Two blind authors receive the identical brief (`blind/m7-draw-brief.md`), which states the scope and nothing about the learner:
+- draw 1: Devin Gemini 4 Neon;
+- draw 2: Claude Opus 5.5 (a fresh child agent).
+
+Each writes `blind/m7-world-K.mjs`. The family is committed and validated before any scored run. A family that fails validation is reported as invalid, and that is not a loss for the learner.
+
+| Family | Stage B | Final (only if B passes) |
+|---|---|---|
+| 1 | 977901–977948 | 978501–978548 |
+| 2 | 978601–978648 | 979401–979448 |
+
+All four banks were audited clean, apart from reserved-range notes and timestamp false positives.
+
+**Claim.** Milestone 7 is shown in family K if, and only if, K's fresh final passes. Every family is reported, pass or fail. The claim names exactly the families that pass, out of the 2 drawn. It carries milestone 6's frozen label and caveats.
+
+**Scope disclosure.** The response class (affine mod 17) is the learner's representational class, and it is stated to the authors. This is a test of generality over forest shape, frequency allocation and law distribution, not over function class.
