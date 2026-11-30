@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T09:41:18.734Z",
- "summary": "Milestone 7: the test is registered and frozen. Two outside authors who have never seen the flies’ learning code are now writing their own worlds. The flies will then be tested, unchanged, in each.",
+ "updated": "2026-11-30T09:46:23.604Z",
+ "summary": "Milestone 7: blind world 2 (by an outside author) failed its practice stage. The flies kept speeding up, but not by the required 1.2x, and some small worlds ran out. Blind world 1 is still being written.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,13 +9,13 @@
   },
   {
    "label": "This stage: worlds no human designed",
-   "pct": 15,
-   "note": "test frozen; 2 blind authors writing worlds"
+   "pct": 40,
+   "note": "blind world 2 failed practice; world 1 pending"
   },
   {
    "label": "Works in blind worlds",
    "pct": 0,
-   "note": "not tested yet"
+   "note": "0 of 1 blind worlds so far"
   },
   {
    "label": "Proven necessary (controls)",
@@ -25,7 +25,7 @@
   {
    "label": "Current run",
    "pct": 0,
-   "note": "waiting for blind worlds"
+   "note": "waiting for blind world 1"
   }
  ],
  "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",
