@@ -2,13 +2,13 @@
  "bars": [
   {
    "label": "Overall progress",
-   "pct": 12,
-   "note": "three designs being explored in parallel"
+   "pct": 20,
+   "note": "promising design found; finishing it"
   },
   {
    "label": "Keeps getting better, faster",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 40,
+   "note": "invention design accelerates on a test seed"
   },
   {
    "label": "Builds a lasting world",
@@ -26,11 +26,13 @@
    "note": "idle"
   }
  ],
- "popTitle": "The planet (first exploration run)",
+ "popTitle": "Invention world (one test seed)",
  "population": {
-  "Planet size tried": "128 x 128",
-  "Highest structure (first try)": 176,
-  "Flies alive (first try)": 8000
+  "Inventions present (full system)": 15232,
+  "Without learning": 66,
+  "Without inheritance": 134,
+  "Inheritance scrambled": 99,
+  "World wiped": 6
  },
  "achieved": [
   {
