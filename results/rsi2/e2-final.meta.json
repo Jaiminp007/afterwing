@@ -1,0 +1,20 @@
+{
+ "design": "E2",
+ "stage": "final",
+ "bank": [
+  969001,
+  969048
+ ],
+ "runId": "e9e04f42-ce5d-4356-806a-cb6c20d4cdca",
+ "node": "v22.19.0",
+ "head": "98dbd7062cad6564154b6181f9312f95027d8e3b",
+ "cwd": "C:\\Users\\nisar\\.t3\\worktrees\\fly-ecosystem\\l4-work-ce23af7c179e43c3",
+ "sha": {
+  "planet/design-e2/world.mjs": "bb22ebc1eef2557c182a6d291c9a581f6949abecbdd6402f6061d0ed6a670853",
+  "planet/design-e2/gate3.mjs": "a14d641d458ffed6260df75fd0855f9983dc53516673e6e7a3fa11cbd8d4212b",
+  "planet/design-e2/definitions.md": "f06e09d015250c2d0d5fe5be5320cff72c7fe29edf2913d9297cb8ff7dc3dd56",
+  "planet/design-e2/fixtures.mjs": "f1876dff075b16bf0fb7f95672fa39d0e746d1a0ba53819650603dd4b2d59257",
+  "planet/final-e2.mjs": "b827e24b470a908e7bd414e9495aefce4dc4a9db94c9b050ded1ac4accc15a88"
+ },
+ "started": "2026-11-30T06:01:54.149Z"
+}

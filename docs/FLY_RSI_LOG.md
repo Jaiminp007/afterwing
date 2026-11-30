@@ -633,3 +633,40 @@ In both blind families, META3 roughly ties or slightly beats plain Autostep: +0.
 | L4 at the L3 standard | shown in its constructed world only (0 of 2 blind families) |
 | Strict L4 | not achievable as specified |
 | **Planet goal** | **all three criteria pass on fresh seeds** (written hive; bounded and constructed, with the caveats above) |
+
+## RSI-2 final verdict (design E2, fresh bank 969001–969048): PASS
+
+Run on 2026-11-30 on this Windows machine with Node v22.19.0, at frozen commit `fcc0cc5`. The run id is `e9e04f42`; results are in `results/rsi2/e2-final.*`. Stage B (968001–968048, run `02d16b25`) had passed every component at 48/48 before the final was opened. The final was run once.
+
+| Component | Result |
+|---|---|
+| G1: FULL accelerates (s3 > s1) and is not plateaued | 48/48 and 48/48, p 3.6e-15 each |
+| M1: FULL's K* slope rises from the middle third to the last | 48/48, p 3.6e-15 |
+| M2: A_FULL > A_FEED, paired | **48/48, p 3.6e-15**. FEED's own A > 0 on 28/48 (p .16) |
+| M3: FULL's capability acceleration > FEED's, paired | 48/48, p 3.6e-15 |
+| G2: each control weaker than FULL on acceleration and fails its own G1 | FROZEN, NOINHERIT, SHUFFLE and WIPE all yes; FULL ahead 48/48 on each |
+
+**Descriptive results** (not gated):
+- Median C(T): FULL 5431 (range 4196–7903), FEED 3791, FROZEN 2511, WIPE 2553.
+- Median K*(T): FULL 351, FEED 155.
+- FULL beat FEED on every seed on C(T), on K*(T) and on the last-third K* slope.
+- No world was exhausted.
+- Joint capability counts: FULL 48, FEED 48, FROZEN, NOINHERIT and SHUFFLE 26 each, WIPE 29.
+
+**Claim (the narrow label registered in amendment 1).** At a fixed population, FULL's slope of certified-correct usable predictors rose from the middle to the last third of the run. That rise, and the rise in FULL's capability slope, both exceeded those of FEED, a learner trained on a blind-rate external stream. The improvement is feedback through acquired data: solved puzzles are the experiments that find further laws, and laws make further solves likelier.
+
+**What this does not show:**
+- The learning algorithm never changes. There is no meta-level and no selection among methods.
+- Better learning per example was not tested. FEED also labels different puzzles from FULL.
+- The world is bounded (1024 laws), constructed and GF(2)-affine. Planet-goal caveats still apply.
+- NOINHERIT and SHUFFLE are degenerate. They produced the same capability numbers as FROZEN, because no law formed within a 500-tick life. SHUFFLE moved refutations and confirmations but no law, and no scrambled law was ever used. WIPE is the informative inheritance control.
+
+**Exposure and process disclosures:**
+- Design E was tuned on dev seeds after seeing FULL's curves.
+- The K*-slope test was motivated by a post-hoc diagnostic on E's screen.
+- The amended code saw exploration seeds 8811–8826 and 8831–8846.
+- There were three Astra/Sol reviews: the design review, the compliance check, and a re-check. Amendment 2's two fixes were **not** independently re-reviewed before stage B. The new SHUFFLE fixture was validated by reproducing the re-checker's 27 violations on the reverted code.
+- Design D was not registered (NO-GO).
+- No execution incidents occurred.
+
+**Status.** RSI-2 is SHOWN in this bounded form: a data flywheel at fixed population, beating a fixed-rate-feed comparator. It is not "the learning algorithm improves itself"; that would be RSI-3.
