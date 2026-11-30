@@ -1,40 +1,41 @@
 {
- "updated": "2026-11-30T01:34:46.379Z",
- "summary": "Next step: the hive passed, but its speed-up came from more flies. Now building flies whose ways of discovering things improve, so they speed up even with a fixed population.",
+ "updated": "2026-11-30T07:24:20.108Z",
+ "summary": "Passed: with the number of flies held fixed, the flies found correct laws faster and faster, beating a learner fed at a fixed rate on 48 of 48 fresh worlds. The way they learn did not itself change; that is the next step.",
  "bars": [
   {
    "label": "Journey to full RSI",
-   "pct": 50,
-   "note": "4 of the 7 research milestones done; see the list"
+   "pct": 64,
+   "note": "5 of the 7 research milestones done; see the list"
   },
   {
    "label": "This stage: the improver improves",
-   "pct": 5,
-   "note": "two designs being built"
+   "pct": 100,
+   "note": "passed its one fresh test (48 worlds)"
   },
   {
    "label": "Faster with fixed population",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 100,
+   "note": "48 of 48 worlds; beats a fixed-rate learner on 48 of 48"
   },
   {
    "label": "Proven necessary (controls)",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 100,
+   "note": "all 4 controls weaker on 48 of 48 and fail on their own"
   },
   {
    "label": "Current run",
-   "pct": 0,
-   "note": "designing"
+   "pct": 100,
+   "note": "final passed; next stage not started"
   }
  ],
- "popTitle": "Last passed: written hive (48 fresh worlds)",
+ "popTitle": "Last passed: the almanac (discoveries per world, 48 fresh worlds)",
  "population": {
-  "Full system": 329,
-  "No learning": 1,
-  "No teaching": 96.7,
-  "Words scrambled": 80.5,
-  "Comb wiped": 0
+  "Full system": 5431,
+  "Fixed-rate learner": 3791,
+  "No learning": 2511,
+  "No inheritance": 2511,
+  "Scrambled": 2511,
+  "Almanac wiped": 2553
  },
  "achieved": [
   {
@@ -54,8 +55,8 @@
    "line": "Each generation gets further, faster, on 48 of 48 fresh worlds, but the speed-up comes from more flies."
   },
   {
-   "title": "5. Better methods, fixed population — Running",
-   "line": "Two designs pass practice tests; real test still to come."
+   "title": "5. Better methods, fixed population — Done (narrow)",
+   "line": "Laws found faster as laws pile up, beating a fixed-rate learner on 48 of 48 fresh worlds. The learning rule itself never changes."
   },
   {
    "title": "6–7. No fade, blind universes — Next",
