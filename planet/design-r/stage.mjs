@@ -7,7 +7,7 @@ import { score, verdict } from './gate.mjs';
 const [family, spec, out] = process.argv.slice(2);
 if (!family || !/^\d+-\d+$/.test(spec) || !out || process.argv.length !== 5)
   throw new Error('usage: node stage.mjs <family.mjs|home> <lo-hi> <out.json>');
-const [lo, hi] = spec.split('-').map(Number), runId = process.env.R_RUN_ID || null;
+const [lo, hi] = spec.split('-').map(Number), runId = (process.env.R_RUN_ID || '').trim() || null;
 if (!(lo >= 1 && hi <= 0xffffffff && hi >= lo) || (!runId && lo <= 999999 && hi >= 960000))
   throw new RangeError('invalid or reserved seed range');
 if (runId && hi - lo + 1 !== 48) throw new Error('registered stage needs 48 seeds');
@@ -22,7 +22,7 @@ for (const seed of seeds) {
     const t = performance.now();
     const r = run(seed, arm, CFG.t1, { registered: !!runId, forest,
       grantsPerPlot: arm === 'VMFEED' ? full.grantsPerPlot : undefined,
-      fitsPerPlot: arm === 'CLOCK' ? full.fitsPerPlot : undefined });
+      fitsPerPlot: arm === 'CLOCK' || arm === 'CLOCK3' ? full.fitsPerPlot : undefined });
     r.sec = (performance.now() - t) / 1000;
     if (arm === 'FULL') full = r;
     r.metrics = score(r);

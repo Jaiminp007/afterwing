@@ -16,7 +16,7 @@ childLaw(px) + parentLaw(x) - submittedParentAnswer   (mod 17).
 
 A correct parent answer at this `x` removes the reference offset even if the whole fitted law is wrong. A wrong parent answer shifts the reading. A leaf grant still counts and has no reading. The payload reports target, frequency, `px` and the measured value, never the offset, parent truth or child coefficients. This measurement rule is the same for external and earned grants. It models a tuned instrument, not independent access to an unbiased child oracle.
 
-The notebook keeps the first labeled point and interpolates a line through the next distinct input. It ignores further labels for a held fit. With mixed epochs or shifted readings the line can be wrong. A fly with outcome feedback discards its selected record after a wrong keyed answer. It gets no corrected label from the failure. The address must collect two new points to be fitted again. The fly retains descendants and other records in the same band. Death normally transfers partial and fitted records together.
+The notebook keeps the first labeled point and interpolates a line through the next distinct input. (Amendment R1) In every learning arm, a new label that contradicts a held fit drops that fit, and the label starts a new one. A new label at the same input as an unfitted point replaces that point. This uses labels only, never the score. With mixed epochs or shifted readings the line can still be wrong. A fly with outcome feedback discards its selected record after a wrong keyed answer. It gets no corrected label from the failure. The address must collect two new points to be fitted again. The fly retains descendants and other records in the same band. Death normally transfers partial and fitted records together.
 
 ## Interventions
 
@@ -30,6 +30,7 @@ The notebook keeps the first labeled point and interpolates a line through the n
 | VMFEED | Replace grants with FULL's realized per-plot grant totals placed uniformly without replacement among ticks on a separate tape. No FULL timestamps, targets, laws or answers. As in FEED, the fly may use its own outcome to refute. |
 | SRCONLY | Grant every keyed visit, right or wrong. At the surface use the independent 1/17 tape. No score feedback and no refutation. |
 | ALLGRANT | Grant every attempt, using the same source and measurement rule. No score feedback and no refutation. |
+| CLOCK3 | Reported only, never gated (review change 5). The same as CLOCK, but back-loaded: by tick `t` it has made `floor((t/T1)^3 * N[i])` deliveries. |
 | CLOCK | Learn nothing from play. After attempt `t` on plot `i`, bring the number of curriculum deliveries to `floor(t*N[i]/T1)`. `N[i]` is FULL's number of fit **events**, including refits, not its final count of correct laws. Each delivery installs the exact law current at that tick at the next breadth-first address (root order, then child index order). Cycle on exhaustion, refreshing on revisit. No outcome-dependent refresh, no FULL target or fit time. |
 
 Each intervention uses the same source choice, response code, law field, wind tape, lifetimes and solve score. FEED and VMFEED isolate grant allocation without additionally withholding error feedback. The two source-only controls withhold that feedback by definition. ALLGRANT may receive far more data than FULL. Matched budgets give the external controls seed-specific information in totals only. CLOCK receives perfect laws and spends its whole budget even if FULL repeatedly fitted the same address. Equality of attempts does not imply equality of labels or of CPU work.
@@ -68,3 +69,28 @@ node planet/design-r/stage.mjs home 8501-8516 planet/design-r/my-replay.json
 ```
 
 The stage refuses to overwrite an existing output. `home` selects the built-in family; otherwise the argument is a module path relative to the caller or absolute. It writes raw trajectories, exact metrics, per-arm counters and wall times, the seed list, and the verdict. Like m7, `run` rejects seeds 960000..999999 unless `opts.registered === true`. The CLI sets that flag only for a nonempty `R_RUN_ID`. That flag is a guard, not authority to start a registered bank.
+
+## Pre-freeze amendments (review: `scratch/review-r/report.md`, verdict GO WITH REQUIRED CHANGES)
+
+1. **Symmetric contradiction revision (R1).** Before R1, the notebook ignored every new label for a held fit. Outcome-blind arms therefore stayed stuck on epoch-0 roots, and a 2-line, label-only revision rule beat FULL 0/16. R1 gives that rule to every learning arm, FULL included. FEED and VMFEED no longer read a child through a source refuted on the same tick.
+2. **Validator.** A fresh instance re-reads every value in reverse order, and a deep walk follows each root's first and last child. A stateful forest whose answers depend on call order is rejected (negative fixture).
+3. **Guards.**
+   - The verdict refuses rows whose summary fields disagree with their trajectory.
+   - `R_RUN_ID` is trimmed.
+   - The reserved seed range has negative fixtures.
+   - `planet/final-r.mjs` and `frozen.json` were added.
+4. **Brief.** The learner-feedback sentence and the leading example of clustered disturbance were removed. Drift regimes are listed symmetrically, and the depth requirement is stated in terms of the size of the run.
+5. **Mandatory disclosures, part of every claim from R:**
+   - **CLOCK is a constant-rate breadth-first curriculum.** It solves more attempts in total than FULL on every screened seed. A fixed back-loaded curriculum, CLOCK3 with the cube ramp, matches or beats FULL on D. In the rescreen, FULL beat CLOCK3 on D on only 12/48 home seeds, 0/16 estuary and 0/16 scree. A pass therefore shows faster growth than a constant-rate oracle with the same budget. It does not show faster growth than every fixed schedule. Any growth curve can be reproduced by an external schedule chosen after the fact.
+   - **Inlining.** FULL's refutation and fitting rules are fixed code. A pass does not show a learner that changes its own update rule.
+   - **Bounds.** There are 289 affine maps, an 80k-tick horizon, and a ceiling of 16 solves per tick.
+   - **Home tuning.** The exposed/sheltered basin split was adopted after pilot seed 5 lost to linear CLOCK. Without it, the pilot home failed against CLOCK (12/16) in review, and uniform moderate drift (20–60 epochs) broke FULL's own flywheel. R works in a narrow range of drift regimes. Part 3 (blind worlds) is the guard.
+6. **Rescreen after the amendments (exploration seeds, all 10 arms, unchanged gate).** Every component passed:
+
+   | Screen | FULL paired D wins over ALLGRANT | FULL paired D wins over CLOCK3 (reported) |
+   |---|---|---|
+   | home, 9201–9248 | 44/48 | 12/48 |
+   | estuary toy, 9201–9216 | 16/16 | 0/16 |
+   | scree toy, 9201–9216 | 16/16 | 0/16 |
+
+   Logs are in `planet/design-r/rescreen/`.

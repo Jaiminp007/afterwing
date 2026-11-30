@@ -37,10 +37,12 @@ for (const arm of ARMS) {
   assert.equal(r.attempts, 1280000); assert.equal(r.cap, r.blindWins + r.keyedWins);
 }
 const full = runs.get('FULL'), blind = runs.get('SRCONLY'), clk = runs.get('CLOCK');
-assert.equal(full.traj[99][2], 16); assert.equal(full.k, 16); assert.equal(blind.k, 0);
-assert.equal(full.refutations, 16); assert.equal(full.grants, full.cap);
+assert.equal(full.traj[99][2], 16); assert.equal(full.k, 16);
+// Amendment R1: the outcome-blind arm revises its stale root from contradicting surface labels, never from the score.
+assert.equal(blind.k, 16); assert.ok(blind.contradictions > 0 && blind.refutations === 0);
+assert.equal(full.refutations + full.contradictions, 16); assert.equal(full.grants, full.cap);
 assert.equal(full.refutations, full.keyed - full.keyedWins); assert.equal(blind.refutations, 0);
-assert.ok(blind.keyed > blind.keyedWins); assert.equal(runs.get('ALLGRANT').grants, 1280000);
+assert.ok(blind.keyed >= blind.keyedWins); assert.equal(runs.get('ALLGRANT').grants, 1280000);
 assert.equal(runs.get('FROZEN').k, 0);
 assert.equal(clk.grants, 0); assert.equal(clk.refutations, 0);
 assert.deepEqual(clk.fitsPerPlot, full.fitsPerPlot); assert.equal(clk.k, 16);
@@ -58,13 +60,22 @@ vm.grantsPerPlot[0]++; assert.ok(!result().vmMatched); vm.grantsPerPlot[0]--;
 const seeds = Array.from({ length: 8 }, (_, i) => 8501+i);
 const rising = traj.map(([t,c]) => [t, c + Math.max(0, t-70000), c, 16]);
 const flat = traj.map(([t]) => [t,t,0,0]);
-const synthetic = seeds.flatMap(seed => [...runs.values()].map(r => ({ ...r, seed, ever: 1, reachable: 2,
-  traj: r.arm === 'FULL' ? rising : flat })));
+const withTraj = (r, tr) => ({ ...r, traj: tr, cap: tr.at(-1)[1], k: tr.at(-1)[2], bands: tr.at(-1)[3] });
+const synthetic = seeds.flatMap(seed => [...runs.values()].map(r => withTraj({ ...r, seed, ever: 1, reachable: 2 },
+  r.arm === 'FULL' ? rising : flat)));
 assert.equal(verdict(synthetic, seeds).pass, true);
-for (const r of synthetic) if (r.arm === 'ALLGRANT') r.traj = rising;
+for (const [i, r] of synthetic.entries()) if (r.arm === 'ALLGRANT') synthetic[i] = withTraj(r, rising);
 const tie = verdict(synthetic, seeds);
 assert.ok(tie.part1 && !tie.part2 && !tie.pass && tie.pairedA.ALLGRANT.ties === 8);
 assert.throws(() => verdict(synthetic.slice(1), seeds), /incomplete/);
+// A summary field that disagrees with the trajectory is an error (review change 3).
+assert.throws(() => verdict(synthetic.map((r, i) => i ? r : { ...r, bands: r.bands + 1 }), seeds), /summary/);
+// Reserved registered banks are refused without the registered flag (review change 3).
+for (const seed of [960000, 983001, 999999]) assert.throws(() => run(seed, 'FULL', CFG.t0), /reserved/);
+// CLOCK3 is matched like CLOCK and back-loads its deliveries.
+const c3 = runs.get('CLOCK3');
+assert.deepEqual(c3.fitsPerPlot, full.fitsPerPlot); clk.fitsPerPlot = clk.fitsPerPlot;
+c3.fitsPerPlot[0]++; assert.ok(!result().clock3Matched); c3.fitsPerPlot[0]--;
 
 assert.deepEqual(run(2,'FULL',CFG.t0,{forest:toy}), run(2,'FULL',CFG.t0,{forest:toy}));
 assert.throws(() => run(1,'CLOCK',CFG.t0), /counts/);
@@ -72,4 +83,11 @@ assert.throws(() => run(1,'VMFEED',CFG.t0), /counts/);
 assert.throws(() => validate(() => ({ ...switcher(), law: () => [0,0] })), /no law drift/);
 assert.throws(() => validate(() => ({ ...switcher(), law: (_, e) => [e,0] })), /out of range/);
 assert.throws(() => validate(() => ({ ...switcher(), roots: 2 })), /repeated site/);
+// Review change 2: a per-instance stateful generator memoized by id passes same-order reads but not reversed reads.
+const leaky = (seed, plot) => { let st = seed * 31 + plot; const memo = new Map();
+  return { roots: 4, root: i => i, fanout: (id, l) => l < 6 ? 2 : 0, child: (id, j) => 4 + 2 * id + j,
+    frequency: id => { if (!memo.has(id)) memo.set(id, (st = (st * 1103515245 + 12345) >>> 0) % 4096); return memo.get(id); },
+    law: (id, e) => [(id + e) % 17, id % 17] }; };
+assert.throws(() => validate(leaky), /nondeterministic/);
+validate(toy); validate((s, p) => ({ ...switcher(), law: (_, e) => [0, Number(e >= 10)] }));
 console.log('R fixtures pass: exact gate, refutation and recovery, budgets, matching, determinism, drift contract');

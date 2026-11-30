@@ -25,6 +25,12 @@ export function sign(signs) {
   return { wins, n: Number(n), ties: signs.filter(x => x === 0n).length,
     tail: `${upper}/${den}`, p: Number(upper) / Number(den), pass: upper * 100n < den };
 }
+// Review change 3: a row's summary fields must agree with its own trajectory before any gate reads them.
+export function summaryOk(r) {
+  const last = r.traj?.at(-1);
+  return !!last && r.bands === last[3] && r.k === last[2] && r.cap === last[1] && r.bandSlots === CFG.flies * CFG.frequencies &&
+    Array.isArray(r.depthFits) && r.depthFits.every(n => Number.isSafeInteger(n) && n >= 0);
+}
 export function score(r) {
   if (r.traj.length !== CFG.t1 / CFG.sample || r.traj.some(([t], i) => t !== (i + 1) * CFG.sample))
     throw new Error('missing or shifted sample');
@@ -39,7 +45,7 @@ export function score(r) {
   const coverage = [20000, 40000, 60000, 80000].map(t => at(t)[3]);
   return { seed: r.seed, s, k, order, ratio, D, A, late, coverage, inc10k: [at(70000)[1] - at(60000)[1], at(80000)[1] - at(70000)[1]] };
 }
-// The four I2 controls must fail (a). The part-2 comparators may pass it.
+// The four I2 controls must fail (a). The part-2 comparators may pass it. CLOCK3 is reported, never gated.
 export const CONTROLS = ['FEED', 'FROZEN', 'WIPE', 'NOINHERIT'];
 export const COMPARATORS = ['SRCONLY', 'ALLGRANT', 'CLOCK', 'VMFEED'];
 export function verdict(rows, seeds) {
@@ -50,6 +56,7 @@ export function verdict(rows, seeds) {
     const xs = seeds.map(seed => {
       const rs = rows.filter(r => r.arm === arm && r.seed === seed);
       if (rs.length !== 1) throw new Error(`missing or repeated ${arm} ${seed}`);
+      if (!summaryOk(rs[0])) throw new Error(`summary fields disagree with the trajectory: ${arm} ${seed}`);
       return score(rs[0]);
     });
     scored[arm] = xs;
@@ -78,11 +85,12 @@ export function verdict(rows, seeds) {
   });
   const vmMatched = matched('VMFEED', 'grantsPerPlot', r => r.grants);
   const clockMatched = matched('CLOCK', 'fitsPerPlot', r => r.depthFits.reduce((a, b) => a + b, 0));
-  const integrity = vmMatched && clockMatched && rows.every(r => r.attempts === CFG.flies * CFG.t1 &&
+  const clock3Matched = matched('CLOCK3', 'fitsPerPlot', r => r.depthFits.reduce((a, b) => a + b, 0));
+  const integrity = vmMatched && clockMatched && clock3Matched && rows.every(r => r.attempts === CFG.flies * CFG.t1 &&
     (r.arm !== 'NOINHERIT' || (r.erasedFits > 0 && r.keyed > 0 && r.inheritedUses === 0)));
   const late = lateWindow.pass;
   const part2 = COMPARATORS.every(arm => paired[arm].pass && pairedA[arm].pass);
   const part1 = a && b && headroom && c && d && e && late && integrity;
   return { own, paired, pairedA, knowledge, lateWindow, a, b, headroom, c, d, e, late, vmMatched,
-    clockMatched, integrity, part1, part2, pass: part1 && part2 };
+    clockMatched, clock3Matched, integrity, part1, part2, pass: part1 && part2 };
 }

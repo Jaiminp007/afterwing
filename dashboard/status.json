@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T17:39:02.036Z",
- "summary": "Full RSI test: design R is built. Laws drift, so a fly's notes can go stale, and noticing a wrong answer matters. On practice seeds the full system beat every control on 48 of 48. That is not a result yet: an independent reviewer is now trying to break the design before it is frozen.",
+ "updated": "2026-11-30T18:07:31.522Z",
+ "summary": "Full RSI test: the review found a real flaw. Learners that ignore right and wrong could beat the full system once they were allowed to drop notes that new readings contradict. Every arm now gets that rule. The full system still passed every check on fresh practice seeds, and the design is now frozen. Next: the home practice stage on registered seeds.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,13 +9,13 @@
   },
   {
    "label": "Full RSI test: design",
-   "pct": 45,
-   "note": "design R built; independent review in progress"
+   "pct": 100,
+   "note": "reviewed, fixed, rescreened and frozen"
   },
   {
    "label": "Part 1: no fade at home",
    "pct": 0,
-   "note": "not run yet"
+   "note": "home practice stage next"
   },
   {
    "label": "Part 2: learning beats volume",

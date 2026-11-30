@@ -1,6 +1,6 @@
 export const CFG = Object.freeze({ flies: 16, roots: 8, branches: 4, depth: 12, frequencies: 4096,
   field: 17, life: 2000, wipe: 5000, sample: 100, epochTicks: 1000, t0: 20000, t1: 80000 });
-export const ARMS = Object.freeze(['FULL', 'FEED', 'FROZEN', 'WIPE', 'NOINHERIT', 'VMFEED', 'SRCONLY', 'ALLGRANT', 'CLOCK']);
+export const ARMS = Object.freeze(['FULL', 'FEED', 'FROZEN', 'WIPE', 'NOINHERIT', 'VMFEED', 'SRCONLY', 'ALLGRANT', 'CLOCK', 'CLOCK3']);
 const { flies, frequencies, field, life, wipe, sample, roots, branches, depth } = CFG;
 const mod = x => (x % field + field) % field;
 function hash(x) {
@@ -81,10 +81,16 @@ function install(p, id, level, law, t) {
   p.fitCount++; p.ever.add(id);
   p.depthFits[level] = (p.depthFits[level] || 0) + 1;
 }
+// Amendment R1 (pre-freeze review, required change 1): every learning arm revises on a contradictory label. A held
+// fit that disagrees with a new label is dropped and the label starts a new fit; an unfitted point at the same input
+// is refreshed. This uses labels only, never the score.
 function observe(p, id, level, x, y, t) {
   const n = p.bk.notes.get(id);
   if (!n) p.bk.notes.set(id, { x, y });
-  else if (n.a === undefined && n.x !== x) install(p, id, level, fit(n.x, n.y, x, y), t);
+  else if (n.a !== undefined) {
+    if (mod(n.a * x + n.b) !== y) { remove(p.bk, n); p.contradictions++; p.bk.notes.set(id, { x, y }); }
+  } else if (n.x === x) n.y = y;
+  else install(p, id, level, fit(n.x, n.y, x, y), t);
 }
 // Only the external curriculum uses this iterator. Cycle on finite forests.
 function* breadthFirst(f) {
@@ -133,11 +139,13 @@ export function run(seed, arm, horizon = CFG.t1, opts = {}) {
   const ticket = stream(hash(seed ^ 0x9a45f319)), feed = stream(hash(seed ^ 0x7134ced1));
   const place = stream(hash(seed ^ 0x564d4645));
   const vm = arm === 'VMFEED' ? counts(opts.grantsPerPlot, horizon, arm).map(n => placed(n, horizon, place)) : null;
-  const clock = arm === 'CLOCK' ? counts(opts.fitsPerPlot, horizon, arm) : null;
-  const seesOutcome = !['SRCONLY', 'ALLGRANT', 'CLOCK'].includes(arm);
+  const clock = arm === 'CLOCK' || arm === 'CLOCK3' ? counts(opts.fitsPerPlot, horizon, arm) : null;
+  const seesOutcome = !['SRCONLY', 'ALLGRANT', 'CLOCK', 'CLOCK3'].includes(arm);
+  // CLOCK delivers evenly (gated). CLOCK3 (reported only, review change 5) delivers floor((t/T1)^3 * N) by tick t.
+  const due = arm === 'CLOCK3' ? (n, t) => Number(BigInt(t) ** 3n * BigInt(n) / BigInt(horizon) ** 3n) : (n, t) => Math.floor(t * n / horizon);
   const plots = Array.from({ length: flies }, (_, i) => {
     const forest = checked((opts.forest ?? createForest)(seed, i));
-    return { forest, bk: book(), ever: new Set(), fitCount: 0, depthFits: [], grants: 0, birth: 0,
+    return { forest, bk: book(), ever: new Set(), fitCount: 0, contradictions: 0, depthFits: [], grants: 0, birth: 0,
       curriculum: clock && breadthFirst(forest), nextBirth: 1 + life - Math.floor((i + 0.5) * life / flies) };
   });
   const traj = [];
@@ -157,21 +165,21 @@ export function run(seed, arm, horizon = CFG.t1, opts = {}) {
       const x = draw(ticket, field), guess = draw(ticket, field), seal = draw(ticket, field), px = draw(ticket, field);
       const blindGrant = draw(feed, field) === 0;
       const candidates = p.bk.bands.get(wind), source = candidates?.[Math.floor(choose * candidates.length)];
-      let delta = 0, correct;
+      let delta = 0, correct, refuted = false;
       if (source) {
         keyed++; inheritedUses += Number(source.tick < p.birth);
         const [a, b] = p.forest.law(source.id, epoch);
         delta = mod((a - source.a) * x + b - source.b);
         correct = delta === 0;
         if (correct) keyedWins++;
-        else if (seesOutcome) { remove(p.bk, source); refutations++; }
+        else if (seesOutcome) { remove(p.bk, source); refutations++; refuted = true; }
       } else {
         correct = guess === seal;
         if (correct) blindWins++;
       }
       attempts++; cap += Number(correct);
       if (clock) {
-        if (Math.floor(t * clock[pi] / horizon) > p.fitCount) {
+        while (due(clock[pi], t) > p.fitCount) {
           const [id, level] = p.curriculum.next().value;
           install(p, id, level, p.forest.law(id, epoch), t);
         }
@@ -181,7 +189,8 @@ export function run(seed, arm, horizon = CFG.t1, opts = {}) {
         arm === 'SRCONLY' ? !!source || blindGrant : arm === 'ALLGRANT' || correct;
       if (!grant) continue;
       p.grants++;
-      if (source?.fan === 0) continue;
+      // A source refuted on this tick (FEED, VMFEED external grants) gives no reading (review change 1).
+      if (refuted || source?.fan === 0) continue;
       const target = source ? p.forest.child(source.id, (w >>> 12) % source.fan) : p.forest.root((w >>> 14) % p.forest.roots);
       const level = source ? source.level + 1 : 0;
       const [a, b] = p.forest.law(target, epoch);
@@ -194,15 +203,15 @@ export function run(seed, arm, horizon = CFG.t1, opts = {}) {
   }
   const sum = xs => xs.reduce((a, b) => a + b, 0);
   const fitsPerPlot = plots.map(p => p.fitCount), grantsPerPlot = plots.map(p => p.grants);
-  const ever = sum(plots.map(p => p.ever.size)), held = sum(plots.map(p => p.bk.fitted));
+  const contradictions = sum(plots.map(p => p.contradictions)), ever = sum(plots.map(p => p.ever.size)), held = sum(plots.map(p => p.bk.fitted));
   const reachable = sum(plots.map(p => p.forest.roots + p.bk.childSum)), grants = sum(grantsPerPlot);
   const [, , k, bands] = traj.at(-1);
   const depthFits = Array.from({ length: Math.max(...plots.map(p => p.depthFits.length)) }, (_, d) => sum(plots.map(p => p.depthFits[d] || 0)));
   if (attempts !== horizon * flies || cap !== blindWins + keyedWins || k > held || held > ever ||
-      sum(depthFits) !== sum(fitsPerPlot) || (!clock && held !== sum(fitsPerPlot) - erasedFits - refutations) ||
-      keyedWins > keyed || grants > attempts || labels > grants || (!seesOutcome && refutations !== 0))
+      sum(depthFits) !== sum(fitsPerPlot) || (!clock && held !== sum(fitsPerPlot) - erasedFits - refutations - contradictions) ||
+      (clock && fitsPerPlot.some((n, i) => n !== clock[i])) || keyedWins > keyed || grants > attempts || labels > grants || (!seesOutcome && refutations !== 0))
     throw new Error('budget, scoring or notebook invariant');
   return { seed, arm, traj, attempts, cap, k, ever, held, reachable, bands, bandSlots: flies * frequencies,
     fitsPerPlot, grantsPerPlot, depthFits, keyed, keyedWins, blindWins, grants, labels, rootLabels, shiftedLabels,
-    inheritedUses, deaths, nonemptyErases, erasedFits, erasedPoints, refutations };
+    inheritedUses, deaths, nonemptyErases, erasedFits, erasedPoints, refutations, contradictions };
 }

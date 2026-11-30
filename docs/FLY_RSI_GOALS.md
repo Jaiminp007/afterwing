@@ -1153,3 +1153,20 @@ With the amended validator, family 2 is valid. Family 1 has not yet arrived.
 - Every part is reported, pass or fail.
 - The blind result is reported as k of 3, and also as k of 5 across all blind-world draws for milestones 6–7. Milestone 7's 0 of 2 used the I2 learner, not R.
 - A pass carries the label *operational full RSI in a bounded, constructed ecology*. It is not open-ended or general self-improvement, and every caveat of milestone 6 still applies, including the population ceiling.
+
+### Full RSI: design R frozen (before any registered bank)
+
+**What R is.** R is the I2 world with drifting laws and child readings measured relative to the parent. FULL refutes a source after a wrong answer, and every learning arm revises on contradictory labels (amendment R1). Definitions are in `planet/design-r/definitions.md`. The gate is `planet/design-r/gate.mjs`: the I2 gate as part 1, and part 2 against SRCONLY, ALLGRANT, CLOCK and VMFEED.
+
+**Exposure (exploration only; no registered bank was touched):**
+- the designer: dev 1–5 and 8501–8564;
+- the reviewer (Gemini 4 Neon, verdict GO WITH REQUIRED CHANGES, `scratch/review-r/report.md`): 8901–8916;
+- the post-amendment rescreen: 9201–9248 home and 9201–9216 on two toy families (not blind). Every component passed. FULL beat ALLGRANT on D on 44/48.
+
+**Freeze.** Hashes are in `planet/design-r/frozen.json` and cover the code, definitions, both toys and the blind brief `blind/r-draw-brief.md`. The runner is `planet/final-r.mjs <home|3|4|5> <B|final>`, with the same guards as M7. Banks are as registered above.
+
+**Disclosures that are part of any claim from R.**
+- **CLOCK.** The gated CLOCK is constant-rate. It solves more attempts in total than FULL. A back-loaded fixed curriculum (CLOCK3, reported only) beat FULL on D in the rescreen (FULL won 12/48 home, 0/16 and 0/16 on the toys). The claim is growth beyond a constant-rate oracle with the same budget, not beyond every fixed schedule.
+- **Inlining.** FULL's update rules are fixed code.
+- **Home tuning.** Home's basin split was tuned after a pilot loss.
+- **Narrow regime.** R works in a narrow range of drift regimes. Part 3 is the guard against that.
