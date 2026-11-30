@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-30T01:14:07.112Z",
+ "updated": "2026-11-30T01:28:52.397Z",
  "summary": "Next step: the hive passed, but its speed-up came from more flies. Now building flies whose ways of discovering things improve, so they speed up even with a fixed population.",
  "bars": [
   {
-   "label": "Overall progress",
-   "pct": 5,
-   "note": "next step: flies whose ways of learning get better"
+   "label": "Journey to full RSI",
+   "pct": 50,
+   "note": "4 of 8 milestones done: L2, L3, L4 (L3 standard), self-building hive"
   },
   {
-   "label": "Methods get better",
-   "pct": 0,
-   "note": "not tested yet"
+   "label": "This stage: the improver improves",
+   "pct": 5,
+   "note": "two designs being built"
   },
   {
    "label": "Faster with fixed population",
