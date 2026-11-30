@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T18:26:56.877Z",
- "summary": "Full RSI test: parts 1 and 2 passed at home. Blind worlds: world 5 (bellstone shafts) FAILED its practice stage. The flies never got going there (speed-up on 0 of 48 seeds). World 4 is running now (about 2 hours; its world is huge). World 3 is still being written. Two of these three must pass.",
+ "updated": "2026-11-30T18:33:06.482Z",
+ "summary": "Full RSI: NOT SHOWN. The design passed at home (parts 1 and 2, 48 fresh seeds), but two of the three blind worlds failed their practice stage. In both, the flies kept improving but never reached the required speed-up. Since 2 of 3 had to pass, part 3 can no longer pass. World 4 is still running and will be reported.",
  "bars": [
   {
    "label": "Journey to full RSI",
    "pct": 88,
-   "note": "home parts passed; blind worlds remaining"
+   "note": "home passed; blind worlds failed (full RSI not shown)"
   },
   {
    "label": "Full RSI test: design",
@@ -24,8 +24,8 @@
   },
   {
    "label": "Part 3: 2 of 3 blind worlds",
-   "pct": 30,
-   "note": "world 5 failed; world 4 running; world 3 being written"
+   "pct": 0,
+   "note": "FAILED: worlds 3 and 5 failed; world 4 still running"
   }
  ],
  "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",
@@ -69,6 +69,10 @@
   {
    "title": "7. Blind universes — Not shown (0 of 2)",
    "line": "In outsiders’ worlds the flies still beat every control, but the speed-up was too small and small worlds ran out."
+  },
+  {
+   "title": "Full RSI (combined test) — Not shown",
+   "line": "Passed at home on 48 fresh seeds, beating learners that ignore right and wrong, but failed in 2 of 3 blind worlds."
   }
  ]
 }

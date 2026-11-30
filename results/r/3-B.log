@@ -1,0 +1,28 @@
+exit 0
+FULL order/factor/A+ 48 0 7 paired D/A - - of 48
+FEED order/factor/A+ 5 0 24 paired D/A 48 8 of 48
+FROZEN order/factor/A+ 3 0 0 paired D/A 48 7 of 48
+WIPE order/factor/A+ 4 0 26 paired D/A 48 9 of 48
+NOINHERIT order/factor/A+ 2 0 27 paired D/A 48 7 of 48
+VMFEED order/factor/A+ 5 0 22 paired D/A 48 6 of 48
+SRCONLY order/factor/A+ 44 0 0 paired D/A 48 42 of 48
+ALLGRANT order/factor/A+ 47 0 0 paired D/A 48 44 of 48
+CLOCK order/factor/A+ 47 0 0 paired D/A 1 48 of 48
+CLOCK3 order/factor/A+ 48 48 48 paired D/A 0 0 of 48
+{
+  a: false,
+  b: false,
+  headroom: true,
+  late: true,
+  c: true,
+  d: false,
+  e: true,
+  integrity: true,
+  part2: false,
+  pass: false,
+  elapsedSec: 319.3280295,
+  cpuSec: 311.062
+}
+family 3 stage B complete: run b5d8d2d1-7478-41e1-a770-f81c24a6c55c. Commit and push results/r/3-B.* now.
+
+[exited with code 0]

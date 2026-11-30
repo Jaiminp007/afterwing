@@ -799,3 +799,23 @@ Banks 978501–978548 and 979401–979448 were never run.
 - **Bounded world.** There are 289 affine maps, an 80k horizon, and a ceiling of 16 solves per tick.
 
 **What is still open.** Part 3, the blind worlds, is still to run. Full RSI is not yet shown.
+
+## Full RSI, blind worlds (part 3): blind families 3 and 5 FAIL stage B. Full RSI is NOT SHOWN.
+
+- **Family 5** (bellstone shafts, blind GPT-6.2 Astra via Devin), stage B 983401–983448: **FAIL.**
+  - FULL's own factor test held on 0/48 seeds and its order test on 10/48.
+  - (b) failed: some seeds were exhausted.
+  - Late window and (d) failed.
+  - Part 2 failed: FULL beat SRCONLY and ALLGRANT on D on only 4/48 and 6/48 seeds, and CLOCK on D on 0/48.
+- **Family 3** (stratified reef and kelp-vein forests, blind Gemini 4 Neon), stage B 983201–983248: **FAIL.**
+  - FULL's own order test held on 48/48 seeds, but the factor test on 0/48.
+  - (b) and (d) failed.
+  - In part 2, FULL beat CLOCK on D on only 1/48 seeds, though it beat SRCONLY and ALLGRANT on D 48/48.
+- **Neither family's final was run.** The banks 983501–983548 and 983701–983748 are unused.
+- **Family 4** (clade-season forests, blind Claude Opus): stage B is still running and will be reported. Part 3 needs at least 2 of 3 families to pass, so it can no longer pass.
+- **Incident.** The first draw-5 author, GPT-6.2 Astra via Pi, failed on an expired OAuth token before writing anything. The same model was re-drawn through Devin.
+
+**Verdict.**
+- **Operational full RSI is NOT SHOWN.** Parts 1 and 2 passed at home (fresh final), and part 3 fails.
+- **What part 3 found.** R's no-fade-plus-learning advantage depends on its home world's drift regime. In both failed blind worlds, FULL's solve rate grew too little: it never reached the required 1.2× speed-up between quarters, and it did not out-grow a constant-rate handout schedule.
+- **Count so far.** The blind count is 0 of 2 decided, with 1 still running; across milestones 6–7 it is 0 of 4 decided.

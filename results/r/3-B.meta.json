@@ -1,0 +1,26 @@
+{
+ "design": "R",
+ "family": "3",
+ "famSha": "e6f82269e170392c52b62ef2b2f864627d07a270fc67d3b2577b078d1c38ffed",
+ "stage": "B",
+ "bank": [
+  983201,
+  983248
+ ],
+ "runId": "b5d8d2d1-7478-41e1-a770-f81c24a6c55c",
+ "node": "v22.19.0",
+ "head": "476ccec3048f56cdb4698f7cc43c8f8b3a508f7e",
+ "cwd": "C:\\Users\\nisar\\.t3\\worktrees\\fly-ecosystem\\l4-work-ce23af7c179e43c3",
+ "sha": {
+  "planet/design-r/world.mjs": "8af42f5b36f24980f8961d6d363fb6822039f0cccdaf3b98405c45638ff8a751",
+  "planet/design-r/gate.mjs": "38c522e1d22b146bdff9ef7341de53e9e4caaaef0b06ec87983618cdf13b177a",
+  "planet/design-r/stage.mjs": "7099a4085c7e64ff978eb9d1ce052ca52192b82ebf924cf9fae019336d9c8710",
+  "planet/design-r/validate.mjs": "8dc0f56a9c1ad631334ada8dd0cbf5d9aed13d7ab8fff1a112ff7d8910f2333e",
+  "planet/design-r/check.mjs": "895fd602f649aed9fd0ed8b4df487efa6d917efb2a3b21466e0b854687c2fc0a",
+  "planet/design-r/definitions.md": "d7a8f2a0f8f834b8a25b83b0a1d183fab2bcb0ac1564de19467a409f981d266b",
+  "planet/design-r/toy-family.mjs": "fe0ebafd741a9f7fa2fd9384c3ca156e97b5903194703cd7b9c121c7c3785b9c",
+  "planet/design-r/toy-ragged.mjs": "a7319c3723262af83e36827c9a150a0b6862537c53b2ac909641adae17803148",
+  "blind/r-draw-brief.md": "faee5f63979dbb475fa51acad2e9c180c720dffe6352f038d6204949bf284c9d"
+ },
+ "started": "2026-11-30T18:27:26.867Z"
+}
