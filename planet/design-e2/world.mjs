@@ -94,7 +94,7 @@ export function run(seed, arm, cfg = {}, hooks = {}) {
   // the pending target; a share of mixed evidence is dropped (it cannot move without retargeting survivors).
   let shufLaws = 0, shufRefs = 0, shufConf = 0, shufDropped = 0;
   const survivorSnap = (i, id) => {
-    const refs = []; for (const h of perm[i]) { const b = refBy[i * H + h]; if (b !== -1 && b !== id) refs.push(h * 4096 + b); }
+    const refs = []; for (const h of perm[i]) { const b = refBy[i * H + h]; if (b !== -1 && b !== id) refs.push(h + ':' + b); }
     const cb = confBy[i].filter(b => b !== id);
     return { refs, law: lawBy[i] !== id ? law[i] : null, confH: cb.length ? confH[i] : null, confBy: cb };
   };
@@ -109,8 +109,8 @@ export function run(seed, arm, cfg = {}, hooks = {}) {
       // Expire everything the deceased wrote.
       for (const h of ownRefs) { refBy[i * H + h] = -1; nRef[i]--; }
       if (ownLaw) { law[i] = -1; lawBy[i] = -1; changed = true; }
-      let keptConf = 0;
-      if (ownConf) { confBy[i] = confBy[i].filter(b => b !== id); keptConf = confBy[i].length; }
+      if (ownConf) confBy[i] = confBy[i].filter(b => b !== id);
+      const keptConf = confBy[i].length; // survivors' (and anonymous) matches on the pending target
       if (arm === 'NOINHERIT') {
         if (ownConf) { conf[i] = keptConf; if (!keptConf) confH[i] = -1; }
         continue;

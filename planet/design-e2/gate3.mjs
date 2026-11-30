@@ -64,7 +64,7 @@ if (process.argv[1]?.endsWith('gate3.mjs')) {
   const R = {};
   for (const arm of ARMS) R[arm] = SEEDS.map(seed => { const t0 = Date.now(), r = run(seed, arm); return { ...score(r), sec: (Date.now() - t0) / 1000 }; });
   const { S, v } = verdictOf(R);
-  writeFileSync(out, JSON.stringify({ seeds: SEEDS, T, cfg: CFG, arms: ARMS, perSeed: R, summary: S, verdict: v }, null, 1));
+  writeFileSync(out, JSON.stringify({ runId: process.env.E2_RUN_ID ?? null, seeds: SEEDS, T, cfg: CFG, arms: ARMS, perSeed: R, summary: S, verdict: v }, null, 1));
   const f = s => `${s.k}/${s.n}${s.ties ? ` (ties ${s.ties})` : ''} p=${s.p.toExponential(2)}`;
   for (const a of ARMS) { const s = S[a]; console.log(a.padEnd(9), 'accel', f(s.accel), '| notPlat', f(s.notPlateau), '| joint', s.jointSeeds, '| G1', s.passesG1, '| A>0', f(s.A_pos), '| medCT', s.medCT, 'ratio', s.medRatio.toFixed(2), 'K*', s.medKStarT, 'labels', s.medLabelsT, s.pairedAccelVsFull ? `| FULL>X accel ${f(s.pairedAccelVsFull)}` : ''); }
   console.log('A_FULL > A_FEED', f(S.FEED.pairedA_FULLgtFEED));

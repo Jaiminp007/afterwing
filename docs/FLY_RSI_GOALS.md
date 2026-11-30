@@ -1022,3 +1022,18 @@ The compliance re-check by the same Astra/Sol reviewer found five blocking issue
 - whether FULL learns more per example (the reviewer's checkpoint found no per-example advantage, which neither establishes nor rules one out).
 
 FEED also differs in *which* puzzles are labeled (fresh unconditioned ones, rather than the hive's own solves). The learning algorithm never changes. The world is bounded and constructed.
+
+### RSI-2 amendment 2 (re-check, `scratch/review-astra-rsi2/recheck.md`; made before any registered bank was run)
+
+The re-check confirmed fixes 2, 4 and 5 and found two remaining blocking issues. Both are fixed:
+
+1. **SHUFFLE could still refute a survivor's pending confirmation target** (27 times in 22,440 handoffs on seed 8802). This happened when the deceased had no match there. Survivors' pending targets are now excluded from the free slots whether or not the deceased contributed. A fixture now fails on any newly added refutation of a survivor's pending target. Against the reverted code it reports exactly 27 violations; against the fixed code, 0.
+2. **The B result was not bound to its marker, and the marker was checkout-local.** The runner now does four things:
+   - gives each start a random run id, which is written into the result;
+   - writes a completion record binding the run id to the sha256 of the result bytes;
+   - keeps start and completion records both in `results/rsi2/` and machine-wide in the git common directory, which every worktree on this machine shares;
+   - before any start, refuses if a record for that stage exists locally, machine-wide, or on `origin/l3-continue`.
+
+   The final additionally requires that B's records are identical in both places, match the result bytes and run id, and are committed and pushed.
+
+The re-check also counted SHUFFLE's activity on the 16 amended exploration worlds: 196,016 refutations and 145,859 matches moved, 25,367 records dropped, and no laws moved. This confirms it scrambles content rather than acting as NOINHERIT, but no scrambled law was ever exercised.

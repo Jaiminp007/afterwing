@@ -49,6 +49,7 @@ const shuffleCheck = (seed, cfg) => {
     if (A.refs.length !== B.refs.length + e.refsMoved) bad++;              // exactly the moved ones added
     if (B.law !== null && A.law !== B.law) bad++;                          // a survivor's law untouched
     if (B.confH !== null && (A.confH !== B.confH || JSON.stringify(A.confBy) !== JSON.stringify(B.confBy))) bad++; // survivor pending evidence untouched
+    if (B.confH !== null && A.refs.some(s => s.split(':')[0] === String(B.confH) && !B.refs.includes(s))) bad++; // ...and never refuted by a moved record
     if (e.ownLaw && !e.lawMoved) bad++;
   } });
   return { r, ev, bad, refs, laws, mixed, conf };

@@ -1,10 +1,10 @@
 {
- "note": "sha256 references frozen with RSI-2 amendment 1, before any registered bank",
+ "note": "sha256 references frozen with RSI-2 amendment 2, before any registered bank",
  "sha256": {
-  "planet/design-e2/world.mjs": "2039ab5b1bee0a9afc8a05a9965d65bc463180b8f747aa4b40985f49b3ed67d9",
-  "planet/design-e2/gate3.mjs": "20dfead0453afeaaf19c99aea9409dd9deaa7bddd5cf4c52a6f37a34227e2723",
+  "planet/design-e2/world.mjs": "bb22ebc1eef2557c182a6d291c9a581f6949abecbdd6402f6061d0ed6a670853",
+  "planet/design-e2/gate3.mjs": "a14d641d458ffed6260df75fd0855f9983dc53516673e6e7a3fa11cbd8d4212b",
   "planet/design-e2/definitions.md": "f06e09d015250c2d0d5fe5be5320cff72c7fe29edf2913d9297cb8ff7dc3dd56",
-  "planet/design-e2/fixtures.mjs": "0b99a624fb66293bb63231e683c2c6f2dd4978fc3ffb426d7c658f8577467a34",
-  "planet/final-e2.mjs": "15d2015bf8ecc7b5dc1c461a08147b42d7609c972e00c744e3df0ba3dc056776"
+  "planet/design-e2/fixtures.mjs": "f1876dff075b16bf0fb7f95672fa39d0e746d1a0ba53819650603dd4b2d59257",
+  "planet/final-e2.mjs": "b827e24b470a908e7bd414e9495aefce4dc4a9db94c9b050ded1ac4accc15a88"
  }
 }
