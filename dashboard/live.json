@@ -2,8 +2,8 @@
  "bars": [
   {
    "label": "Journey to full RSI",
-   "pct": 50,
-   "note": "4 of 8 milestones done: L2, L3, L4 (L3 standard), self-building hive"
+   "pct": 62,
+   "note": "5 of 8 milestones done (incl. 3D viewer); see the list"
   },
   {
    "label": "This stage: the improver improves",
@@ -36,24 +36,32 @@
  },
  "achieved": [
   {
-   "title": "Planet goal: passed",
-   "line": "Flies write a growing comb and invent words to compress it; each generation gets further, faster, on 48 of 48 fresh worlds."
-  },
-  {
-   "title": "L2: learning to learn",
+   "title": "1. Learning to learn \u2014 Done",
    "line": "Flies that tune their own learning beat flies with fixed learning."
   },
   {
-   "title": "L3: improving the improver",
-   "line": "An inherited sense of where to search beats fixed, evolved and fake versions, in its own world and 1 of 3 outside worlds."
+   "title": "2. Improving the improver \u2014 Done (narrow)",
+   "line": "Works in its own world and in 1 of 3 outside worlds."
   },
   {
-   "title": "L4 at the L3 standard",
-   "line": "A third level that improves the second gave 2.58\u00d7 the gain, but only in the world it was built for."
+   "title": "3. A third level \u2014 Partly",
+   "line": "Passed in the world it was built for, not in outside worlds. (The strictest version is mathematically impossible.)"
   },
   {
-   "title": "Strict L4",
-   "line": "Proven impossible as originally defined: a hierarchy is itself a flat learner."
+   "title": "4. Self-building hive \u2014 Done",
+   "line": "Each generation gets further, faster, on 48 of 48 fresh worlds, but the speed-up comes from more flies."
+  },
+  {
+   "title": "5. Better methods, fixed population \u2014 Running",
+   "line": "Two designs pass practice tests; real test still to come."
+  },
+  {
+   "title": "6\u20137. No fade, blind universes \u2014 Next",
+   "line": "Keep accelerating on longer runs, in worlds no human designed."
+  },
+  {
+   "title": "8. 3D microverse \u2014 Done",
+   "line": "See the hive grow at /microverse3d."
   }
  ]
 }
