@@ -1117,3 +1117,39 @@ Under the frozen validator, family 2 (`blind/m7-world-2.mjs`, "five habitats", b
 That rule was never in the authors' brief. The brief explicitly allowed "many sites on a few frequencies", so the author complied with the brief and the validator was stricter than it. The rule is removed. Nothing else changes: not the gate, the learner, the arms, the banks or the brief. No simulation of any family had been run, so no outcome informed this change. Frozen hashes were updated for `planet/m7/validate.mjs` only.
 
 With the amended validator, family 2 is valid. Family 1 has not yet arrived.
+
+## Full RSI registration: the bar (frozen before any design, code or run)
+
+**Why.** The user asked to continue "until full RSI has been done" and chose the combined definition below. The strict version (the learner improves its own update rule) is excluded: any fixed-code learner equals a fixed rule that reads its history (the inlining limit, see strict L4 and RSI-3), so no experiment could ever separate it.
+
+**Definition.** *Operational full RSI* is shown if, and only if, all three parts pass. Each part is decided by a fresh final on a bank that no one has seen.
+
+1. **No fade, at home.** A new frozen design R, in its own world, passes every component of the I2 gate (`planet/design-i2/definitions.md`): (a), (b), headroom, the late window, (c), (d), (e) and integrity. Every gated test is an exact one-sided sign test over 48 seeds with an integer tail, p < .01 and ties counted as non-wins.
+2. **The learning is what matters, at home.** On the same final, FULL beats each of these comparators on paired D and on paired A (sign tests as above):
+   - **SRCONLY:** a grant on every keyed visit, whether or not the answer is correct.
+   - **ALLGRANT:** a grant on every attempt, with the same source policy.
+   - **CLOCK:** a fixed external curriculum that supplies true breadth-first laws on a schedule, matched to FULL's total fit count per plot on the same seed.
+   - **VMFEED:** as in I2.
+
+   In I2, SRCONLY and ALLGRANT tied FULL because a notebook entry was never wrong, so the outcome carried no information. R must change the world so that it does, and the gate must decide whether that mattered.
+3. **Blind worlds.** Three new blind authors (new draws, not milestone 7's two) each write a family under a brief frozen before the draws. The brief may state that worlds are deep and open-ended, and must state R's declared mechanism. Part 3 passes if at least 2 of the 3 families pass their fresh finals under parts 1 and 2 combined. Parts 1 and 2 are scored by R's frozen gate, unchanged, inside each family. A family that is structurally invalid under the frozen validator is reported as invalid and does not count toward n.
+
+**Banks** (audited clean, apart from reserved-range notes and timestamp false positives):
+
+| Run | Stage B | Final (only if B passes) |
+|---|---|---|
+| Home (parts 1–2) | 983001–983048 | 983101–983148 |
+| Blind family 3 | 983201–983248 | 983501–983548 |
+| Blind family 4 | 983901–983948 | 983601–983648 |
+| Blind family 5 | 983401–983448 | 983701–983748 |
+
+**Procedure.**
+- R is designed and reviewed on exploration seeds outside 960000–999999 only.
+- R's code, gate and the blind brief are then frozen, with sha256 references, and committed before stage B.
+- The home run goes first. If home stage B or the home final fails, full RSI is **not shown**: the blind draws still happen and are reported, but cannot rescue the claim.
+- No bar in this section changes after any R code exists. A disclosed amendment may fix only a defect that is unrelated to outcomes, before the affected run.
+
+**Reporting.**
+- Every part is reported, pass or fail.
+- The blind result is reported as k of 3, and also as k of 5 across all blind-world draws for milestones 6–7. Milestone 7's 0 of 2 used the I2 learner, not R.
+- A pass carries the label *operational full RSI in a bounded, constructed ecology*. It is not open-ended or general self-improvement, and every caveat of milestone 6 still applies, including the population ceiling.
