@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T00:51:16.814Z",
- "summary": "Practice test passed for the 'written hive': flies write discoveries into a comb and invent words that compress it, so each generation reaches further, faster.",
+ "updated": "2026-11-30T01:03:51.032Z",
+ "summary": "Two designs passed their practice tests (a written hive, and flies inventing by combining objects). An outside reviewer is now checking them before the real test on fresh worlds.",
  "bars": [
   {
    "label": "Overall progress",
-   "pct": 35,
-   "note": "one design passes its practice screen; second design still running"
+   "pct": 50,
+   "note": "two designs pass practice; independent review before the real test"
   },
   {
    "label": "Keeps getting better, faster",
@@ -25,7 +25,7 @@
   {
    "label": "Current run",
    "pct": 0,
-   "note": "waiting for the invention design"
+   "note": "waiting for the review"
   }
  ],
  "popTitle": "Written-hive design (16 practice worlds, final capability)",

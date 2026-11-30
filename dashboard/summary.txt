@@ -1,1 +1,1 @@
-Practice test passed for the 'written hive': flies write discoveries into a comb and invent words that compress it, so each generation reaches further, faster.
+Two designs passed their practice tests (a written hive, and flies inventing by combining objects). An outside reviewer is now checking them before the real test on fresh worlds.
