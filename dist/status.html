@@ -160,7 +160,7 @@ try { const seed = document.getElementById('seed'); if (seed && seed.textContent
 async function getJSON(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { const r = await fetch(url, { cache: 'no-store', signal: c.signal }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } }
 async function tick() {
   const remote = location.hostname.endsWith('vercel.app');
-  const urls = remote ? ['/status.json?t=' + Date.now(), 'https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now()] : ['/status.json'];
+  const urls = remote ? ['https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now(), '/status.json?t=' + Date.now()] : ['/status.json'];
   for (const u of urls) { try { render(await getJSON(u)); return; } catch (e) {} }
 }
 tick(); setInterval(tick, location.hostname.endsWith('vercel.app') ? 60000 : 5000);
