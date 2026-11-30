@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T18:13:26.246Z",
- "summary": "Full RSI test: parts 1 and 2 PASSED at home on 48 fresh seeds. The flies kept speeding up and beat every gated control, including learners that ignore right and wrong (48/48 and 44/48). Caveat: a fixed handout schedule that ramps up late still grows faster. Next: 3 blind worlds written by outside authors; at least 2 must pass.",
+ "updated": "2026-11-30T18:26:56.877Z",
+ "summary": "Full RSI test: parts 1 and 2 passed at home. Blind worlds: world 5 (bellstone shafts) FAILED its practice stage. The flies never got going there (speed-up on 0 of 48 seeds). World 4 is running now (about 2 hours; its world is huge). World 3 is still being written. Two of these three must pass.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -24,8 +24,8 @@
   },
   {
    "label": "Part 3: 2 of 3 blind worlds",
-   "pct": 5,
-   "note": "blind authors drawing worlds now"
+   "pct": 30,
+   "note": "world 5 failed; world 4 running; world 3 being written"
   }
  ],
  "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",
