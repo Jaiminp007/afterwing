@@ -1,0 +1,15 @@
+FULL {"Lf":200}
+  s1 ratio 3.28 s5/ov 1.66 CT 44688 depth(T/3) 8.0 depth(T) 9.0 arrivals 8@1825,9@11375 2.32s
+  s2 ratio 25.20 s5/ov 1.98 CT 337156 depth(T/3) 9.0 depth(T) 11.0 arrivals 8@975,9@5750,10@9000,11@11175 4.323s
+  s3 ratio 1.29 s5/ov 1.11 CT 67427 depth(T/3) 9.0 depth(T) 9.0 arrivals 8@550,9@2625 3.082s
+  s4 ratio 4.08 s5/ov 1.30 CT 170152 depth(T/3) 10.0 depth(T) 10.0 arrivals 8@1475,9@3325,10@5875 3.592s
+FULL {"Lf":800}
+  s1 ratio 13.67 s5/ov 2.04 CT 108605 depth(T/3) 8.0 depth(T) 10.0 arrivals 8@3500,9@9225,10@11925 2.298s
+  s2 ratio 3.35 s5/ov 1.58 CT 67619 depth(T/3) 9.0 depth(T) 10.0 arrivals 8@2250,9@5325,10@18875 2.475s
+  s3 ratio 12.92 s5/ov 2.14 CT 104323 depth(T/3) 8.4 depth(T) 10.0 arrivals 8@3300,9@6825,10@13300 2.856s
+  s4 ratio 11.49 s5/ov 1.95 CT 112934 depth(T/3) 9.0 depth(T) 10.0 arrivals 8@3800,9@5575,10@12550 2.612s
+FULL {"N":500}
+  s1 ratio 4.67 s5/ov 1.76 CT 20757 depth(T/3) 8.0 depth(T) 9.0 arrivals 8@3625,9@12100 0.996s
+  s2 ratio 2.66 s5/ov 2.12 CT 41206 depth(T/3) 9.0 depth(T) 10.0 arrivals 8@1725,9@3375,10@17500 1.139s
+  s3 ratio 2.31 s5/ov 2.16 CT 16691 depth(T/3) 8.0 depth(T) 9.0 arrivals 8@975,9@16175 1.099s
+  s4 ratio 4.22 s5/ov 1.59 CT 23731 depth(T/3) 8.0 depth(T) 9.0 arrivals 8@2800,9@10075 1.29s

@@ -1,0 +1,5 @@
+FULL {"ticks":40000}
+  s1 ratio 3.62 s5/ov 2.09 CT 1911127 depth(T/3) 11.0 depth(T) 12.0 arrivals 8@1725,9@2750,10@3425,11@4600,12@29350 7.376s
+  s2 ratio 38.67 s5/ov 4.16 CT 763518 depth(T/3) 8.0 depth(T) 12.0 arrivals 8@1300,9@15350,10@21150,11@31975,12@35000 6.361s
+  s3 ratio 14.05 s5/ov 1.85 CT 717324 depth(T/3) 10.0 depth(T) 11.0 arrivals 8@950,9@8500,10@11450,11@22900 6.491s
+  s4 ratio 3.32 s5/ov 1.29 CT 347121 depth(T/3) 10.0 depth(T) 10.0 arrivals 8@1875,9@5525,10@11125 5.902s
