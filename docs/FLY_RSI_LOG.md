@@ -776,3 +776,26 @@ Neither blind family passed stage B, so neither final was run.
 Milestone 6's "no fade" therefore depends on a world with deep, open-ended structure, which the constructed tube forest has. Of the forests these blind authors drew, some had that structure and many did not. This mirrors L3-X (1 of 3) and L4-X (0 of 2).
 
 Banks 978501–978548 and 979401–979448 were never run.
+
+## Full RSI, home (design R): parts 1 and 2 PASSED (fresh final)
+
+**Result.** Stage B (983001–983048) passed. The fresh final (983101–983148) **passed every component**: (a), (b), headroom, late, (c), (d), (e), integrity, and part 2.
+
+| Measure (final, 48 seeds) | Result |
+|---|---|
+| FULL's own order / factor / A > 0 | 48 / 48 / 48 |
+| FULL beats FEED, FROZEN, WIPE, NOINHERIT, VMFEED on D and on A | 48/48 each |
+| Controls passing (a) on their own | none (at most 9/48 seeds on order, 0/48 on factor) |
+| Part 2: FULL beats SRCONLY on D / A | 48 / 48 |
+| Part 2: FULL beats ALLGRANT on D / A | 44 / 48 |
+| Part 2: FULL beats CLOCK on D / A | 48 / 48 |
+| Part 2: FULL beats VMFEED on D / A | 48 / 48 |
+| Reported only: FULL beats CLOCK3 (back-loaded fixed curriculum) on D / A | 5 / 48 |
+
+**Caveats, part of the claim.**
+- **Matched schedules can out-grow FULL.** A fixed external curriculum that is back-loaded (CLOCK3) out-grows FULL on D, and the constant-rate CLOCK solves more in total. FULL's growth beats a constant-rate oracle with the same budget, not every fixed schedule.
+- **Fixed update rules (inlining).** FULL's update rules are fixed code.
+- **Home was tuned.** It was tuned after a pilot loss and works in a narrow range of drift regimes.
+- **Bounded world.** There are 289 affine maps, an 80k horizon, and a ceiling of 16 solves per tick.
+
+**What is still open.** Part 3, the blind worlds, is still to run. Full RSI is not yet shown.

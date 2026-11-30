@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T18:07:31.522Z",
- "summary": "Full RSI test: the review found a real flaw. Learners that ignore right and wrong could beat the full system once they were allowed to drop notes that new readings contradict. Every arm now gets that rule. The full system still passed every check on fresh practice seeds, and the design is now frozen. Next: the home practice stage on registered seeds.",
+ "updated": "2026-11-30T18:13:26.246Z",
+ "summary": "Full RSI test: parts 1 and 2 PASSED at home on 48 fresh seeds. The flies kept speeding up and beat every gated control, including learners that ignore right and wrong (48/48 and 44/48). Caveat: a fixed handout schedule that ramps up late still grows faster. Next: 3 blind worlds written by outside authors; at least 2 must pass.",
  "bars": [
   {
    "label": "Journey to full RSI",
-   "pct": 79,
-   "note": "6 of 7 milestones done; combined final test started"
+   "pct": 88,
+   "note": "home parts passed; blind worlds remaining"
   },
   {
    "label": "Full RSI test: design",
@@ -14,18 +14,18 @@
   },
   {
    "label": "Part 1: no fade at home",
-   "pct": 0,
-   "note": "home practice stage next"
+   "pct": 100,
+   "note": "PASSED fresh final, 48/48"
   },
   {
    "label": "Part 2: learning beats volume",
-   "pct": 0,
-   "note": "not run yet"
+   "pct": 100,
+   "note": "PASSED (SRCONLY 48/48, ALLGRANT 44/48, CLOCK 48/48)"
   },
   {
    "label": "Part 3: 2 of 3 blind worlds",
-   "pct": 0,
-   "note": "not run yet"
+   "pct": 5,
+   "note": "blind authors drawing worlds now"
   }
  ],
  "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",

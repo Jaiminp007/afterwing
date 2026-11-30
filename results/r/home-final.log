@@ -1,0 +1,73 @@
+seed 983101 done
+seed 983102 done
+seed 983103 done
+seed 983104 done
+seed 983105 done
+seed 983106 done
+seed 983107 done
+seed 983108 done
+seed 983109 done
+seed 983110 done
+seed 983111 done
+seed 983112 done
+seed 983113 done
+seed 983114 done
+seed 983115 done
+seed 983116 done
+seed 983117 done
+seed 983118 done
+seed 983119 done
+seed 983120 done
+seed 983121 done
+seed 983122 done
+seed 983123 done
+seed 983124 done
+seed 983125 done
+seed 983126 done
+seed 983127 done
+seed 983128 done
+seed 983129 done
+seed 983130 done
+seed 983131 done
+seed 983132 done
+seed 983133 done
+seed 983134 done
+seed 983135 done
+seed 983136 done
+seed 983137 done
+seed 983138 done
+seed 983139 done
+seed 983140 done
+seed 983141 done
+seed 983142 done
+seed 983143 done
+seed 983144 done
+seed 983145 done
+seed 983146 done
+seed 983147 done
+seed 983148 done
+FULL order/factor/A+ 48 48 48 paired D/A - - of 48
+FEED order/factor/A+ 6 0 34 paired D/A 48 48 of 48
+FROZEN order/factor/A+ 6 0 0 paired D/A 48 48 of 48
+WIPE order/factor/A+ 6 0 30 paired D/A 48 48 of 48
+NOINHERIT order/factor/A+ 6 0 27 paired D/A 48 48 of 48
+VMFEED order/factor/A+ 9 0 41 paired D/A 48 48 of 48
+SRCONLY order/factor/A+ 48 48 48 paired D/A 48 48 of 48
+ALLGRANT order/factor/A+ 48 48 48 paired D/A 44 48 of 48
+CLOCK order/factor/A+ 48 48 9 paired D/A 48 48 of 48
+CLOCK3 order/factor/A+ 48 48 48 paired D/A 5 48 of 48
+{
+  a: true,
+  b: true,
+  headroom: true,
+  late: true,
+  c: true,
+  d: true,
+  e: true,
+  integrity: true,
+  part2: true,
+  pass: true,
+  elapsedSec: 152.4736443,
+  cpuSec: 150.891
+}
+family home stage final complete: run d3817028-62a1-47c6-a801-3085817793e1. Commit and push results/r/home-final.* now.
