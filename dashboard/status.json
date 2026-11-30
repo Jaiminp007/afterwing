@@ -1,31 +1,31 @@
 {
- "updated": "2026-11-30T18:33:06.482Z",
- "summary": "Full RSI: NOT SHOWN. The design passed at home (parts 1 and 2, 48 fresh seeds), but two of the three blind worlds failed their practice stage. In both, the flies kept improving but never reached the required speed-up. Since 2 of 3 had to pass, part 3 can no longer pass. World 4 is still running and will be reported.",
+ "updated": "2026-11-30T18:44:25.303Z",
+ "summary": "Round 1 of the full RSI test: NOT SHOWN (passed at home, failed in blind worlds). Round 2 is registered with the same bar and new seeds. The diagnosis: in the blind worlds, rules drifted faster than the flies could re-learn them. The new design must learn to re-learn faster in any world, then face 3 new blind worlds.",
  "bars": [
   {
    "label": "Journey to full RSI",
-   "pct": 88,
-   "note": "home passed; blind worlds failed (full RSI not shown)"
+   "pct": 80,
+   "note": "round 1 not shown; round 2 started"
   },
   {
-   "label": "Full RSI test: design",
-   "pct": 100,
-   "note": "reviewed, fixed, rescreened and frozen"
+   "label": "Round 2: design",
+   "pct": 5,
+   "note": "bar re-registered unchanged; designing faster re-learning"
   },
   {
    "label": "Part 1: no fade at home",
-   "pct": 100,
-   "note": "PASSED fresh final, 48/48"
+   "pct": 0,
+   "note": "round 2 not run yet"
   },
   {
    "label": "Part 2: learning beats volume",
-   "pct": 100,
-   "note": "PASSED (SRCONLY 48/48, ALLGRANT 44/48, CLOCK 48/48)"
+   "pct": 0,
+   "note": "round 2 not run yet"
   },
   {
    "label": "Part 3: 2 of 3 blind worlds",
    "pct": 0,
-   "note": "FAILED: worlds 3 and 5 failed; world 4 still running"
+   "note": "round 2 not run yet (round 1: 0 of 2 decided)"
   }
  ],
  "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",

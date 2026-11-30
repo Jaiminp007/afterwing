@@ -1170,3 +1170,34 @@ With the amended validator, family 2 is valid. Family 1 has not yet arrived.
 - **Inlining.** FULL's update rules are fixed code.
 - **Home tuning.** Home's basin split was tuned after a pilot loss.
 - **Narrow regime.** R works in a narrow range of drift regimes. Part 3 is the guard against that.
+
+## Full RSI round 2 registration (frozen before any round-2 design, code or run)
+
+**Why.** Round 1 (design R) is **not shown**: it passed at home, and blind families 3 and 5 failed stage B. That verdict stands and is not revisited. The user asked to "make it pass", which can only mean a new, honest attempt. Round 2 is a second attempt at the same claim and is always reported together with round 1.
+
+**Bar, unchanged.** It is the three-part bar of "Full RSI registration: the bar" above, word for word:
+- part 1, the I2 gate at home;
+- part 2, FULL beats SRCONLY, ALLGRANT, CLOCK and VMFEED on paired D and on paired A;
+- part 3, at least 2 of 3 new blind families pass their fresh finals under parts 1 and 2.
+
+The statistics, the 48-seed stages and the stage-B-then-final procedure are all unchanged. No threshold is relaxed.
+
+**What is new.**
+- **A new design, R2.** Diagnosis of round 1's stage B data, recorded after the verdict: in blind families 3 and 5, drift outpaced re-learning. Re-learning needed two fresh labels per site, so FULL churned shallow fits (refutations plus contradictions exceeded held fits) and never compounded.
+- **Exposed exploration worlds.** Blind families 3, 4 and 5 and their stage-B data have been seen, so they can never again be evidence. R2 may use them, and the round-1 reviewer's alternative drift regimes, as exploration worlds.
+- **New blind families 6, 7 and 8,** drawn after R2 and its brief are frozen. The draws use fresh agents and may include the round-1 author models.
+- **Round 1's family 4** (stage B still running at registration) stays a round-1 result only.
+
+**Banks** (audited clean, apart from reserved-range notes, uuid fragments and timestamp false positives):
+
+| Run | Stage B | Final (only if B passes) |
+|---|---|---|
+| Home R2 | 984201–984248 | 984401–984448 |
+| Blind family 6 | 984501–984548 | 986301–986348 |
+| Blind family 7 | 986101–986148 | 986401–986448 |
+| Blind family 8 | 986201–986248 | 986801–986848 |
+
+**Reporting.**
+- A round-2 pass is reported as *operational full RSI shown on the second registered attempt; round 1 not shown*.
+- Blind families are reported as k of 3 for round 2, and cumulatively across all blind draws since milestone 6, failures included.
+- If round 2 fails, there is no round 3 unless the user asks for it explicitly.
