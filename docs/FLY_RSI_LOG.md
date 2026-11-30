@@ -748,3 +748,31 @@ Stage B ran once (run `a3e5b10b`) with the unchanged I2 learner and gate. Result
 By its frozen protocol, family 2's final (979401–979448) is **not run**. Family 2 is reported as a failure for milestone 7.
 
 **Reading.** In this outsider's worlds the flies still keep getting faster: the rate rose every quarter on every seed, and FULL beat every control. But the speed-up is too small and runs out of forest on some worlds, so the registered claim does not transfer.
+
+## Milestone 7, family 1 ("macro-biome forests", blind Gemini Neon author): FAILS at stage B (stage B bank 977901–977948)
+
+Stage B ran once (run `214aacc4`) with the unchanged I2 learner and gate. Results are in `results/m7/f1-B.*`.
+
+- **(a) fails.** The ordering held on 41/48 seeds (p 3e-7), but the factor test held on only 28/48 (p .16). Median Q4/Q2 was 1.25, range 1.00–2.14.
+- **(b) fails.** FULL fitted more than half of the accessible sites on 9 of 48 seeds (median fraction 0.395, maximum 0.791).
+- **Passed:** headroom, the late window (41/48), (c) (FULL's D beat every control at 48/48), (d) and (e).
+- SRCONLY again tied FULL.
+
+The final (978501–978548) is **not run**.
+
+## Milestone 7 verdict: NOT SHOWN (0 of 2 blind families)
+
+Neither blind family passed stage B, so neither final was run.
+
+**What transferred:**
+- In both outsiders' universes, FULL beat every control on paired acceleration (48/48 in each family).
+- Its knowledge-acquisition slope rose (48/48 and 45/48).
+- Its solve rate mostly kept rising quarter on quarter (48/48 and 41/48).
+
+**What did not:**
+- The registered size of the speed-up, 1.2× from Q2 to Q4 (17/48 and 28/48).
+- Non-exhaustion: outsiders often drew small, shallow or law-repetitive forests that a lineage nearly uses up within 80,000 ticks.
+
+Milestone 6's "no fade" therefore depends on a world with deep, open-ended structure, which the constructed tube forest has. Of the forests these blind authors drew, some had that structure and many did not. This mirrors L3-X (1 of 3) and L4-X (0 of 2).
+
+Banks 978501–978548 and 979401–979448 were never run.
