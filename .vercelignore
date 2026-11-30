@@ -7,6 +7,7 @@
 !/dist/microverse.js
 !/dist/picker.js
 !/dist/favicon.svg
+!/dist/status.html
 !/microverse
 /microverse/*
 !/microverse/sim.mjs
