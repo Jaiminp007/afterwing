@@ -1,41 +1,41 @@
 {
- "updated": "2026-11-30T09:35:59.432Z",
- "summary": "Milestone 6: design I passed review and its 48-world practice stage. The one fresh test is running now.",
+ "updated": "2026-11-30T09:36:52.211Z",
+ "summary": "Milestone 6 passed: on 48 of 48 fresh worlds, a fixed population was still speeding up at 4x the usual run length (2.3x faster in the last quarter than the second), beating every control. Next: milestone 7, worlds no human designed.",
  "bars": [
   {
    "label": "Journey to full RSI",
-   "pct": 64,
-   "note": "5 of the 7 research milestones done; see the list"
+   "pct": 79,
+   "note": "6 of the 7 research milestones done; see the list"
   },
   {
-   "label": "This stage: no fade on long runs",
-   "pct": 80,
-   "note": "registered; practice stage passed 48/48"
+   "label": "This stage: worlds no human designed",
+   "pct": 5,
+   "note": "starting"
   },
   {
-   "label": "Still speeding up at 4x run length",
-   "pct": 100,
-   "note": "practice: 48 of 48 worlds still speeding up at 4x length"
+   "label": "Works in blind worlds",
+   "pct": 0,
+   "note": "not tested yet"
   },
   {
    "label": "Proven necessary (controls)",
-   "pct": 100,
-   "note": "practice: every control weaker on 48 of 48"
+   "pct": 0,
+   "note": "not tested yet"
   },
   {
    "label": "Current run",
-   "pct": 50,
-   "note": "fresh final running"
+   "pct": 0,
+   "note": "designing"
   }
  ],
- "popTitle": "Last passed: the almanac (discoveries per world, 48 fresh worlds)",
+ "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",
  "population": {
-  "Full system": 5431,
-  "Fixed-rate learner": 3791,
-  "No learning": 2511,
-  "No inheritance": 2511,
-  "Scrambled": 2511,
-  "Almanac wiped": 2553
+  "Full system": 2.61,
+  "Equal-volume feed": 0.98,
+  "Blind feed": 0.97,
+  "No learning": 0.94,
+  "Wiped notebooks": 0.97,
+  "No inheritance": 0.97
  },
  "achieved": [
   {
@@ -63,8 +63,12 @@
    "line": "A fixed rule reading the same history matched the flies exactly (same limit as the strict third level)."
   },
   {
-   "title": "6–7. No fade, blind universes — Next",
-   "line": "Keep accelerating on longer runs, in worlds no human designed."
+   "title": "6. No fade on long runs — Done (to 4x length)",
+   "line": "Still speeding up at 4x the usual run length on 48 of 48 fresh worlds. Cannot go on forever: a fixed population has a top speed."
+  },
+  {
+   "title": "7. Blind universes — Next",
+   "line": "Do the gains hold in worlds that outsiders designed without seeing our methods?"
   }
  ]
 }

@@ -701,3 +701,38 @@ with no extra observations or inherited state. The 8× advantage was over a comp
 **What F2 does support** (not registered): remembering which circuits worked in which contexts helps flies solve new laws and discover higher-level circuits.
 
 Designs F, G and F2 are kept as exploration evidence. RSI-2 (data flywheel) remains the strongest registered fixed-population result.
+
+## Milestone 6 final verdict (design I2, fresh bank 977701–977748): PASS
+
+Run on 2026-11-30 on this Windows machine with Node v22.19.0, frozen commit `23f0428`, run id `baa0ba86`; results in `results/m6/i2-final.*`. Stage B (977601–977648, run `5a5e20dc`) had passed every gated component at 48/48 before the final was opened. The final was run once.
+
+| Component | Result |
+|---|---|
+| (a) no fade: s(Q4) > s(Q3) > s(Q2), and s(Q4) > 1.2·s(Q2) | 48/48 and 48/48, p 3.6e-15 |
+| late window: last 10k increment > the previous 10k | 48/48 |
+| (b) not exhausted, and operational headroom | all 48 seeds (accessible fraction found 0.249–0.250; band coverage 0.160–0.192) |
+| (c) FULL's D beats FEED, FROZEN, WIPE, NOINHERIT and VMFEED, paired | 48/48 each |
+| (d) FULL A > 0; FULL A beats FEED and VMFEED | 48/48 each |
+| (e) FEED, FROZEN, WIPE and NOINHERIT fail (a) on their own | yes (their factor test was 0/48 for every one) |
+| integrity: VMFEED grants equal FULL's per plot; budgets exact | yes |
+
+**Descriptive.**
+- FULL's solve rate in Q4 was 2.22–2.44× its Q2 rate (median 2.34). The Q4 rate was 2.41–2.74 solves per tick, out of a ceiling of 16.
+- **SHUFFLE-type near-match, reported:** SRCONLY passed (a) on 48/48. FULL beat it on D on only 21/48 and on A on 21/48.
+- FEED and VMFEED each raised their own knowledge slope (A > 0 on 44/48 and 47/48), but neither passed (a).
+
+**Claim (frozen in the registration).** Through 80,000 ticks, 16 fixed-attempt lineages increased their solve rate and their rate of acquiring certified site predictors. Both rises exceeded those under a blind, independent grant and under an equal-volume, outcome-independent grant. Inherited notebooks determine which sites a lineage can access.
+
+**Not claimed:**
+- that correctness-contingent grants are necessary (SRCONLY ties FULL);
+- that every external budget fails (a fixed curriculum passes (a));
+- that new mathematical forms are discovered;
+- that the rise persists beyond T1. The reviewer's 320k probe reached the 16-per-tick ceiling. With fixed effort, "never fades" is impossible in principle.
+
+**Disclosed process.**
+- The headroom and late-window gates were motivated by that probe.
+- H was NO-GO.
+- I was screened on 8311–8326, and I2 explored on 8411–8426.
+- There were no execution incidents.
+
+**Status.** Milestone 6, "no fade", is SHOWN in this bounded form: through 4× the standard horizon, in a constructed world.
