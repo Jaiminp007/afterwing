@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T17:24:46.033Z",
- "summary": "New phase: a combined test for full RSI. The pass bar is fixed in advance: no fade at home, beating controls that ignore whether answers are right, and passing in at least 2 of 3 new blind worlds. Now designing the new world.",
+ "updated": "2026-11-30T17:39:02.036Z",
+ "summary": "Full RSI test: design R is built. Laws drift, so a fly's notes can go stale, and noticing a wrong answer matters. On practice seeds the full system beat every control on 48 of 48. That is not a result yet: an independent reviewer is now trying to break the design before it is frozen.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,8 +9,8 @@
   },
   {
    "label": "Full RSI test: design",
-   "pct": 5,
-   "note": "bar registered; designing world where right/wrong answers matter"
+   "pct": 45,
+   "note": "design R built; independent review in progress"
   },
   {
    "label": "Part 1: no fade at home",
