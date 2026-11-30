@@ -1,0 +1,13 @@
+{
+ "design": "c",
+ "bank": "981001-981048",
+ "head": "2e5db2cfe53c912b4dfc0d21ab37d63ee3315459",
+ "sha": {
+  "planet/design-c/world.mjs": "ce38237aedc9",
+  "planet/design-c/gate2.mjs": "b34f27a9b6a0",
+  "planet/design-c/definitions.md": "33c3f44b0ae0",
+  "planet/final.mjs": "1a924b6b63fb",
+  "scratch/planet-reg.md": "c39c062c24fa"
+ },
+ "started": "2026-11-30T01:08:51.948Z"
+}

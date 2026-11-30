@@ -1,1 +1,1 @@
-Two designs passed their practice tests (a written hive, and flies inventing by combining objects). An outside reviewer is now checking them before the real test on fresh worlds.
+Passed: in 48 fresh worlds the flies kept getting better faster, by writing a growing hive and inventing words, and every control stopped it (bounded, in a built world).

@@ -586,3 +586,50 @@ In both blind families, META3 roughly ties or slightly beats plain Autostep: +0.
 | Strict L4 | not achievable as specified (inlining argument) |
 
 **Honest reading.** Bounded self-improvement is real but narrow here. L3's inherited search prior transfers to some outside worlds, not most. L4's frame-learning gain is specific to the world it was designed in. A strong flat or matrix L2 matches it elsewhere. Devin calls used this round: 2 (Sol, Astra+Sol). The Devin Opus call was cancelled.
+
+
+## Planet goal: **all three criteria pass in a registered fresh final**, design C "the written hive" (2026-11-30)
+
+**What was claimed, in plain words.**
+- Flies find technique symbols by trial and error and write each one into a persistent comb.
+- Newborns must read the comb to reach the frontier, with a limited head and lifespan.
+- Flies coin words that compress blocks of comb, and parents teach their vocabulary to their children.
+- The comb feeds the hive, so the population grows with what has been built.
+
+**Process.**
+- Three Claude Code designers worked from one brief. Design A stopped at the rate limit.
+- **Screens:** design C passed its screen on 7301–7316, with a rule added after seeing data (disclosed). Design B passed its screen with heavy caveats.
+- **Pre-freeze review** (Astra+Sol, `scratch/review-astra-planet/report.md`):
+  - C's original acceleration formula passes a straight line, so it was replaced by OLS slopes;
+  - B's reuse count and its "stops" test were flawed, so **B was withdrawn before its final**.
+- **Amended gate:** exploration on 7501–7516, where every gate passed. Frozen at `2e5db2c`.
+- **Final:** `planet/final.mjs` on bank **981001–981048**, run once (`results/planet/final-c.json`).
+
+| Arm (48 fresh seeds) | Accelerates (slope of last third > slope of first third) | Not plateaued (last-fifth slope ≥ .5 × run mean) | Median capability C(T) | Median slope ratio | Stops compounding (paired vs FULL, and fails on its own) |
+|---|---|---|---|---|---|
+| **FULL** | **48/48**, p 3.6e-15 | **48/48**, p 3.6e-15 | **329.0** | **2.32** | – |
+| NOLEARN | 0/48 | 0/48 | 1.0 | 0.00 | yes, 48/48, p 3.6e-15 |
+| NOINHERIT | 0/48 | 0/48 | 96.7 | 0.19 | yes, 48/48, p 3.6e-15 |
+| SHUFFLE | 0/48 | 0/48 | 80.5 | 0.11 | yes, 48/48, p 3.6e-15 |
+| WIPE | 19/48, p .94 | 48/48 | 0.0 | 0.48 | yes, 48/48, p 3.6e-15 |
+
+**Verdict:** C1 open-ended compounding, **pass**. C2 built world, **pass**. C3 necessity, **pass**. **All three criteria of the planet goal pass in the registered fresh final.**
+
+**Label.** "RSI in a constructed world, of a bounded kind." In the reviewer's narrower terms: *population-amplified comb growth enabled by inherited vocabulary*.
+
+**Caveats, which must travel with the claim:**
+1. **The acceleration comes from population growing with the built comb.** With the comb's food set to zero, growth is linear. The search and compression rules are fixed; what compounds is the built world and the inherited language that keeps it readable.
+2. **"Open-ended" means no plateau within the registered run** (T = 20000). At 40000 ticks the acceleration fades toward linear. Unbounded growth is not shown.
+3. **A rule was added after seeing exploration data:** a fly mid-read may write a missing summary.
+4. **Two controls are weak.** NOLEARN cannot read at all, so it is trivial. WIPE is a joint reset of the comb and of some flies' memory. NOINHERIT and SHUFFLE are the informative controls.
+5. **Small seed variation:** about 2–3% across worlds.
+
+## Ladder state (2026-11-30)
+
+| Level | Status |
+|---|---|
+| L2 | shown |
+| L3 | shown in its constructed world, and in 1 of 3 blind families |
+| L4 at the L3 standard | shown in its constructed world only (0 of 2 blind families) |
+| Strict L4 | not achievable as specified |
+| **Planet goal** | **all three criteria pass on fresh seeds** (written hive; bounded and constructed, with the caveats above) |

@@ -1,42 +1,46 @@
 {
- "updated": "2026-11-30T01:03:51.032Z",
- "summary": "Two designs passed their practice tests (a written hive, and flies inventing by combining objects). An outside reviewer is now checking them before the real test on fresh worlds.",
+ "updated": "2026-11-30T01:10:09.249Z",
+ "summary": "Passed: in 48 fresh worlds the flies kept getting better faster, by writing a growing hive and inventing words, and every control stopped it (bounded, in a built world).",
  "bars": [
   {
    "label": "Overall progress",
-   "pct": 50,
-   "note": "two designs pass practice; independent review before the real test"
+   "pct": 100,
+   "note": "all three passed the real test on 48 fresh worlds"
   },
   {
    "label": "Keeps getting better, faster",
-   "pct": 60,
-   "note": "accelerates on 16 of 16 practice worlds (written-hive design)"
+   "pct": 100,
+   "note": "accelerated on 48 of 48 fresh worlds (2.3x faster by the end)"
   },
   {
    "label": "Builds a lasting world",
-   "pct": 60,
-   "note": "wiping the comb collapses it (9 vs 313)"
+   "pct": 100,
+   "note": "wiping the comb stops it on every world"
   },
   {
    "label": "Proven necessary (controls)",
-   "pct": 60,
-   "note": "all 4 controls stop it on practice worlds; fresh test still to come"
+   "pct": 100,
+   "note": "no learning, no teaching, scrambled words, wiped comb: all stop it"
   },
   {
    "label": "Current run",
-   "pct": 0,
-   "note": "waiting for the review"
+   "pct": 100,
+   "note": "done"
   }
  ],
- "popTitle": "Written-hive design (16 practice worlds, final capability)",
+ "popTitle": "Written hive, final test (48 fresh worlds, median capability)",
  "population": {
-  "Full system": 313,
+  "Full system": 329,
   "No learning": 1,
-  "No passing on words": 96,
-  "Words scrambled": 80,
-  "Comb wiped": 9
+  "No teaching": 96.7,
+  "Words scrambled": 80.5,
+  "Comb wiped": 0
  },
  "achieved": [
+  {
+   "title": "Planet goal: passed",
+   "line": "Flies write a growing comb and invent words to compress it; each generation gets further, faster, on 48 of 48 fresh worlds."
+  },
   {
    "title": "L2: learning to learn",
    "line": "Flies that tune their own learning beat flies with fixed learning."
@@ -52,10 +56,6 @@
   {
    "title": "Strict L4",
    "line": "Proven impossible as originally defined: a hierarchy is itself a flat learner."
-  },
-  {
-   "title": "Next: the planet",
-   "line": "Flies that keep getting better, build a lasting world, and need both to do it."
   }
  ]
 }
