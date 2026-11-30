@@ -1,1 +1,1 @@
-Next step: the hive passed, but its speed-up came from more flies. Now building flies whose ways of discovering things improve, so they speed up even with a fixed population.
+Now testing whether the flies' own discovery methods can improve themselves, with the population held fixed. Practice tests passed; an outside review and a fresh test come next.

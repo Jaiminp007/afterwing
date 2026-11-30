@@ -1,32 +1,17 @@
 {
  "bars": [
   {
-   "label": "Journey to full RSI",
-   "pct": 50,
-   "note": "4 of the 7 research milestones done; see the list"
-  },
-  {
-   "label": "This stage: the improver improves",
-   "pct": 5,
-   "note": "two designs being built"
-  },
-  {
-   "label": "Faster with fixed population",
-   "pct": 0,
-   "note": "not tested yet"
-  },
-  {
-   "label": "Proven necessary (controls)",
-   "pct": 0,
-   "note": "not tested yet"
+   "label": "Current stage: methods that improve themselves",
+   "pct": 15,
+   "note": "two designs passed practice tests; outside review and fresh test still to come"
   },
   {
    "label": "Current run",
    "pct": 0,
-   "note": "designing"
+   "note": "between runs"
   }
  ],
- "popTitle": "Last passed: written hive (48 fresh worlds)",
+ "popTitle": "Last fresh-seed test that passed: written hive (48 worlds)",
  "population": {
   "Full system": 329.0,
   "No learning": 1.0,
@@ -36,28 +21,35 @@
  },
  "achieved": [
   {
-   "title": "1. Learning to learn \u2014 Done",
-   "line": "Flies that tune their own learning beat flies with fixed learning."
+   "title": "Learning to learn \u2014 Shown",
+   "line": "Flies that tune their own learning beat fixed learners."
   },
   {
-   "title": "2. Improving the improver \u2014 Done (narrow)",
-   "line": "Works in its own world and in 1 of 3 outside worlds."
+   "title": "Improving the improver \u2014 Shown, narrowly",
+   "line": "In its own world, and in 1 of 3 worlds written by outsiders."
   },
   {
-   "title": "3. A third level \u2014 Partly",
-   "line": "Passed in the world it was built for, not in outside worlds. (The strictest version is mathematically impossible.)"
+   "title": "A third level \u2014 Partly",
+   "line": "Passed in its own world, 0 of 2 outside worlds. 13 designs failed first; the strictest version is proven impossible."
   },
   {
-   "title": "4. Self-building hive \u2014 Done",
-   "line": "Each generation gets further, faster, on 48 of 48 fresh worlds, but the speed-up comes from more flies."
+   "title": "Self-building hive \u2014 Shown, bounded",
+   "line": "48 of 48 fresh worlds, but the speed-up comes from more flies, and fades in longer runs."
   },
   {
-   "title": "5. Better methods, fixed population \u2014 Running",
-   "line": "Two designs pass practice tests; real test still to come."
+   "title": "Methods that improve themselves \u2014 Running",
+   "line": "Practice tests passed; the real test is next."
   },
   {
-   "title": "6\u20137. No fade, blind universes \u2014 Next",
-   "line": "Keep accelerating on longer runs, in worlds no human designed."
+   "title": "Not yet shown",
+   "line": "Growth that never fades; discoveries in universes no human designed; full RSI."
   }
+ ],
+ "rigor": [
+  "Every claim is written down before it is measured.",
+  "Each final runs once, on fresh worlds, and is never rerun.",
+  "Controls must fail on their own, not just score lower.",
+  "Outside AI reviewers attack each design before it is frozen.",
+  "Failures are published next to the wins."
  ]
 }
