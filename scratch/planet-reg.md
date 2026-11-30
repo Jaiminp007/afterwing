@@ -49,3 +49,36 @@ Two designs are registered, each with its own bank, and both are reported. Both 
 - **Freeze.** `planet/final.mjs` refuses uncommitted code, records hashes, refuses to overwrite a final, and runs the design's own `screen.mjs` on its bank, exactly once.
 - **Review before freeze.** One independent Devin review (Astra+Sol) of both designs and of this registration. Required fixes are applied before any final runs.
 - **Reporting.** Each design's final is reported as it comes out, pass or fail, criterion by criterion.
+
+## Amendment after the pre-freeze review (Astra+Sol, `scratch/review-astra-planet/report.md`), made before any final
+
+**Design B is WITHDRAWN before its final.** The review found two problems:
+- **The built-world check miscounts reuse.** It dates input *types*, not physical objects, so a fly can be credited for reusing an old object when the object itself is new.
+- **The "stops" test can pass while a control still compounds.** NOINHERIT and SHUFFLE compounded on 3 of 12 untouched screen seeds.
+
+Neither can be fixed without a redesign. Bank 986001–986048 was never run.
+
+**Design C is amended per the review.**
+1. **New gate, `planet/design-c/gate2.mjs`.** Acceleration and plateau are now judged on OLS slopes of the raw capability samples, so a straight line ties and cannot pass. The rest of the gate:
+   - **C1 (FULL):** slope(last third) > slope(first third) on significantly many seeds, **and** slope(last fifth) ≥ 0.5 × C(T)/T on significantly many seeds.
+   - **C3 (each control):** FULL's slope gain exceeds the control's, paired, at p < .01, **and** the control itself fails C1. This is the control's own count, as the review required.
+   - **C2:** C3 holds for WIPE.
+
+   All tests are exact one-sided sign tests at p < .01 across the 48 final seeds. The original `screen.mjs` score is kept only as a secondary, descriptive measure.
+2. **Disclosed controls:**
+   - **WIPE is a joint reset.** It clears the comb, and flies whose position exceeds the remaining comb also lose private memory.
+   - **NOLEARN cannot read at all,** so it is a trivial control.
+   - **SHUFFLE tests misinformation:** a wrong word costs a full read.
+   - The informative controls are NOINHERIT and SHUFFLE.
+3. **Freeze.** `planet/final.mjs` hashes the world, the gate, the definitions and this registration, and creates the start marker exclusively. Every seed is retained.
+
+**Exploration exposure of gate v2.** Seeds 7501–7516 (`planet/design-c/gate2-explore-7501-7516.json`). Every gate passes there.
+
+**Label if the final passes.** The review's narrower label is "population-amplified comb growth enabled by inherited vocabulary". The goal's three criteria would then be met *in this constructed world*, with these caveats:
+- the acceleration comes from population growing with the built comb;
+- the run is finite (T = 20000), and at 40000 ticks the acceleration fades toward linear;
+- a rule was added after seeing exploration data.
+
+"Open-ended" therefore means "no plateau within the registered run", not unbounded.
+
+**Final bank:** 981001–981048, run once.
