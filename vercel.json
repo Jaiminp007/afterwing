@@ -23,11 +23,28 @@
     {
       "source": "/favicon.svg",
       "destination": "/dist/favicon.svg"
+    },
+    {
+      "source": "/microverse3d",
+      "destination": "/dist/microverse3d.html"
+    },
+    {
+      "source": "/hive-world.mjs",
+      "destination": "/dist/hive-world.mjs"
     }
   ],
   "headers": [
     {
       "source": "/microverse/(.*)\\.mjs",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/javascript; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/hive-world.mjs",
       "headers": [
         {
           "key": "Content-Type",

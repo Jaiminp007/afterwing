@@ -7,6 +7,9 @@
 !/dist/microverse.js
 !/dist/picker.js
 !/dist/favicon.svg
+!/dist/status.html
+!/dist/microverse3d.html
+!/dist/hive-world.mjs
 !/microverse
 /microverse/*
 !/microverse/sim.mjs
