@@ -36,6 +36,8 @@
   aside h2 { margin-bottom: 12px; }
   .ach { margin: 0 0 12px; padding-left: 10px; border-left: 3px solid #81b29a; }
   .ach b { display: block; font-size: 13px; font-weight: 700; }
+  .rigor { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .rigor li { margin-bottom: 4px; }
   .ach span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
   /* Desktop: roomier spacing, block centred vertically, still one screen. */
   @media (min-width: 1101px) {
@@ -84,7 +86,7 @@
 <a class="gh" href="https://github.com/Jaiminp007/afterwing" target="_blank" rel="noopener" aria-label="GitHub repository">
   <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
 </a>
-<aside><h2>What we've achieved</h2><div id="ach"></div></aside>
+<aside><h2>Scoreboard</h2><div id="ach"></div><h2 style="margin-top:18px">How results are earned</h2><ul id="rigor" class="rigor"></ul></aside>
 <main>
   <div id="bars"></div>
   <p class="summary" id="summary"></p>
@@ -92,36 +94,21 @@
   <footer id="upd"></footer>
 </main>
 <script id="seed" type="application/json">{
- "updated": "2026-11-30T01:34:46.379Z",
- "summary": "Next step: the hive passed, but its speed-up came from more flies. Now building flies whose ways of discovering things improve, so they speed up even with a fixed population.",
+ "updated": "2026-11-30T01:43:58.664Z",
+ "summary": "Now testing whether the flies' own discovery methods can improve themselves, with the population held fixed. Practice tests passed; an outside review and a fresh test come next.",
  "bars": [
   {
-   "label": "Journey to full RSI",
-   "pct": 50,
-   "note": "4 of the 7 research milestones done; see the list"
-  },
-  {
-   "label": "This stage: the improver improves",
-   "pct": 5,
-   "note": "two designs being built"
-  },
-  {
-   "label": "Faster with fixed population",
-   "pct": 0,
-   "note": "not tested yet"
-  },
-  {
-   "label": "Proven necessary (controls)",
-   "pct": 0,
-   "note": "not tested yet"
+   "label": "Current stage: methods that improve themselves",
+   "pct": 15,
+   "note": "two designs passed practice tests; outside review and fresh test still to come"
   },
   {
    "label": "Current run",
    "pct": 0,
-   "note": "designing"
+   "note": "between runs"
   }
  ],
- "popTitle": "Last passed: written hive (48 fresh worlds)",
+ "popTitle": "Last fresh-seed test that passed: written hive (48 worlds)",
  "population": {
   "Full system": 329,
   "No learning": 1,
@@ -131,29 +118,36 @@
  },
  "achieved": [
   {
-   "title": "1. Learning to learn — Done",
-   "line": "Flies that tune their own learning beat flies with fixed learning."
+   "title": "Learning to learn — Shown",
+   "line": "Flies that tune their own learning beat fixed learners."
   },
   {
-   "title": "2. Improving the improver — Done (narrow)",
-   "line": "Works in its own world and in 1 of 3 outside worlds."
+   "title": "Improving the improver — Shown, narrowly",
+   "line": "In its own world, and in 1 of 3 worlds written by outsiders."
   },
   {
-   "title": "3. A third level — Partly",
-   "line": "Passed in the world it was built for, not in outside worlds. (The strictest version is mathematically impossible.)"
+   "title": "A third level — Partly",
+   "line": "Passed in its own world, 0 of 2 outside worlds. 13 designs failed first; the strictest version is proven impossible."
   },
   {
-   "title": "4. Self-building hive — Done",
-   "line": "Each generation gets further, faster, on 48 of 48 fresh worlds, but the speed-up comes from more flies."
+   "title": "Self-building hive — Shown, bounded",
+   "line": "48 of 48 fresh worlds, but the speed-up comes from more flies, and fades in longer runs."
   },
   {
-   "title": "5. Better methods, fixed population — Running",
-   "line": "Two designs pass practice tests; real test still to come."
+   "title": "Methods that improve themselves — Running",
+   "line": "Practice tests passed; the real test is next."
   },
   {
-   "title": "6–7. No fade, blind universes — Next",
-   "line": "Keep accelerating on longer runs, in worlds no human designed."
+   "title": "Not yet shown",
+   "line": "Growth that never fades; discoveries in universes no human designed; full RSI."
   }
+ ],
+ "rigor": [
+  "Every claim is written down before it is measured.",
+  "Each final runs once, on fresh worlds, and is never rerun.",
+  "Controls must fail on their own, not just score lower.",
+  "Outside AI reviewers attack each design before it is frozen.",
+  "Failures are published next to the wins."
  ]
 }</script>
 <script>
@@ -167,6 +161,7 @@ function render(s) {
   document.getElementById('summary').textContent = s.summary;
   if (s.popTitle) document.getElementById('popTitle').textContent = s.popTitle;
   document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
+  if (s.rigor) document.getElementById('rigor').innerHTML = s.rigor.map(r => `<li>${r}</li>`).join('');
   if (s.achieved) document.getElementById('ach').innerHTML = s.achieved.map(a => `<div class="ach"><b>${a.title}</b><span>${a.line}</span></div>`).join('');
   document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
 }
