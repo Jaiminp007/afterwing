@@ -737,12 +737,12 @@ Run on 2026-11-30 on this Windows machine with Node v22.19.0, frozen commit `23f
 
 **Status.** Milestone 6, "no fade", is SHOWN in this bounded form: through 4× the standard horizon, in a constructed world.
 
-## Milestone 7, family 2 ("five habitats", blind Claude Opus author): FAILS at stage B (977901 bank not used; 978601–978648)
+## Milestone 7, family 2 ("five habitats", blind Claude Opus author): FAILS at stage B (stage B bank 978601–978648)
 
 Stage B ran once (run `a3e5b10b`) with the unchanged I2 learner and gate. Results are in `results/m7/f2-B.*`.
 
-- **(a) fails.** The ordering Q2 < Q3 < Q4 held on 48/48 seeds, but the factor test, s(Q4) > 1.2·s(Q2), held on only 17/48 (p .98).
-- **(b) fails.** On some worlds FULL fitted more than half of the accessible sites: the small, shallow "meadow" forests and the "repertoire" plots are exhaustible.
+- **(a) fails.** The ordering Q2 < Q3 < Q4 held on 48/48 seeds, but the factor test, s(Q4) > 1.2·s(Q2), held on only 17/48 (p .98); median Q4/Q2 1.16, range 1.06–1.49.
+- **(b) fails.** On some worlds FULL fitted more than half of the accessible sites (2 of 48 seeds; maximum fraction 0.648, median 0.278): the small, shallow "meadow" forests and the "repertoire" plots are exhaustible.
 - **Passed:** headroom, the late window (48/48), (c) (FULL's D beat every control at 48/48), (d) and (e).
 
 By its frozen protocol, family 2's final (979401–979448) is **not run**. Family 2 is reported as a failure for milestone 7.
