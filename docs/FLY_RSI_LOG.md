@@ -670,3 +670,19 @@ Run on 2026-11-30 on this Windows machine with Node v22.19.0, at frozen commit `
 - No execution incidents occurred.
 
 **Status.** RSI-2 is SHOWN in this bounded form: a data flywheel at fixed population, beating a fixed-rate-feed comparator. It is not "the learning algorithm improves itself"; that would be RSI-3.
+
+## RSI-3 pre-freeze review: designs F and G both NO-GO (2026-11-30; no registered bank run)
+
+The Astra/Sol review is in `scratch/review-astra-rsi3/report.md`. Both designs passed their own exploration screens: F on 7801–7816 and G on 7901–7916. Neither separates *a better learning procedure* from *a growing store of useful knowledge*.
+
+- **F, the method foundry.**
+  - **DATA-MATCHED got the same number of labels but different examples.** On 8531 only 133 of 144,000 label rows matched.
+  - **BEST-FIXED could not accumulate modules.**
+  - **A fixed-order accumulator** keeps FULL's libraries, composition rule and budgets, and fixes only the ordering and mentor choice. It improved on 16/16 fresh review worlds (8531–8546). FULL beat it on improvement on 7/16 and on late efficiency on 12/16.
+  - **In the same-knowledge shadow test** (8551–8566), FULL's learned ordering beat a fixed ordering on 11/16 worlds, p ≈ .105. That is 11,662 vs 11,582 certified laws, a gain under 1%.
+- **G, route instructions.**
+  - **A fixed archive interpreter makes identical survey predictions to FULL's** by construction: FULL *is* that interpreter.
+  - **WIPE matched DATA-MATCHED** on all 768 world-generation rows.
+  - **NOINHERIT was absent.**
+
+**What this teaches.** Neither design's learned procedure does measurable work once knowledge is held fixed. Both screens are re-labeled as "accumulating reusable knowledge under a fixed procedure lowers labels per new law". That is a real effect, but it is an RSI-2-type result, not RSI-3. G is kept as a positive control for how far a fixed learner with accumulating knowledge can go. The next design must beat a **knowledge-matched fixed rule** on a common example tape.

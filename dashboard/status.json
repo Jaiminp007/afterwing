@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T07:57:18.356Z",
- "summary": "Stage 5 passed (fixed population, faster law-finding, 48 of 48 fresh worlds). Now starting stage 6: flies that improve the way they learn, so each new law takes fewer examples.",
+ "updated": "2026-11-30T08:05:22.538Z",
+ "summary": "Stage 6: both first designs were rejected by the outside reviewer. Their flies got better by collecting knowledge, not by learning better. A redesign that must beat a fixed learner holding the same knowledge is under way.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,8 +9,8 @@
   },
   {
    "label": "This stage: the learning method improves",
-   "pct": 30,
-   "note": "both designs passed practice screens; outside review next"
+   "pct": 15,
+   "note": "2 designs rejected in review; redesign under way"
   },
   {
    "label": "Fewer examples per new law",
@@ -25,7 +25,7 @@
   {
    "label": "Current run",
    "pct": 0,
-   "note": "adversarial review"
+   "note": "redesigning"
   }
  ],
  "popTitle": "Last passed: the almanac (discoveries per world, 48 fresh worlds)",
@@ -60,7 +60,7 @@
   },
   {
    "title": "6. The learning method improves itself — Running",
-   "line": "Two designers are building worlds where flies get better at learning, not just at collecting data."
+   "line": "First 2 designs rejected: knowledge grew, the learning method did not. Redesigning against a stricter test."
   }
  ]
 }
