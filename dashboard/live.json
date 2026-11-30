@@ -2,31 +2,31 @@
  "bars": [
   {
    "label": "Overall progress",
-   "pct": 100,
-   "note": "all three passed the real test on 48 fresh worlds"
+   "pct": 5,
+   "note": "next step: flies whose ways of learning get better"
   },
   {
-   "label": "Keeps getting better, faster",
-   "pct": 100,
-   "note": "accelerated on 48 of 48 fresh worlds (2.3x faster by the end)"
+   "label": "Methods get better",
+   "pct": 0,
+   "note": "not tested yet"
   },
   {
-   "label": "Builds a lasting world",
-   "pct": 100,
-   "note": "wiping the comb stops it on every world"
+   "label": "Faster with fixed population",
+   "pct": 0,
+   "note": "not tested yet"
   },
   {
    "label": "Proven necessary (controls)",
-   "pct": 100,
-   "note": "no learning, no teaching, scrambled words, wiped comb: all stop it"
+   "pct": 0,
+   "note": "not tested yet"
   },
   {
    "label": "Current run",
-   "pct": 100,
-   "note": "done"
+   "pct": 0,
+   "note": "designing"
   }
  ],
- "popTitle": "Written hive, final test (48 fresh worlds, median capability)",
+ "popTitle": "Last passed: written hive (48 fresh worlds)",
  "population": {
   "Full system": 329.0,
   "No learning": 1.0,

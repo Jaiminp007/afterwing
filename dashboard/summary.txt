@@ -1,1 +1,1 @@
-Passed: in 48 fresh worlds the flies kept getting better faster, by writing a growing hive and inventing words, and every control stopped it (bounded, in a built world).
+Next step: the hive passed, but its speed-up came from more flies. Now building flies whose ways of discovering things improve, so they speed up even with a fixed population.
