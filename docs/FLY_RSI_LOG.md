@@ -686,3 +686,18 @@ The Astra/Sol review is in `scratch/review-astra-rsi3/report.md`. Both designs p
   - **NOINHERIT was absent.**
 
 **What this teaches.** Neither design's learned procedure does measurable work once knowledge is held fixed. Both screens are re-labeled as "accumulating reusable knowledge under a fixed procedure lowers labels per new law". That is a real effect, but it is an RSI-2-type result, not RSI-3. G is kept as a positive control for how far a fixed learner with accumulating knowledge can go. The next design must beat a **knowledge-matched fixed rule** on a common example tape.
+
+## RSI-3 conclusion: "the learning procedure improves beyond its knowledge" is not separable (2026-11-30; no registered bank run)
+
+Design F2, the context-routed foundry (`planet/design-f2/`), passed its own screen on 8111–8126 at 16/16 in every component. At an equal library it was 8× more efficient than KM-FIXED. The Astra/Sol review (`scratch/review-astra-rsi3/f2-report.md`) then built a fixed, fly-local history reader. On 16 fresh worlds it **matched FULL exactly**:
+- all 82,944 live decisions;
+- all 16,384 exam queues;
+- every acquisition endpoint;
+
+with no extra observations or inherited state. The 8× advantage was over a comparator given the modules but not their context history. **FULL is that fixed rule.**
+
+**Conclusion.** This repeats the L4 inlining argument (`docs/L4_INLINING_ARGUMENT.md`). If a learned procedure's update rule is fixed code, it is a fixed rule over the history it has read, and its "improvement" is accumulated knowledge. Learning the update rule as well only moves the fixed rule one level up. So RSI-3 as a superiority claim over every fixed history-reading rule is **not achievable in any design**. The reviewer: "an unrestricted RSI-3 superiority registration is a no-go regardless of seed". It joins strict L4 as a proven limit, not a failed experiment.
+
+**What F2 does support** (not registered): remembering which circuits worked in which contexts helps flies solve new laws and discover higher-level circuits.
+
+Designs F, G and F2 are kept as exploration evidence. RSI-2 (data flywheel) remains the strongest registered fixed-population result.
