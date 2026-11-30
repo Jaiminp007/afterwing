@@ -58,8 +58,8 @@ Every goal and its pass bar are written down before testing. Designs are tuned o
 Requires Node.js 22 or newer. There is nothing to install.
 
 ```sh
-git clone https://github.com/Jaiminp007/fly-ecosystem.git
-cd fly-ecosystem
+git clone https://github.com/Jaiminp007/afterwing.git
+cd afterwing
 node server.mjs
 ```
 
