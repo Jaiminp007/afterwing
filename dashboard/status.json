@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T01:31:50.955Z",
+ "updated": "2026-11-30T01:34:46.379Z",
  "summary": "Next step: the hive passed, but its speed-up came from more flies. Now building flies whose ways of discovering things improve, so they speed up even with a fixed population.",
  "bars": [
   {
    "label": "Journey to full RSI",
-   "pct": 62,
-   "note": "5 of 8 milestones done (incl. 3D viewer); see the list"
+   "pct": 50,
+   "note": "4 of the 7 research milestones done; see the list"
   },
   {
    "label": "This stage: the improver improves",
@@ -60,10 +60,6 @@
   {
    "title": "6–7. No fade, blind universes — Next",
    "line": "Keep accelerating on longer runs, in worlds no human designed."
-  },
-  {
-   "title": "8. 3D microverse — Done",
-   "line": "See the hive grow at /microverse3d."
   }
  ]
 }
