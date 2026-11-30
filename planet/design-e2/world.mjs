@@ -86,9 +86,18 @@ export function run(seed, arm, cfg = {}, hooks = {}) {
       else { conf[i]++; confBy[i].push(by); if (conf[i] >= m) { setLaw(i, cand, by); changed = true; } }
     }
   };
-  // Free legal slots for aspect i at a SHUFFLE handoff: hypotheses not refuted by a survivor and not the
-  // current law of a survivor. The deceased's own slots count as free (they are being reassigned).
-  let shufLaws = 0, shufRefs = 0, shufConf = 0;
+  // SHUFFLE handoff rule. Survivors' records (laws, refutations, and the pending confirmation target while any
+  // survivor match remains) are never changed. The deceased's law and refutations move, without replacement and
+  // blind to truth, to free legal slots: unrefuted, not the current law, not a survivor's pending target. A moved
+  // refutation never fills the last unrefuted slot (that would reset survivors' ledger); any excess is dropped.
+  // The deceased's confirmation matches move with their count to a random free slot only when no survivor shares
+  // the pending target; a share of mixed evidence is dropped (it cannot move without retargeting survivors).
+  let shufLaws = 0, shufRefs = 0, shufConf = 0, shufDropped = 0;
+  const survivorSnap = (i, id) => {
+    const refs = []; for (const h of perm[i]) { const b = refBy[i * H + h]; if (b !== -1 && b !== id) refs.push(h * 4096 + b); }
+    const cb = confBy[i].filter(b => b !== id);
+    return { refs, law: lawBy[i] !== id ? law[i] : null, confH: cb.length ? confH[i] : null, confBy: cb };
+  };
   const onDeath = id => {
     if (arm !== 'NOINHERIT' && arm !== 'SHUFFLE') return;
     for (let i = 0; i < n; i++) {
@@ -96,6 +105,7 @@ export function run(seed, arm, cfg = {}, hooks = {}) {
       const ownRefs = []; for (const h of perm[i]) if (refBy[i * H + h] === id) ownRefs.push(h);
       const ownConf = confBy[i].reduce((a, b) => a + (b === id ? 1 : 0), 0);
       if (!ownLaw && !ownRefs.length && !ownConf) continue;
+      const before = hooks.onShuffle && arm === 'SHUFFLE' ? survivorSnap(i, id) : null;
       // Expire everything the deceased wrote.
       for (const h of ownRefs) { refBy[i * H + h] = -1; nRef[i]--; }
       if (ownLaw) { law[i] = -1; lawBy[i] = -1; changed = true; }
@@ -105,18 +115,24 @@ export function run(seed, arm, cfg = {}, hooks = {}) {
         if (ownConf) { conf[i] = keptConf; if (!keptConf) confH[i] = -1; }
         continue;
       }
-      // SHUFFLE: reassign the same number of records to distinct free slots, chosen blind to truth.
-      const free = []; for (const h of perm[i]) if (refBy[i * H + h] === -1 && h !== law[i]) free.push(h);
+      // SHUFFLE (rule above).
+      const survTarget = keptConf > 0 ? confH[i] : -1;
+      if (ownConf) { if (keptConf) { conf[i] = keptConf; shufDropped += ownConf; } else { confH[i] = -1; conf[i] = 0; } }
+      const free = []; for (const h of perm[i]) if (refBy[i * H + h] === -1 && h !== law[i] && h !== survTarget) free.push(h);
       const need = (ownLaw ? 1 : 0) + ownRefs.length;
       for (let a = 0; a < Math.min(need, free.length); a++) { const b = a + Math.floor(rArm() * (free.length - a)); [free[a], free[b]] = [free[b], free[a]]; }
-      let q = 0;
-      if (ownLaw && q < free.length) { law[i] = free[q++]; lawBy[i] = -2; clearConf(i); shufLaws++; }
-      for (let e = 0; e < ownRefs.length && q < free.length; e++) { refute(i, free[q++], -2); shufRefs++; }
-      if (ownConf && law[i] < 0) {
-        const fc = []; for (const h of perm[i]) if (refBy[i * H + h] === -1) fc.push(h);
-        if (fc.length) { confH[i] = fc[Math.floor(rArm() * fc.length)]; conf[i] = keptConf + ownConf; confBy[i] = [...confBy[i], ...Array(ownConf).fill(-2)]; shufConf += ownConf; }
+      let q = 0, lawMoved = 0, refsMoved = 0;
+      if (ownLaw && q < free.length) { law[i] = free[q++]; lawBy[i] = -2; lawMoved = 1; shufLaws++; }
+      const maxRefs = Math.max(0, perm[i].length - nRef[i] - 1);
+      for (let e = 0; e < ownRefs.length && q < free.length && refsMoved < maxRefs; e++) { refute(i, free[q++], -2); refsMoved++; shufRefs++; }
+      shufDropped += (ownLaw ? 1 - lawMoved : 0) + ownRefs.length - refsMoved;
+      let confMoved = 0;
+      if (ownConf && !keptConf && law[i] < 0) {
+        const fc = free.slice(q).filter(h => refBy[i * H + h] === -1);
+        if (fc.length) { confH[i] = fc[Math.floor(rArm() * fc.length)]; conf[i] = ownConf; confBy[i] = Array(ownConf).fill(-2); confMoved = ownConf; shufConf += ownConf; }
+        else shufDropped += ownConf;
       }
-      hooks.onShuffle?.({ i, ownLaw, ownRefs: ownRefs.length, ownConf, need, free: free.length, assigned: q, law: law[i], lawBy: lawBy[i] });
+      if (before) hooks.onShuffle({ i, ownLaw, ownRefs: ownRefs.length, ownConf, keptConf, lawMoved, refsMoved, confMoved, before, after: survivorSnap(i, -99) });
     }
   };
   const rFeed = rng32(mix(seed ^ 0x46454544)), rFeedPuz = rng32(mix(seed ^ 0x50555a46)), feedIdx = Int32Array.from({ length: n }, (_, i) => i);
@@ -160,5 +176,5 @@ export function run(seed, arm, cfg = {}, hooks = {}) {
     }
   }
   hooks.onEnd?.({ law, usable, trueH, hA, hG, hC, kStar: kStarNow() });
-  return { seed, arm, traj, discoveries: disc, labels, n, scrambledUses, shufLaws, shufRefs, shufConf };
+  return { seed, arm, traj, discoveries: disc, labels, n, scrambledUses, shufLaws, shufRefs, shufConf, shufDropped };
 }

@@ -1,6 +1,6 @@
 // Integrity fixtures for design E2. Exploration seeds 8801-8804 only. usage: node fixtures.mjs
 import { run, CFG } from './world.mjs';
-import { sign, verdictOf } from './gate3.mjs';
+import { sign, verdictOf, score } from './gate3.mjs';
 let pass = 0, fail = 0;
 const ok = (c, msg) => { c ? pass++ : fail++; console.log(c ? 'ok  ' : 'FAIL', msg); };
 const short = { ticks: 4000 };
@@ -37,12 +37,28 @@ for (const [seed, arm] of [[8802, 'FULL'], [8803, 'FEED'], [8804, 'SHUFFLE']]) {
 // 5. K* trajectory never exceeds usable laws.
 ok(full.traj.every(p => p.kStar <= p.usable && p.usable <= p.laws), 'K* <= usable <= laws');
 
-// 6. SHUFFLE handoff preserves record counts (when enough free slots) and is nonempty.
-let events = 0, short_ = 0, preserved = 0, refsMoved = 0;
-const sh = run(8802, 'SHUFFLE', {}, { onShuffle: e => { events++; refsMoved += e.ownRefs; if (e.free < e.need) short_++; else if (e.assigned === e.need) preserved++; } });
-ok(events > 0 && refsMoved > 0, `SHUFFLE handoffs nonempty (${events} events, ${refsMoved} refutations moved)`);
-ok(preserved === events - short_, `SHUFFLE count preserved at every handoff with enough slots (${preserved}/${events - short_}; short ${short_})`);
-console.log(`     SHUFFLE scrambled law uses in guesses: ${sh.scrambledUses}; laws moved ${sh.shufLaws}; conf moved ${sh.shufConf}`);
+
+// 6. SHUFFLE handoffs: survivors' records unchanged, moved counts as specified, nonempty.
+const shuffleCheck = (seed, cfg) => {
+  let ev = 0, bad = 0, refs = 0, laws = 0, mixed = 0, conf = 0;
+  const has = (arr, x) => arr.includes(x);
+  const r = run(seed, 'SHUFFLE', cfg, { onShuffle: e => {
+    ev++; refs += e.refsMoved; laws += e.lawMoved; conf += e.confMoved; if (e.ownConf && e.keptConf) mixed++;
+    const B = e.before, A = e.after;
+    if (!B.refs.every(x => has(A.refs, x))) bad++;                         // survivors' refutations kept
+    if (A.refs.length !== B.refs.length + e.refsMoved) bad++;              // exactly the moved ones added
+    if (B.law !== null && A.law !== B.law) bad++;                          // a survivor's law untouched
+    if (B.confH !== null && (A.confH !== B.confH || JSON.stringify(A.confBy) !== JSON.stringify(B.confBy))) bad++; // survivor pending evidence untouched
+    if (e.ownLaw && !e.lawMoved) bad++;
+  } });
+  return { r, ev, bad, refs, laws, mixed, conf };
+};
+const s1 = shuffleCheck(8802, {});
+ok(s1.ev > 0 && s1.refs > 0 && s1.mixed > 0 && s1.bad === 0, `SHUFFLE default: ${s1.ev} handoffs, ${s1.refs} refutations moved, ${s1.mixed} mixed-evidence handoffs, ${s1.bad} violations`);
+console.log(`     SHUFFLE default: direct uses of scrambled usable laws ${s1.r.scrambledUses}; laws moved ${s1.laws}; conf moved ${s1.conf}; dropped ${s1.r.shufDropped}`);
+const s2 = shuffleCheck(8802, { P: 12, n: 24, r: 4, m: 2, Lf: 15, ticks: 300 });
+ok(s2.laws > 0 && s2.bad === 0, `SHUFFLE small world: ${s2.laws} laws moved, ${s2.bad} violations`);
+ok(s2.r.scrambledUses > 0, `SHUFFLE small world: scrambled laws are used (${s2.r.scrambledUses} direct uses)`);
 
 // 8. WIPE: almanac is empty right after each wipe tick.
 const wp = run(8803, 'WIPE');
@@ -52,15 +68,29 @@ for (const tw of [6675, 13350]) { const p = wp.traj.find(q => q.t === tw); ok(p.
 const s = sign([1, 1, 0, -1]); ok(s.k === 2 && s.n === 4 && s.ties === 1, 'sign: ties stay in denominator');
 ok(Math.abs(sign(Array(48).fill(1)).p - 2 ** -48) < 1e-20, 'sign: 48/48 p = 2^-48');
 
-// 10. Gate logic on synthetic inputs.
-const mk = (accel, notPlat, A) => ({ accel, notPlat, A, CT: 1, s1: 1, s3: 1, kStarT: 0, labelsT: 0, exhausted: false });
-const good = Array(20).fill(0).map(() => mk(2, 1, 1)), flat = Array(20).fill(0).map(() => mk(0, 1, 0));
-const V = verdictOf({ FULL: good, FEED: flat, FROZEN: flat, NOINHERIT: flat, SHUFFLE: flat, WIPE: flat });
-ok(V.v.PASS === true, 'gate: clear FULL advantage passes');
-const V2 = verdictOf({ FULL: good, FEED: good, FROZEN: flat, NOINHERIT: flat, SHUFFLE: flat, WIPE: flat });
-ok(V2.v.PASS === false && V2.v.M2 === false && V2.v.M3 === false, 'gate: FEED tying FULL fails M2/M3');
-const V3 = verdictOf({ FULL: good, FEED: flat, FROZEN: flat, NOINHERIT: flat, SHUFFLE: flat, WIPE: good });
-ok(V3.v.PASS === false && V3.v.G2.WIPE === false, 'gate: a control that compounds fails G2');
+// 10. Exact-tie regression (compliance review): translated steps give equal slopes, so A must be exactly 0.
+const T = CFG.ticks, times = Array.from({ length: T / CFG.every }, (_, k) => (k + 1) * CFG.every);
+const synth = (kf, cf) => ({ seed: 1, n: 1024, traj: times.map(t => ({ t, kStar: kf(t), cap: cf(t / CFG.every), laws: 0, labels: 0, depth: 0 })), scrambledUses: 0 });
+const stepFull = synth(t => (t >= 7100 ? 1 : 0) + (t >= 13775 ? 1 : 0), j => j + Math.max(0, j - 266));
+const flatArm = synth(() => 0, j => j);
+const sf = score(stepFull);
+ok(sf.q.A[0] === '0', `exact tie: translated step A = ${sf.q.A.join('/')} (float would be ${sf.kLast - sf.kMid})`);
+const rows = (r, k) => Array(k).fill(0).map(() => score(r));
+const Vt = verdictOf({ FULL: rows(stepFull, 48), FEED: rows(flatArm, 48), FROZEN: rows(flatArm, 48), NOINHERIT: rows(flatArm, 48), SHUFFLE: rows(flatArm, 48), WIPE: rows(flatArm, 48) });
+ok(Vt.v.M1 === false && Vt.v.M2 === false && Vt.v.PASS === false, 'exact tie: 48 tied rows give no M1/M2 wins and no PASS');
+const lin = synth(() => 0, j => 2 * j); // s5 exactly equals .5*overall? no: equal slopes, overall = s -> notPlat > 0
+const half = synth(() => 0, j => (j <= 640 ? 2 * j : 1280)); // flat last fifth
+ok(score(half).q.notPlat[0].startsWith('-'), 'exact: flat tail is plateaued');
+ok(BigInt(score(lin).q.notPlat[0]) > 0n, 'exact: straight line is not plateaued');
+
+// 11. Gate logic on real-scored synthetic arms.
+const conv = synth(t => Math.floor((t / 2000) ** 2), j => Math.floor(j * j / 50) + j);
+const Vg = verdictOf({ FULL: rows(conv, 20), FEED: rows(flatArm, 20), FROZEN: rows(flatArm, 20), NOINHERIT: rows(flatArm, 20), SHUFFLE: rows(flatArm, 20), WIPE: rows(flatArm, 20) });
+ok(Vg.v.PASS === true && Vg.S.FULL.jointSeeds === 20, 'gate: convex FULL vs flat arms passes, joint count reported');
+const Vf = verdictOf({ FULL: rows(conv, 20), FEED: rows(conv, 20), FROZEN: rows(flatArm, 20), NOINHERIT: rows(flatArm, 20), SHUFFLE: rows(flatArm, 20), WIPE: rows(flatArm, 20) });
+ok(Vf.v.M2 === false && Vf.v.M3 === false && Vf.v.PASS === false, 'gate: FEED tying FULL fails M2/M3');
+const Vw = verdictOf({ FULL: rows(conv, 20), FEED: rows(flatArm, 20), FROZEN: rows(flatArm, 20), NOINHERIT: rows(flatArm, 20), SHUFFLE: rows(flatArm, 20), WIPE: rows(conv, 20) });
+ok(Vw.v.G2.WIPE === false && Vw.v.PASS === false, 'gate: a control that compounds fails G2');
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

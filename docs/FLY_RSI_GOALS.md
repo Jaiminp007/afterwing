@@ -994,3 +994,31 @@ The design is withdrawn if stage B fails. Both stages run on this Windows machin
 **Honest label on a pass** (the reviewer's): *at a fixed population, a shared almanac helped flies solve more puzzles and obtain the data to learn further valid predictors faster than a blind-rate external feed over 20,000 ticks.* This is feedback through acquired data in a finite world. It is not a change to the learning algorithm, not better learning per example, and not open-ended RSI.
 
 **Design D** (method comb) is **not registered**. The review was NO-GO: a fixed-rate external training stream (FEED-D) accelerated just as reliably on fresh review seeds.
+
+### RSI-2 amendment 1 (compliance check, `scratch/review-astra-rsi2/compliance.md`; made before any registered bank was run)
+
+The compliance re-check by the same Astra/Sol reviewer found five blocking issues. All are fixed. Neither bank has been run.
+
+1. **SHUFFLE could retarget survivors' evidence.** It no longer can: survivors' laws, refutations and pending confirmation targets never change. A share of mixed confirmation evidence is dropped, and every drop is counted. A moved refutation never fills the last unrefuted slot. Fixtures now compare survivors' records before and after every handoff, both in the default world and in a small world where laws do transfer.
+2. **Floating-point roundoff could turn exact slope ties into wins.** All signs are now exact: rational OLS slopes from integer samples, compared in BigInt. The reviewer's translated-step regression is a fixture.
+3. **Runner guards were too weak.** `planet/final-e2.mjs` now does three things:
+   - checks every defining file against sha256 references committed in `planet/design-e2/frozen.json`;
+   - refuses a stage whose marker *or* result exists (and the gate refuses to overwrite its output);
+   - opens the final only if a completed B result is bound to its marker, bank, frozen hashes, config and six ordered 48-row arms, with PASS recomputed from the rows.
+4. **Reporting gaps.** Each arm's joint count (seeds meeting both capability inequalities) is now reported. The tail rule is now strict (s5 > 0.5·C(T)/T), matching "a tie is a non-win".
+5. **The label claimed more than the gate tests.** It is replaced below.
+
+**Record corrections.**
+- The original fixtures printed 22 checks, not the 23 claimed. The amended fixtures print 27, all passing.
+- "No law forms within a life" is an observation on the screened worlds, not a mathematical limit.
+- "All 1024 laws found by about t = 26000" came from two development runs of design E, and is not a bound on E2.
+- The scrambled-use counter counts direct masked aspects only.
+
+**Additional exploration exposure.** The amended code was run once on new exploration seeds 8831–8846 (`planet/design-e2/explore2-8831-8846.json`). Every component passed; M2 was 16/16 and FULL's joint count 16/16. The earlier file `explore-8811-8826.json` is kept unchanged.
+
+**Narrower label on a pass (replaces the earlier label).** *At a fixed population, FULL's slope of certified-correct usable predictors (K\*) rose from the middle third to the last third of the run. The rise in that slope, and the rise in FULL's capability slope, both exceeded those of FEED, a learner trained on a blind-rate external stream.* This does **not** test:
+- whether FULL acquires predictors at a higher absolute rate than FEED;
+- whether FULL solves more puzzles than FEED (reported descriptively only);
+- whether FULL learns more per example (the reviewer's checkpoint found no per-example advantage, which neither establishes nor rules one out).
+
+FEED also differs in *which* puzzles are labeled (fresh unconditioned ones, rather than the hive's own solves). The learning algorithm never changes. The world is bounded and constructed.
