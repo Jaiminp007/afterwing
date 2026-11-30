@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:34:17.353Z",
+ "updated": "2026-11-30T07:57:18.356Z",
  "summary": "Stage 5 passed (fixed population, faster law-finding, 48 of 48 fresh worlds). Now starting stage 6: flies that improve the way they learn, so each new law takes fewer examples.",
  "bars": [
   {
@@ -9,8 +9,8 @@
   },
   {
    "label": "This stage: the learning method improves",
-   "pct": 20,
-   "note": "design G passed its practice screen; design F still being built"
+   "pct": 30,
+   "note": "both designs passed practice screens; outside review next"
   },
   {
    "label": "Fewer examples per new law",
@@ -25,7 +25,7 @@
   {
    "label": "Current run",
    "pct": 0,
-   "note": "practice screens"
+   "note": "adversarial review"
   }
  ],
  "popTitle": "Last passed: the almanac (discoveries per world, 48 fresh worlds)",
