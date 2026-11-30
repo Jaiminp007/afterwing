@@ -1037,3 +1037,44 @@ The re-check confirmed fixes 2, 4 and 5 and found two remaining blocking issues.
    The final additionally requires that B's records are identical in both places, match the result bytes and run id, and are committed and pushed.
 
 The re-check also counted SHUFFLE's activity on the 16 amended exploration worlds: 196,016 refutations and 145,859 matches moved, 25,367 records dropped, and no laws moved. This confirms it scrambles content rather than acting as NOINHERIT, but no scrambled law was ever exercised.
+
+## Milestone 6 registration: no fade through 80,000 ticks (design I2, frozen before stage B)
+
+**Question.** Does a fixed population's discovery keep accelerating through a run 4× the usual length (T1 = 80000), driven by its own accumulated knowledge? Earlier designs were bounded (E2) or faded (planet C).
+
+**Review history.**
+- Two designs were screened: H, the stratified almanac (`planet/design-h/`, 8211–8226), and I, the tube forest (`planet/design-i/`, 8311–8326).
+- The Astra/Sol pre-freeze review (`scratch/review-astra-m6/report.md`) found H **NO-GO**: certified laws fall outside its reach set, it has a stale parent-count cache, and its blind FEED also passes (a) at 320k.
+- I was **GO** with three required changes, all implemented in `planet/design-i2/` (`definitions.md`, `gate.mjs`, `stage.mjs`; fixtures in `check.mjs`):
+  1. The claim is frozen as below.
+  2. Two new gates:
+     - an operational-headroom gate on every seed (2·bands < bandSlots);
+     - a late-window gate: the last 10k solve increment beats the previous 10k, by sign test.
+
+     **Disclosed:** this amendment was motivated by the reviewer's 320k probe, which saw the solve rate saturate at its ceiling of 16 per tick.
+  3. VMFEED: an outcome-independent comparator with exactly FULL's per-plot grant counts placed uniformly at random. It is gated, paired on D and A. The reviewer's near-match SRCONLY is reported, not gated.
+
+**PASS** = (a) ∧ (b) ∧ headroom ∧ late ∧ (c) ∧ (d) ∧ (e) ∧ integrity, as defined in `planet/design-i2/definitions.md`. Every test is an exact one-sided sign test over 48 seeds with an integer tail, p < .01, ties counted as non-wins.
+
+**Banks** (audited; the only hits were reserved-range notes and timestamp ranges):
+- stage B: 977601–977648;
+- final: 977701–977748.
+
+**Procedure.** `node planet/final-i2.mjs B`, then `node planet/final-i2.mjs final`. The runner has the same guards as E2:
+- frozen sha256 references, checked before each stage;
+- machine-wide and remote stage records;
+- run-id and hash binding between the result and its records;
+- the final requires stage B to have passed.
+
+**Prior exposure.**
+- Design I was screened on 8311–8326 and its configuration fixed on dev seeds 1–5.
+- The reviewer ran 8771–8786 and 8791–8794.
+- The I2 code was run once on exploration seeds 8411–8426 (`planet/design-i2/explore-8411-8426.json`). Every component passed. SRCONLY tied FULL there: FULL > SRCONLY on D 7/16 and on A 8/16.
+
+**Claim on a pass** (the reviewer's wording). *Through 80,000 ticks, 16 fixed-attempt lineages increased their solve rate and their rate of acquiring certified site predictors. Both rises exceeded those under a blind, independent grant on the chosen source, and under an equal-volume, outcome-independent grant (VMFEED).* Inherited notebooks determine which sites a lineage can access.
+
+**What a pass would not support:**
+- **That correctness-contingent grants are necessary.** SRCONLY ties FULL.
+- **That every constant external budget fails.** A fixed external curriculum also passes (a).
+- **That new mathematical forms are discovered.** There are only 289 coefficient pairs.
+- **That the rise persists past T1.** At 320k the solve rate is at its ceiling. With a fixed population, solves per tick can never exceed the population, so "never fades" is impossible in principle when capability is solves.
