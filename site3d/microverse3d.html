@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterwing · 3D Microverse</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #f6f0e1; --ink: #2b2620; --muted: #8a7f6e; }
+  html, body { margin: 0; height: 100%; background: #0d1117; overflow: hidden; font: 500 14px/1.45 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); }
+  canvas { display: block; }
+  .panel { position: absolute; background: rgba(246, 240, 225, .94); border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  #title { top: 18px; left: 18px; max-width: 300px; }
+  #title h1 { margin: 0; font-size: 24px; font-weight: 800; }
+  #title p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  #title a { color: var(--ink); font-size: 12px; font-weight: 700; }
+  #hud { top: 18px; right: 18px; width: 220px; }
+  #hud div { display: flex; justify-content: space-between; font-size: 13px; padding: 2px 0; }
+  #hud b { font-weight: 700; }
+  #ctl { left: 50%; bottom: 18px; transform: translateX(-50%); width: min(560px, calc(100vw - 52px)); }
+  #ctl .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #ctl input[type=range] { flex: 1; accent-color: #e07a5f; }
+  button { font: 700 12px "Plus Jakarta Sans", sans-serif; border: 0; border-radius: 99px; padding: 6px 12px; background: #e8dfca; color: var(--ink); cursor: pointer; }
+  button.on { background: #2b2620; color: var(--cream); }
+  #say { margin-top: 8px; font-size: 13px; text-align: center; }
+  #legend { left: 18px; bottom: 18px; font-size: 12px; }
+  #legend span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  @media (max-width: 760px) { #hud { top: auto; bottom: 150px; right: 12px; width: 180px; } #legend { display: none; } #title { max-width: 220px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="title" class="panel">
+  <h1>Afterwing · 3D</h1>
+  <p>A replay of the flies' "written hive": each tower is a craft's comb of discoveries, rings are words that compress it, and the swarm is the flies reading and discovering.</p>
+  <a href="/">← live progress</a>
+</div>
+<div id="hud" class="panel">
+  <div><span>Time</span><b id="hT">0</b></div>
+  <div><span>Flies alive</span><b id="hP">0</b></div>
+  <div><span>Mean comb level</span><b id="hK">0</b></div>
+  <div><span>Words coined</span><b id="hW">0</b></div>
+  <div><span>At the frontier</span><b id="hF">0</b></div>
+</div>
+<div id="legend" class="panel">
+  <div><span style="background:#f2b134"></span>fly at the frontier (discovering)</div>
+  <div><span style="background:#dfe8f2"></span>fly reading the comb</div>
+  <div><span style="background:#9b6fd1"></span>word ring (compressed knowledge)</div>
+</div>
+<div id="ctl" class="panel">
+  <div class="row">
+    <button id="play" class="on">Pause</button>
+    <input id="scrub" type="range" min="0" max="399" value="0">
+  </div>
+  <div class="row" style="margin-top:8px;justify-content:center" id="arms"></div>
+  <div id="say"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { run } from './hive-world.mjs';
+
+const ARMS = { FULL: 'Everything on', NOINHERIT: 'No teaching', SHUFFLE: 'Words scrambled', WIPE: 'Comb wiped', NOLEARN: 'No learning' };
+const SAY = {
+  FULL: 'Everything on: each generation reads further and discovers faster.',
+  NOINHERIT: 'No teaching: newborns relearn every word, so the towers stall.',
+  SHUFFLE: 'Scrambled words: wrong words waste reads, so progress stalls.',
+  WIPE: 'Comb wiped every 2000 ticks: the built world is lost and nothing compounds.',
+  NOLEARN: 'No learning: flies cannot read or remember, so almost nothing is built.',
+};
+const cache = {};
+function sim(arm) { if (!cache[arm]) { const snaps = []; run(7001, arm, {}, s => snaps.push(s), 50); cache[arm] = snaps; } return cache[arm]; }
+
+// scene
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0d1117'); scene.fog = new THREE.Fog('#0d1117', 60, 140);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .1, 500); camera.position.set(0, 18, 46);
+const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 8, 0); controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = .5;
+scene.add(new THREE.HemisphereLight('#fff4dc', '#1c2430', 1.1));
+const sun = new THREE.DirectionalLight('#ffe9c4', 1.6); sun.position.set(30, 40, 20); scene.add(sun);
+// stars
+{ const g = new THREE.BufferGeometry(), n = 1500, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const r = 150 + Math.random() * 100, a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1); p.set([r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)], i * 3); } g.setAttribute('position', new THREE.BufferAttribute(p, 3)); scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#c9d4e3', size: .6, fog: false }))); }
+// planet
+const R = 12;
+const planet = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), new THREE.MeshStandardMaterial({ color: '#9fb08a', roughness: .95, flatShading: true }));
+planet.position.y = -R + .5; scene.add(planet);
+// towers
+const M = 6, CELL = .045, MAXC = 600, base = [];
+const hex = new THREE.CylinderGeometry(1.1, 1.1, CELL * .92, 6);
+const towerColors = ['#e07a5f', '#3d85c6', '#81b29a', '#f2b134', '#c06c84', '#5c9ead'];
+const towers = [], rings = [];
+for (let c = 0; c < M; c++) {
+  const a = c / M * Math.PI * 2, x = Math.cos(a) * 7, z = Math.sin(a) * 7; base.push([x, z]);
+  const inst = new THREE.InstancedMesh(hex, new THREE.MeshStandardMaterial({ color: towerColors[c], roughness: .6 }), MAXC);
+  const m = new THREE.Matrix4(); for (let i = 0; i < MAXC; i++) { m.makeTranslation(x, .5 + i * CELL, z); inst.setMatrixAt(i, m); }
+  inst.count = 0; scene.add(inst); towers.push(inst);
+  const ring = new THREE.InstancedMesh(new THREE.TorusGeometry(1.35, .07, 6, 24), new THREE.MeshBasicMaterial({ color: '#9b6fd1' }), 200);
+  ring.count = 0; scene.add(ring); rings.push(ring);
+}
+// flies
+const NF = 800, fg = new THREE.BufferGeometry(), fpos = new Float32Array(NF * 3), fcol = new Float32Array(NF * 3);
+fg.setAttribute('position', new THREE.BufferAttribute(fpos, 3)); fg.setAttribute('color', new THREE.BufferAttribute(fcol, 3));
+const fliesPts = new THREE.Points(fg, new THREE.PointsMaterial({ size: .32, vertexColors: true })); scene.add(fliesPts);
+const jitter = Float32Array.from({ length: NF * 3 }, () => Math.random() * Math.PI * 2);
+const gold = new THREE.Color('#f2b134'), pale = new THREE.Color('#dfe8f2');
+
+let arm = 'FULL', snaps = sim(arm), frame = 0, playing = true, lastStep = 0;
+const $ = id => document.getElementById(id);
+function show(i) {
+  const s = snaps[i]; if (!s) return;
+  const m = new THREE.Matrix4();
+  for (let c = 0; c < M; c++) {
+    towers[c].count = Math.min(MAXC, s.K[c]); towers[c].instanceMatrix.needsUpdate = true;
+    // word rings: one per coined summary block, placed at its block top (tier-1 blocks of 4 cells)
+    const nr = Math.min(200, s.tiers[c]); rings[c].count = nr;
+    for (let r = 0; r < nr; r++) { const h = Math.min(s.K[c], (r + 1) * 4) * CELL + .5; m.makeRotationX(Math.PI / 2).setPosition(base[c][0], h, base[c][1]); rings[c].setMatrixAt(r, m); }
+    rings[c].instanceMatrix.needsUpdate = true;
+  }
+  $('hT').textContent = s.t.toLocaleString(); $('hP').textContent = s.pop;
+  $('hK').textContent = (s.K.reduce((a, b) => a + b, 0) / M).toFixed(1);
+  $('hW').textContent = s.tiers.reduce((a, b) => a + b, 0); $('hF').textContent = s.flies.filter(f => f[2]).length;
+  $('scrub').value = i;
+}
+function animateFlies(time) {
+  const s = snaps[frame]; if (!s) return;
+  const n = Math.min(NF, s.flies.length);
+  for (let i = 0; i < NF; i++) {
+    if (i >= n) { fpos[i * 3 + 1] = -999; continue; }
+    const [c, pos, front] = s.flies[i], ph = jitter[i * 3], rr = 1.6 + .9 * Math.sin(jitter[i * 3 + 1]);
+    const ang = ph + time * (front ? .0016 : .0007) * (1 + (i % 3) * .3);
+    fpos[i * 3] = base[c][0] + Math.cos(ang) * rr; fpos[i * 3 + 2] = base[c][1] + Math.sin(ang) * rr;
+    fpos[i * 3 + 1] = .5 + Math.min(pos, MAXC) * CELL + Math.sin(time * .003 + jitter[i * 3 + 2]) * .25;
+    const col = front ? gold : pale; fcol[i * 3] = col.r; fcol[i * 3 + 1] = col.g; fcol[i * 3 + 2] = col.b;
+  }
+  fg.attributes.position.needsUpdate = true; fg.attributes.color.needsUpdate = true;
+}
+function setArm(a) {
+  arm = a; $('say').textContent = 'Simulating…';
+  setTimeout(() => { snaps = sim(a); frame = 0; show(0); $('say').textContent = SAY[a]; [...document.querySelectorAll('#arms button')].forEach(b => b.classList.toggle('on', b.dataset.arm === a)); }, 30);
+}
+$('arms').innerHTML = Object.entries(ARMS).map(([k, v]) => `<button data-arm="${k}" class="${k === arm ? 'on' : ''}">${v}</button>`).join('');
+$('arms').addEventListener('click', e => { const a = e.target.dataset?.arm; if (a) setArm(a); });
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; };
+$('scrub').oninput = e => { frame = +e.target.value; show(frame); };
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+$('say').textContent = SAY.FULL; show(0);
+renderer.setAnimationLoop(time => {
+  if (playing && time - lastStep > 90) { frame = (frame + 1) % snaps.length; show(frame); lastStep = time; }
+  animateFlies(time); controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
