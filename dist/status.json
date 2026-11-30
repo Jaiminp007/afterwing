@@ -1,0 +1,57 @@
+{
+ "updated": "2026-11-30T01:43:58.664Z",
+ "summary": "Now testing whether the flies' own discovery methods can improve themselves, with the population held fixed. Practice tests passed; an outside review and a fresh test come next.",
+ "bars": [
+  {
+   "label": "Current stage: methods that improve themselves",
+   "pct": 15,
+   "note": "two designs passed practice tests; outside review and fresh test still to come"
+  },
+  {
+   "label": "Current run",
+   "pct": 0,
+   "note": "between runs"
+  }
+ ],
+ "popTitle": "Last fresh-seed test that passed: written hive (48 worlds)",
+ "population": {
+  "Full system": 329,
+  "No learning": 1,
+  "No teaching": 96.7,
+  "Words scrambled": 80.5,
+  "Comb wiped": 0
+ },
+ "achieved": [
+  {
+   "title": "Learning to learn — Shown",
+   "line": "Flies that tune their own learning beat fixed learners."
+  },
+  {
+   "title": "Improving the improver — Shown, narrowly",
+   "line": "In its own world, and in 1 of 3 worlds written by outsiders."
+  },
+  {
+   "title": "A third level — Partly",
+   "line": "Passed in its own world, 0 of 2 outside worlds. 13 designs failed first; the strictest version is proven impossible."
+  },
+  {
+   "title": "Self-building hive — Shown, bounded",
+   "line": "48 of 48 fresh worlds, but the speed-up comes from more flies, and fades in longer runs."
+  },
+  {
+   "title": "Methods that improve themselves — Running",
+   "line": "Practice tests passed; the real test is next."
+  },
+  {
+   "title": "Not yet shown",
+   "line": "Growth that never fades; discoveries in universes no human designed; full RSI."
+  }
+ ],
+ "rigor": [
+  "Every claim is written down before it is measured.",
+  "Each final runs once, on fresh worlds, and is never rerun.",
+  "Controls must fail on their own, not just score lower.",
+  "Outside AI reviewers attack each design before it is frozen.",
+  "Failures are published next to the wins."
+ ]
+}

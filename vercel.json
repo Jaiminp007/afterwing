@@ -9,6 +9,10 @@
       "destination": "/dist/status.html"
     },
     {
+      "source": "/status.json",
+      "destination": "/dist/status.json"
+    },
+    {
       "source": "/microverse",
       "destination": "/dist/microverse.html"
     },
