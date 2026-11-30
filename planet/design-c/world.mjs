@@ -17,6 +17,8 @@
 // Inheritance (teaching). A child is taught its parent's vocabulary (word -> comb position). It is
 // not given the parent's techniques. Those live only in heads and on the comb. With words, a
 // newborn reads L techniques in O(log_B L) chunks.
+// Coining happens at the frontier or, mid-read, wherever a reader holds B aligned chunks with no
+// summary above them (so a missed summary is a repairable hole, not a permanent one).
 // Capability C(t): the mean comb level (raw cells) over crafts (one hive, so the slots are crafts).
 //
 // Arms:
@@ -83,6 +85,13 @@ export function run(seed, arm, cfg = {}) {
       if (f.pos > K[c]) { f.chunks.length = 0; f.pos = 0; f.tries = 0; } // the comb it stood on is gone
       if (f.pos < K[c]) {
         if (!learn) continue;
+        // a reader holding B aligned unsummarised chunks may write the missing summary (patching holes)
+        const jr = canCoin(f);
+        if (jr >= 0 && rBeh() < C.pCoin) {
+          const start = f.pos - POW[jr + 1], b = start / POW[jr + 1], key = nextKey++;
+          summ[c][jr + 1].set(b, key); vset(f, posKey(c, jr + 1, b), key); coins++;
+          compress(f); continue;
+        }
         // read the largest chunk it can
         let done = false;
         for (let j = 11; j >= 1 && !done; j--) {
@@ -138,8 +147,8 @@ export function run(seed, arm, cfg = {}) {
     if (!flies.length) for (let i = 0; i < 10; i++) flies.push(newFly(new Map(), true));
     if (t % C.every === 0) {
       let s = 0; for (let c = 0; c < M; c++) s += K[c];
-      let vs = 0, ch = 0; for (const f of flies) { vs += f.vocab.size; ch += f.chunks.length; }
-      traj.push({ t, cap: s / M, pop: flies.length, vocab: flies.length ? vs / flies.length : 0, chunks: flies.length ? ch / flies.length : 0 });
+      let vs = 0, ch = 0, front = 0, stuck = 0; for (const f of flies) { vs += f.vocab.size; ch += f.chunks.length; if (f.pos >= K[f.c]) front++; else if (f.chunks.length >= C.Hcap) stuck++; }
+      traj.push({ t, cap: s / M, pop: flies.length, vocab: flies.length ? vs / flies.length : 0, chunks: flies.length ? ch / flies.length : 0, front, stuck });
     }
   }
   return { seed, arm, traj, discoveries, coins, reads, summaryReads, wrongReads, wipes };
