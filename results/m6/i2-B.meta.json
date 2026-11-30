@@ -1,0 +1,21 @@
+{
+ "design": "I2",
+ "stage": "B",
+ "bank": [
+  977601,
+  977648
+ ],
+ "runId": "5a5e20dc-d5b9-4ad2-ba13-0872ec4931ef",
+ "node": "v22.19.0",
+ "head": "23f0428c48b9e7f9b01be10a54f17f7cfe4cc427",
+ "cwd": "C:\\Users\\nisar\\.t3\\worktrees\\fly-ecosystem\\l4-work-ce23af7c179e43c3",
+ "sha": {
+  "planet/design-i2/world.mjs": "fccb6d57dda6c36b247710b8210c98cda06034dec21c75a1c19ef9e4ec5a5ce9",
+  "planet/design-i2/gate.mjs": "dd280d9f5a3a2becfcc257e27ac2cd57005c38a4ddaa26093a5e98a9065f7c1d",
+  "planet/design-i2/stage.mjs": "e05c71cdbc403750ae1490c43138b960aa05d79925c348b94a7aa25e00eb4a65",
+  "planet/design-i2/definitions.md": "ade9e34f6a5bee7b60a79139ea4a54c4ca198118f76733ba8ecb7b2f8712f127",
+  "planet/design-i2/check.mjs": "e414a5ffc0d08afc791f0a257b2ad23bfc5d50935447218be56be421b3f0e759",
+  "planet/final-i2.mjs": "0fb2865feeb18a2fda95036ebc180c791724b76bb3821b56f00ab29920015d16"
+ },
+ "started": "2026-11-30T09:35:21.627Z"
+}
