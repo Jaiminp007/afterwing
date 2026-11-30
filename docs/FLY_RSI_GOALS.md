@@ -948,3 +948,49 @@ Both families are reported. The claim is "k of 2 blind families".
 **L3-X draw 3** (Devin Astra+Sol, `microverse/l3x-world-3.mjs`) follows the frozen L3-X protocol (`scratch/l3x-reg.md`): stage A on 964001–964016, B on the practice seeds, final on 965001–965048.
 
 **Exposure.** The fixtures used seeds 6201 and 6202 (code checks only).
+
+## RSI-2 registration: the improver improves at a fixed population (design E2, frozen before stage B)
+
+**Question.** With the population held fixed, does the flies' method acquisition accelerate because earlier methods supply the data for later ones? Design C (the planet goal) accelerated only through population growth.
+
+**Design.** E2 (`planet/design-e2/`) is design E, "the almanac of omens", amended per the Astra/Sol pre-freeze review (`scratch/review-astra-rsi2/report.md`):
+- K* (evaluator-side count of functionally correct usable predictors) is the method measure;
+- FEED has its own puzzle RNG and index buffer, and labels are counted separately from solves;
+- NOINHERIT expires pending confirmation evidence too;
+- SHUFFLE remaps records without replacement over free legal slots, blind to truth.
+
+Definitions are in `planet/design-e2/definitions.md` and the gate in `gate3.mjs`. Integrity fixtures: `node planet/design-e2/fixtures.mjs` (23 checks, exploration seeds 8801–8804).
+
+**PASS = G1 ∧ M1 ∧ M2 ∧ M3 ∧ G2.** All are exact one-sided sign tests over all 48 seeds at p < .01, with ties counted as non-wins.
+- **G1:** FULL's capability accelerates (s3 > s1) and is not plateaued (s5 ≥ 0.5·C(T)/T).
+- **M1:** FULL's K* slope rises from the middle third to the last (A > 0).
+- **M2:** A_FULL > A_FEED, paired. FEED trains on an external stream at the fixed blind rate.
+- **M3:** FULL's capability acceleration beats FEED's, paired.
+- **G2:** each of FROZEN, NOINHERIT, SHUFFLE and WIPE is weaker than FULL on acceleration (paired) and does not pass G1 on its own.
+
+**Banks** (audited clean with `scripts/bank-audit.mjs`; the only hits were unrelated timestamp ranges):
+- stage B practice: 968001–968048;
+- fresh final: 969001–969048.
+
+**Procedure.** `planet/final-e2.mjs B`, then `planet/final-e2.mjs final`. The runner:
+- refuses uncommitted files and records hashes;
+- creates the start marker exclusively, so neither stage can be rerun;
+- refuses the final unless stage B passed.
+
+The design is withdrawn if stage B fails. Both stages run on this Windows machine under Node v22.19.0.
+
+**Prior exposure, disclosed.**
+- Design E was screened on 7701–7716, tuned on dev seeds 1–3 after seeing FULL's dev curves (n, WIPE period, secondary measure).
+- The reviewer ran 8621–8628.
+- The amended E2 gate was run once on exploration seeds 8811–8826 (`planet/design-e2/explore-8811-8826.json`), with every component passing. M2 there: 16/16.
+- The K-slope flywheel test was chosen after E's screen. M1 and M2 are therefore motivated by seen data, though they are now tested on the amended K* measure and on fresh banks.
+
+**Known weaknesses that travel with any pass.**
+- NOINHERIT and SHUFFLE are degenerate. No law forms within a 500-tick life, so both sit at the blind rate. SHUFFLE's treatment is nonempty for refutations and confirmations, but no scrambled law is ever used in a guess.
+- The learning procedure itself never changes. What accelerates is data supply: solves are experiments.
+- The world is bounded (1024 laws, all found by about t = 26000 at T = 40000), constructed and GF(2)-affine.
+- The reviewer's equal-exposure check found FULL does **not** learn more per example than FEED.
+
+**Honest label on a pass** (the reviewer's): *at a fixed population, a shared almanac helped flies solve more puzzles and obtain the data to learn further valid predictors faster than a blind-rate external feed over 20,000 ticks.* This is feedback through acquired data in a finite world. It is not a change to the learning algorithm, not better learning per example, and not open-ended RSI.
+
+**Design D** (method comb) is **not registered**. The review was NO-GO: a fixed-rate external training stream (FEED-D) accelerated just as reliably on fresh review seeds.
