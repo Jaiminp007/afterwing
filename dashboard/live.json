@@ -2,37 +2,37 @@
  "bars": [
   {
    "label": "Overall progress",
-   "pct": 20,
-   "note": "promising design found; finishing it"
+   "pct": 35,
+   "note": "one design passes its practice screen; second design still running"
   },
   {
    "label": "Keeps getting better, faster",
-   "pct": 40,
-   "note": "invention design accelerates on a test seed"
+   "pct": 60,
+   "note": "accelerates on 16 of 16 practice worlds (written-hive design)"
   },
   {
    "label": "Builds a lasting world",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 60,
+   "note": "wiping the comb collapses it (9 vs 313)"
   },
   {
    "label": "Proven necessary (controls)",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 60,
+   "note": "all 4 controls stop it on practice worlds; fresh test still to come"
   },
   {
    "label": "Current run",
    "pct": 0,
-   "note": "idle"
+   "note": "waiting for the invention design"
   }
  ],
- "popTitle": "Invention world (one test seed)",
+ "popTitle": "Written-hive design (16 practice worlds, final capability)",
  "population": {
-  "Inventions present (full system)": 15232,
-  "Without learning": 66,
-  "Without inheritance": 134,
-  "Inheritance scrambled": 99,
-  "World wiped": 6
+  "Full system": 313,
+  "No learning": 1,
+  "No passing on words": 96,
+  "Words scrambled": 80,
+  "Comb wiped": 9
  },
  "achieved": [
   {
