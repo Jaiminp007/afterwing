@@ -29,8 +29,10 @@ export function rng32(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s <
 export const mix = x => { x = (x >>> 0) ^ 0x9e3779b9; x = Math.imul(x ^ x >>> 16, 0x85ebca6b); x = Math.imul(x ^ x >>> 13, 0xc2b2ae35); return (x ^ x >>> 16) >>> 0 || 1; };
 
 export const CFG = Object.freeze({
-  N: 64, S: 4, R: 2, P: 10, K: 8, kindDensity: .3, gate: .17,
-  ticks: 24000, every: 4000, pop: 100, beta: .5, birthRate: .05, maxBirths: 20, maxAge: 300, life: 1500, spawn: 3,
+  // Resized after the smoke run (64x64x4 world hit its slot capacity): 128x128 cells x 8 slots = 131072 slots,
+  // with fly count, primitive supply and birth cap scaled by area so densities match the 64x64 world.
+  N: 128, S: 8, R: 2, P: 10, K: 8, kindDensity: .5, gate: .17,
+  ticks: 24000, every: 800, pop: 400, beta: .3, birthRate: .05, maxBirths: 80, maxAge: 600, life: 1500, spawn: 12,
   pMaint: .5, pAct: .05, cand: 6, explore: 1, wipeEvery: 2000, maxTypes: 1 << 20,
 });
 
@@ -72,10 +74,11 @@ export function run(seed, arm, cfg = {}) {
   const seen = new Int32Array(C.maxTypes); let stamp = 0;
   const local = [], freeSlots = [];
   const traj = [{ t: 0, C: 0 }];
+  let maxFilled = 0;
   let inventions = 0, makes = 0, inputsPrebuilt = 0, inputsTotal = 0, fails = 0;
 
   for (let t = 1; t <= C.ticks; t++) {
-    if (arm === 'WIPE' && t % C.wipeEvery === 0) for (let s = 0; s < NN * S; s++) if (slot[s] >= C.P) clear(s);
+    if (arm === 'WIPE' && t > 1 && t % C.wipeEvery === 1) for (let s = 0; s < NN * S; s++) if (slot[s] >= C.P) clear(s);
     // wear and primitive supply
     let nd = NN * S / C.life; while (nd > 0) { if (nd >= 1 || rWorld() < nd) clear(Math.floor(rWorld() * NN * S)); nd--; }
     let ns = C.spawn; while (ns > 0) { if (ns >= 1 || rWorld() < ns) { const s = Math.floor(rWorld() * NN) * S + Math.floor(rWorld() * S); if (slot[s] < 0) put(s, Math.floor(rWorld() * C.P), t); } ns--; }
@@ -110,7 +113,7 @@ export function run(seed, arm, cfg = {}) {
       const kk = kind[a] * K + kind[b], kk2 = kind[b] * K + kind[a];
       if (out >= 0) {
         put(freeSlots[Math.floor(rBeh() * freeSlots.length)], out, t); makes++;
-        if (nTypes > before) { inventions++; inputsTotal += 2; const fb = t - f.age; if (born[a] < fb) inputsPrebuilt++; if (born[b] < fb) inputsPrebuilt++; }
+        if (nTypes > before) { inventions++; const fb = t - f.age; for (const q of [a, b]) if (q >= C.P) { inputsTotal++; if (born[q] < fb) inputsPrebuilt++; } } // prereg addendum: invented inputs only
         if (learn) {
           if (fromBook >= 0) f.book[fromBook] = out; else { let has = false; for (let j = 0; j < f.book.length; j += 3) if (f.book[j] === out) { has = true; break; } if (!has) f.book.push(out, a, b); }
           f.W[2 * kk]++; if (kk2 !== kk) f.W[2 * kk2]++;
@@ -140,13 +143,14 @@ export function run(seed, arm, cfg = {}) {
       flies.push(newFly(p.x, p.y, book, W));
     }
     if (!flies.length) for (let i = 0; i < 10; i++) flies.push(newFly(Math.floor(rBeh() * N), Math.floor(rBeh() * N), [], priorW()));
+    if (filled > maxFilled) maxFilled = filled;
     if (t % C.every === 0) {
       let md = 0, bk = 0; for (let ty = C.P; ty < nTypes; ty++) if (present[ty] && depth[ty] > md) md = depth[ty];
       for (const f of flies) bk += f.book.length / 3;
       traj.push({ t, C: capability, pop: flies.length, types: nTypes - C.P, maxDepth: md, book: +(bk / flies.length).toFixed(1), filled });
     }
   }
-  return { seed, arm, traj, inventions, makes, fails, prebuiltFrac: inputsTotal ? inputsPrebuilt / inputsTotal : 0, final: traj[traj.length - 1] };
+  return { seed, arm, traj, inventions, makes, fails, prebuiltFrac: inputsTotal ? inputsPrebuilt / inputsTotal : 0, maxFillFrac: maxFilled / (NN * S), final: traj[traj.length - 1] };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('world.mjs')) {
