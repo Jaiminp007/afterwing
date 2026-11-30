@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T08:52:58.927Z",
- "summary": "A side-question is closed: can the flies’ learning rule improve beyond what they know? Proven no, the same limit as the strict third level. Now starting milestone 6: speed-up that does not fade on long runs.",
+ "updated": "2026-11-30T09:19:54.127Z",
+ "summary": "Milestone 6: two designs passed practice screens. Discovery was still speeding up at 4x the usual run length, on 16 of 16 practice worlds each. Outside review next.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,8 +9,8 @@
   },
   {
    "label": "This stage: no fade on long runs",
-   "pct": 20,
-   "note": "design I passed its practice screen; design H still being built"
+   "pct": 30,
+   "note": "both designs passed practice screens; outside review next"
   },
   {
    "label": "Still speeding up at 4x run length",
@@ -25,7 +25,7 @@
   {
    "label": "Current run",
    "pct": 0,
-   "note": "practice screens"
+   "note": "adversarial review"
   }
  ],
  "popTitle": "Last passed: the almanac (discoveries per world, 48 fresh worlds)",
