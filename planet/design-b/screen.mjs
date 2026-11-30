@@ -2,7 +2,9 @@
 import { run, CFG } from './world.mjs';
 import { writeFileSync } from 'node:fs';
 const ARMS = ['FULL', 'NOLEARN', 'NOINHERIT', 'SHUFFLE', 'WIPE'];
-const SEEDS = Array.from({ length: 16 }, (_, i) => 7201 + i), FRESH = SEEDS.filter(s => s >= 7205);
+// Optional args (for the registered final): node screen.mjs <lo-hi> <out.json>. Logic unchanged.
+const [argSeeds, argOut] = process.argv.slice(2);
+const SEEDS = argSeeds ? (([lo, hi]) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i))(argSeeds.split('-').map(Number)) : Array.from({ length: 16 }, (_, i) => 7201 + i), FRESH = argSeeds ? SEEDS : SEEDS.filter(s => s >= 7205);
 const T = CFG.ticks, at = (r, t) => r.traj.find(x => x.t === t).C;
 const metrics = r => {
   const cp = [0, 1, 2, 3, 4, 5, 6].map(k => at(r, k * T / 6)), CT = cp[6];
@@ -24,12 +26,12 @@ const res = {};
 for (const arm of ARMS) { res[arm] = []; for (const s of SEEDS) { const t0 = Date.now(); const r = run(s, arm); r.ms = Date.now() - t0; res[arm].push(metrics(r)); process.stderr.write(`${arm} ${s} ${r.ms}ms C(T)=${res[arm].at(-1).CT}\n`); } }
 const med = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const summary = {};
-for (const [name, set] of [['all16', SEEDS], ['fresh12', FRESH]]) {
+for (const [name, set] of (argSeeds ? [['final', SEEDS]] : [['all16', SEEDS], ['fresh12', FRESH]])) {
   const pick = arm => res[arm].filter(m => set.includes(m.seed)), F = pick('FULL'), out = { n: set.length };
   out.FULL = { pass1: F.filter(m => m.pass1).length, accel: F.filter(m => m.accel).length, noPlateau: F.filter(m => !m.plateau).length, medPrebuilt: med(F.map(m => m.prebuilt)), maxFill: Math.max(...F.map(m => m.fill)) };
   for (const arm of ARMS.slice(1)) { const X = pick(arm);
     out[arm] = { pCT: wilcoxon(F.map((m, i) => m.CT - X[i].CT)), pG3: wilcoxon(F.map((m, i) => m.G3 - X[i].G3)), ownPass1: X.filter(m => m.pass1).length }; }
   summary[name] = out;
 }
-writeFileSync(new URL('./screen-results.json', import.meta.url), JSON.stringify({ cfg: CFG, res, summary }, null, 1));
+writeFileSync(argOut ?? new URL('./screen-results.json', import.meta.url), JSON.stringify({ cfg: CFG, res, summary }, null, 1));
 console.log(JSON.stringify(summary, null, 1));

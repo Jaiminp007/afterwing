@@ -1,7 +1,9 @@
 // Screen: 5 arms x seeds 7301-7316, measures per definitions.md. Writes screen.json.
 import { run, measures, CFG } from './world.mjs';
 import { writeFileSync } from 'node:fs';
-const ARMS = ['FULL', 'NOLEARN', 'NOINHERIT', 'SHUFFLE', 'WIPE'], SEEDS = [...Array(16)].map((_, i) => 7301 + i), T = CFG.ticks;
+// Optional args (for the registered final): node screen.mjs <lo-hi> <out.json>. Logic unchanged.
+const [argSeeds, argOut] = process.argv.slice(2);
+const ARMS = ['FULL', 'NOLEARN', 'NOINHERIT', 'SHUFFLE', 'WIPE'], SEEDS = argSeeds ? (([lo, hi]) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i))(argSeeds.split('-').map(Number)) : [...Array(16)].map((_, i) => 7301 + i), T = CFG.ticks;
 const binomTail = (k, n) => { let p = 0; for (let i = k; i <= n; i++) { let c = 1; for (let j = 0; j < i; j++) c = c * (n - j) / (j + 1); p += c; } return p / 2 ** n; };
 const sign = xs => { const nz = xs.filter(x => x !== 0); const k = nz.filter(x => x > 0).length; return { k, n: nz.length, p: binomTail(k, nz.length) }; };
 const med = xs => { const s = [...xs].sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
@@ -26,5 +28,5 @@ for (const arm of ARMS) {
     S[arm].pairedVsFull = paired; S[arm].armFails = b; S[arm].stops = paired.p < .01 && b;
   }
 }
-writeFileSync('screen.json', JSON.stringify({ seeds: SEEDS, T, perSeed: R, summary: S }, null, 1));
+writeFileSync(argOut ?? 'screen.json', JSON.stringify({ seeds: SEEDS, T, perSeed: R, summary: S }, null, 1));
 for (const arm of ARMS) { const s = S[arm]; console.log(arm.padEnd(9), 'curve', s.curveMean.map(v => v.toFixed(1)).join(' '), '| med G1', s.G1.toFixed(1), 'G3', s.G3.toFixed(1), 'G5', s.G5.toFixed(1), 'fin', s.fin.toFixed(1), '| accel', `${s.accelSign.k}/${s.accelSign.n} p=${s.accelSign.p.toExponential(2)}`, 'notPlat', `${s.notPlateauSign.k}/${s.notPlateauSign.n} p=${s.notPlateauSign.p.toExponential(2)}`, s.pairedVsFull ? `| vsFULL ${s.pairedVsFull.k}/${s.pairedVsFull.n} p=${s.pairedVsFull.p.toExponential(2)} armFails=${s.armFails} STOPS=${s.stops}` : '', 'maxSec', s.maxSec); }
