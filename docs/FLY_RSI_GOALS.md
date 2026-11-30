@@ -1109,3 +1109,11 @@ All four banks were audited clean, apart from reserved-range notes and timestamp
 **Claim.** Milestone 7 is shown in family K if, and only if, K's fresh final passes. Every family is reported, pass or fail. The claim names exactly the families that pass, out of the 2 drawn. It carries milestone 6's frozen label and caveats.
 
 **Scope disclosure.** The response class (affine mod 17) is the learner's representational class, and it is stated to the authors. This is a test of generality over forest shape, frequency allocation and law distribution, not over function class.
+
+### Milestone 7 amendment 1 (made after family 2 was drawn, before any scored run on any family)
+
+Under the frozen validator, family 2 (`blind/m7-world-2.mjs`, "five habitats", by the Claude Opus blind author) was **INVALID**. The cause was the validator's rule "at least two distinct frequencies per plot", because the family's "channels" option can give a plot a single frequency.
+
+That rule was never in the authors' brief. The brief explicitly allowed "many sites on a few frequencies", so the author complied with the brief and the validator was stricter than it. The rule is removed. Nothing else changes: not the gate, the learner, the arms, the banks or the brief. No simulation of any family had been run, so no outcome informed this change. Frozen hashes were updated for `planet/m7/validate.mjs` only.
+
+With the amended validator, family 2 is valid. Family 1 has not yet arrived.

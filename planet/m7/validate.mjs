@@ -1,6 +1,7 @@
 // Structural validation of a blind family before any scored run (registered step; dev seeds 1-2 only, no arms run).
 // Checks: export shape, determinism, range limits, unique site ids (tree) over a breadth-first sample of 20000 sites per
-// plot, and at least two distinct frequencies. usage: node planet/m7/validate.mjs <family.mjs>
+// plot. (Amendment 1: the former 'at least two distinct frequencies' rule was removed; the brief never stated it and
+// explicitly allowed few frequencies.) usage: node planet/m7/validate.mjs <family.mjs>
 const famPath = process.argv[2];
 const { createForest } = await import(new URL(famPath, `file:///${process.cwd().replace(/\\/g, '/')}/`).href);
 const fail = msg => { console.error('INVALID: ' + msg); process.exit(1); };
@@ -22,6 +23,5 @@ for (const seed of [1, 2]) for (let plot = 0; plot < 16; plot++) {
     freqs.add(fr);
     for (let j = 0; j < fan; j++) queue.push([f.child(id, j), level + 1]);
   }
-  if (freqs.size < 2) fail('a single frequency');
 }
 console.log('valid:', famPath);
