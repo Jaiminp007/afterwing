@@ -29,13 +29,18 @@ export const CFG = Object.freeze({
   N: 32, A: 16, M: 6, R: 2, ticks: 30000, every: 500,
   founders: 60, cap: 600, maxAge: 300, metab: 1, moveNoise: .15,
   food0: 3, foodCap: 4, regrow: .02, enrich: .01, capPerLevel: .3, enrichMax: 2,
-  eat: 3, repAt: 30, eta: .002, toolDiv: 8, wipeEvery: 300,
+  eat: 3, repAt: 30, eta: .02, toolDiv: 8, wipeEvery: 300, skillPerLevel: 3, matBlock: 10, maxFrontier: 3000,
 });
 
 export function run(seed, arm, cfg = {}) {
   const C = { ...CFG, ...cfg }, N = C.N, NN = N * N;
   const rWorld = rng32(mix(seed ^ 0x504c414e)), rBeh = rng32(mix(seed)), rArm = rng32(mix(seed ^ 0x41524d53)), rSearch = rng32(mix(seed ^ 0x53524348));
-  const mat = []; const matOf = k => { while (mat.length <= k) mat.push(Math.floor(rWorld() * C.M)); return mat[k]; };
+  const zipf = []; { let z = 0; for (let m = 0; m < C.M; m++) z += 1 / (m + 1); let c = 0; for (let m = 0; m < C.M; m++) { c += 1 / (m + 1) / z; zipf.push(c); } }
+  const mat = []; const matOf = k => { const b = Math.floor(k / C.matBlock); while (mat.length <= b) { const u = rWorld(); let m = 0; while (m < C.M - 1 && u > zipf[m]) m++; mat.push(m); } return mat[b]; };
+  // craft depth: level k's depth in its own material = how many levels <= k use that material.
+  // Working on level k needs skill >= 1 + depth(k) / skillPerLevel in that material.
+  const depth = [0]; const depthOf = k => { while (depth.length <= k) { const j = depth.length, m = matOf(j); let d = 0; for (let i = j; i >= 1 && d < 1e9; i--) if (matOf(i) === m) d++; depth.push(d); } return depth[k]; };
+  const need = k => 1 + depthOf(k) / C.skillPerLevel;
   const level = new Int32Array(NN), food = new Float64Array(NN).fill(C.food0);
   // scaffold per cell: target level, current position, remaining attempts needed for this position
   const scTarget = new Int32Array(NN), scPos = new Int32Array(NN), scNeed = new Float64Array(NN);
@@ -45,7 +50,8 @@ export function run(seed, arm, cfg = {}) {
   for (let i = 0; i < C.founders; i++) flies.push(newFly(Math.floor(rBeh() * N), Math.floor(rBeh() * N), 15, new Float64Array(C.M).fill(1)));
   const traj = []; let builds = 0, reseeds = 0;
   const drawNeed = () => 1 + Math.floor(rSearch() * C.A); // position of the right symbol in a random search order
-  function local(x, y) { let s = 0, mx = 0; for (let dy = -C.R; dy <= C.R; dy++) for (let dx = -C.R; dx <= C.R; dx++) { const L = level[idx(x + dx, y + dy)]; s += L; if (L > mx) mx = L; } return [s, mx]; }
+  // neighbours only (the cell itself excluded): height needs a broad base of other structures
+  function local(x, y) { let s = 0, mx = 0; for (let dy = -C.R; dy <= C.R; dy++) for (let dx = -C.R; dx <= C.R; dx++) { if (!dx && !dy) continue; const L = level[idx(x + dx, y + dy)]; s += L; if (L > mx) mx = L; } return [s, mx]; }
 
   for (let t = 1; t <= C.ticks; t++) {
     if (arm === 'WIPE' && t % C.wipeEvery === 0) { level.fill(0); scTarget.fill(0); }
@@ -62,13 +68,13 @@ export function run(seed, arm, cfg = {}) {
       const [sum, mx] = local(f.x, f.y), target = mx + 1;
       if (level[c] < target) {
         if (scTarget[c] !== target) { scTarget[c] = target; scPos[c] = 0; scNeed[c] = drawNeed(); }
-        const m = matOf(target), rate = f.sigma[m] * (1 + sum / C.toolDiv);
+        const m = matOf(target), rate = f.sigma[m] >= need(target) ? Math.sqrt(f.sigma[m]) * (1 + sum / C.toolDiv) : 0;
         let att = Math.floor(rate) + (rArm() < rate - Math.floor(rate) ? 1 : 0), used = 0;
         while (att > 0) {
           const step = Math.min(att, scNeed[c]); scNeed[c] -= step; att -= step; used += step;
           if (scNeed[c] <= 0) { scPos[c]++; if (scPos[c] >= target) { level[c] = target; builds++; scTarget[c] = 0; break; } scNeed[c] = drawNeed(); }
         }
-        if (arm !== 'NOLEARN') f.sigma[m] += C.eta * used;
+        if (arm !== 'NOLEARN') f.sigma[m] += C.eta * Math.max(used, rate === 0 ? 1 : 0) / (1 + f.sigma[m]);
       }
       if (f.e >= C.repAt && flies.length + born.length < C.cap) {
         f.e /= 2;
@@ -82,9 +88,10 @@ export function run(seed, arm, cfg = {}) {
     }
     for (const b of born) flies.push(b);
     if (!flies.length) { reseeds++; for (let i = 0; i < 10; i++) flies.push(newFly(Math.floor(rBeh() * N), Math.floor(rBeh() * N), 15, new Float64Array(C.M).fill(1))); }
-    if (t % C.every === 0) {
+    if (t % C.every === 0 || t === C.ticks) {
       let mx = 0, sum = 0; for (let i = 0; i < NN; i++) { if (level[i] > mx) mx = level[i]; sum += level[i]; }
       let sg = 0; for (const f of flies) sg += Math.log(Math.max(...f.sigma)); traj.push({ t, frontier: mx, built: sum, pop: flies.length, logSkill: flies.length ? sg / flies.length : 0 });
+      if (mx > C.maxFrontier) { traj.capped = t; break; }
     }
   }
   return { seed, arm, traj, builds, reseeds, final: traj[traj.length - 1] };
