@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterwing</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f0e1; --ink: #2b2620; --muted: #8a7f6e; --track: #e8dfca; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.5 "Plus Jakarta Sans", -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 440px; margin: 48px auto; padding: 0 16px; }
+  header { position: absolute; top: 20px; left: 24px; max-width: 320px; }
+  header h1 { font-size: 30px; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+  header p { font-size: 12px; color: var(--muted); margin: 2px 0 0; line-height: 1.4; }
+  main { margin-top: 110px; }
+  .gh { position: absolute; top: 24px; right: 24px; color: var(--ink); opacity: .75; }
+  .gh:hover { opacity: 1; }
+  .bar { margin: 0 0 18px; }
+  .row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .row b { font-weight: 700; }
+  .track { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .summary { margin: 30px 0 0; padding-top: 18px; border-top: 1px solid var(--track); font-size: 15px; font-weight: 600; line-height: 1.5; text-align: center; }
+  section { margin-top: 26px; }
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; border-bottom: 1px solid var(--track); }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: #3f8f5a; } .no { color: #c2553f; } .wait { color: var(--muted); }
+  aside { position: absolute; top: 120px; right: 32px; width: 260px; }
+  aside h2 { margin-bottom: 12px; }
+  .ach { margin: 0 0 12px; padding-left: 10px; border-left: 3px solid #81b29a; }
+  .ach b { display: block; font-size: 13px; font-weight: 700; }
+  .ach span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  @media (max-width: 1100px) { aside { position: static; width: auto; max-width: 440px; margin: 32px auto 0; padding: 0 16px; } }
+  footer { margin-top: 24px; font-size: 11px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Afterwing</h1>
+  <p>Simulated flies that evolve and learn, used to test whether a mind can improve how it improves itself.</p>
+</header>
+<a class="gh" href="https://github.com/Jaiminp007/afterwing" target="_blank" rel="noopener" aria-label="GitHub repository">
+  <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+</a>
+<aside><h2>What we've achieved</h2><div id="ach"></div></aside>
+<main>
+  <div id="bars"></div>
+  <p class="summary" id="summary"></p>
+  <section><h2 id="popTitle">Population (flies alive, current test)</h2><table id="pop"></table></section>
+  <footer id="upd"></footer>
+</main>
+<script>
+const colors = ['#e07a5f', '#3d85c6', '#81b29a', '#f2b134', '#9b6fd1'];
+const fmt = v => v == null ? '—' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : v;
+async function tick() {
+  try {
+    const src = location.hostname.endsWith('vercel.app') ? 'https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now() : '/status.json';
+    const s = await (await fetch(src, { cache: 'no-store' })).json();
+    document.getElementById('bars').innerHTML = s.bars.map((b, i) => `
+      <div class="bar"><div class="row"><b>${b.label}</b><span>${b.pct}%</span></div>
+      <div class="track"><div class="fill" style="width:${b.pct}%;background:${colors[i % colors.length]}"></div></div>
+      <div class="note">${b.note}</div></div>`).join('');
+    document.getElementById('summary').textContent = s.summary;
+    if (s.popTitle) document.getElementById('popTitle').textContent = s.popTitle;
+    document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
+    if (s.achieved) document.getElementById('ach').innerHTML = s.achieved.map(a => `<div class="ach"><b>${a.title}</b><span>${a.line}</span></div>`).join('');
+    document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
+  } catch (e) { document.getElementById('upd').textContent = 'reconnecting…'; }
+}
+tick(); setInterval(tick, location.hostname.endsWith('vercel.app') ? 60000 : 5000);
+</script>
+</body>
+</html>
