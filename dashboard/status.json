@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T09:19:54.127Z",
- "summary": "Milestone 6: two designs passed practice screens. Discovery was still speeding up at 4x the usual run length, on 16 of 16 practice worlds each. Outside review next.",
+ "updated": "2026-11-30T09:35:59.432Z",
+ "summary": "Milestone 6: design I passed review and its 48-world practice stage. The one fresh test is running now.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,23 +9,23 @@
   },
   {
    "label": "This stage: no fade on long runs",
-   "pct": 30,
-   "note": "both designs passed practice screens; outside review next"
+   "pct": 80,
+   "note": "registered; practice stage passed 48/48"
   },
   {
    "label": "Still speeding up at 4x run length",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 100,
+   "note": "practice: 48 of 48 worlds still speeding up at 4x length"
   },
   {
    "label": "Proven necessary (controls)",
-   "pct": 0,
-   "note": "not tested yet"
+   "pct": 100,
+   "note": "practice: every control weaker on 48 of 48"
   },
   {
    "label": "Current run",
-   "pct": 0,
-   "note": "adversarial review"
+   "pct": 50,
+   "note": "fresh final running"
   }
  ],
  "popTitle": "Last passed: the almanac (discoveries per world, 48 fresh worlds)",
