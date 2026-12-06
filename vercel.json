@@ -6,6 +6,10 @@
   "rewrites": [
     {
       "source": "/",
+      "destination": "/dist/microverse.html"
+    },
+    {
+      "source": "/status",
       "destination": "/dist/status.html"
     },
     {
