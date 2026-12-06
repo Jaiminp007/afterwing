@@ -36,27 +36,23 @@
   aside h2 { margin-bottom: 12px; }
   .ach { margin: 0 0 12px; padding-left: 10px; border-left: 3px solid #81b29a; }
   .ach b { display: block; font-size: 13px; font-weight: 700; }
+  .rigor { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .rigor li { margin-bottom: 4px; }
   .ach span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
-  /* Desktop: everything fits on one screen, no scrolling. */
+  /* Desktop: roomier spacing, block centred vertically, still one screen. */
   @media (min-width: 1101px) {
-    main { margin-top: 64px; max-width: 460px; }
-    header { top: 22px; }
-    aside { top: 64px; }
-    .bar { margin-bottom: 11px; }
-    .row { margin-bottom: 4px; }
-    .note { margin-top: 2px; font-size: 11.5px; }
-    .summary { margin-top: 16px; padding-top: 12px; font-size: 14px; }
-    section { margin-top: 14px; }
-    h2 { margin-bottom: 4px; }
-    td { padding: 2px 0; font-size: 12.5px; }
-    footer { margin-top: 10px; }
-    .ach { margin-bottom: 9px; }
-    .ach span { font-size: 11.5px; }
+    main { margin-top: max(90px, calc((100vh - 860px) / 2)); }
+    aside { top: max(90px, calc((100vh - 860px) / 2)); }
+    .bar { margin-bottom: 20px; }
+    .row { margin-bottom: 7px; }
+    .note { margin-top: 5px; }
+    .summary { margin-top: 26px; padding-top: 20px; }
+    section { margin-top: 24px; }
+    td { padding: 5px 0; }
+    .ach { margin-bottom: 15px; }
   }
-  @media (min-width: 1101px) and (max-height: 820px) {
-    main { margin-top: 40px; }
-    .note { display: none; }
-    .bar { margin-bottom: 8px; }
+  @media (min-width: 1101px) and (max-height: 860px) {
+    .bar { margin-bottom: 13px; } .summary { margin-top: 18px; padding-top: 14px; } section { margin-top: 16px; } td { padding: 3px 0; } .ach { margin-bottom: 10px; }
   }
   @media (max-width: 1100px) {
     header { position: static; max-width: 440px; margin: 0 auto; padding: 22px 56px 0 16px; }
@@ -90,30 +86,36 @@
 <a class="gh" href="https://github.com/Jaiminp007/afterwing" target="_blank" rel="noopener" aria-label="GitHub repository">
   <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
 </a>
-<aside><h2>What we've achieved</h2><div id="ach"></div></aside>
+<aside><h2>Scoreboard</h2><div id="ach"></div><h2 style="margin-top:18px">How results are earned</h2><ul id="rigor" class="rigor"></ul></aside>
 <main>
   <div id="bars"></div>
   <p class="summary" id="summary"></p>
   <section><h2 id="popTitle">Population (flies alive, current test)</h2><table id="pop"></table></section>
   <footer id="upd"></footer>
 </main>
+<script id="seed" type="application/json">{"updated": "2026-11-30T18:44:25.303Z", "summary": "Round 1 of the full RSI test: NOT SHOWN (passed at home, failed in blind worlds). Round 2 is registered with the same bar and new seeds. The diagnosis: in the blind worlds, rules drifted faster than the flies could re-learn them. The new design must learn to re-learn faster in any world, then face 3 new blind worlds.", "bars": [{"label": "Journey to full RSI", "pct": 80, "note": "round 1 not shown; round 2 started"}, {"label": "Round 2: design", "pct": 5, "note": "bar re-registered unchanged; designing faster re-learning"}, {"label": "Part 1: no fade at home", "pct": 0, "note": "round 2 not run yet"}, {"label": "Part 2: learning beats volume", "pct": 0, "note": "round 2 not run yet"}, {"label": "Part 3: 2 of 3 blind worlds", "pct": 0, "note": "round 2 not run yet (round 1: 0 of 2 decided)"}], "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)", "population": {"Full system": 2.61, "Equal-volume feed": 0.98, "Blind feed": 0.97, "No learning": 0.94, "Wiped notebooks": 0.97, "No inheritance": 0.97}, "achieved": [{"title": "1. Learning to learn — Done", "line": "Flies that tune their own learning beat flies with fixed learning."}, {"title": "2. Improving the improver — Done (narrow)", "line": "Works in its own world and in 1 of 3 outside worlds."}, {"title": "3. A third level — Partly", "line": "Passed in the world it was built for, not in outside worlds. (The strictest version is mathematically impossible.)"}, {"title": "4. Self-building hive — Done", "line": "Each generation gets further, faster, on 48 of 48 fresh worlds, but the speed-up comes from more flies."}, {"title": "5. Better methods, fixed population — Done (narrow)", "line": "Laws found faster as laws pile up, beating a fixed-rate learner on 48 of 48 fresh worlds. The learning rule itself never changes."}, {"title": "Side test: learning rule improves itself — Proven impossible", "line": "A fixed rule reading the same history matched the flies exactly (same limit as the strict third level)."}, {"title": "6. No fade on long runs — Done (to 4x length)", "line": "Still speeding up at 4x the usual run length on 48 of 48 fresh worlds. Cannot go on forever: a fixed population has a top speed."}, {"title": "7. Blind universes — Not shown (0 of 2)", "line": "In outsiders’ worlds the flies still beat every control, but the speed-up was too small and small worlds ran out."}, {"title": "Full RSI (combined test) — Not shown", "line": "Passed at home on 48 fresh seeds, beating learners that ignore right and wrong, but failed in 2 of 3 blind worlds."}], "rigor": ["Every claim is written down before it is measured.", "Each final runs once, on fresh worlds, and is never rerun.", "Controls must fail on their own, not just score lower.", "Outside AI reviewers attack each design before it is frozen.", "Failures are published next to the wins."]}</script>
 <script>
 const colors = ['#e07a5f', '#3d85c6', '#81b29a', '#f2b134', '#9b6fd1'];
 const fmt = v => v == null ? '—' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : v;
+function render(s) {
+  document.getElementById('bars').innerHTML = s.bars.map((b, i) => `
+    <div class="bar"><div class="row"><b>${b.label}</b><span>${b.pct}%</span></div>
+    <div class="track"><div class="fill" style="width:${b.pct}%;background:${colors[i % colors.length]}"></div></div>
+    <div class="note">${b.note}</div></div>`).join('');
+  document.getElementById('summary').textContent = s.summary;
+  if (s.popTitle) document.getElementById('popTitle').textContent = s.popTitle;
+  document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
+  if (s.rigor) document.getElementById('rigor').innerHTML = s.rigor.map(r => `<li>${r}</li>`).join('');
+  if (s.achieved) document.getElementById('ach').innerHTML = s.achieved.map(a => `<div class="ach"><b>${a.title}</b><span>${a.line}</span></div>`).join('');
+  document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
+}
+// Built-in snapshot so the page is never blank, then refresh from same-origin, then GitHub, with timeouts.
+try { const seed = document.getElementById('seed'); if (seed && seed.textContent.trim()) render(JSON.parse(seed.textContent)); } catch (e) {}
+async function getJSON(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { const r = await fetch(url, { cache: 'no-store', signal: c.signal }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } }
 async function tick() {
-  try {
-    const src = location.hostname.endsWith('vercel.app') ? 'https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now() : '/status.json';
-    const s = await (await fetch(src, { cache: 'no-store' })).json();
-    document.getElementById('bars').innerHTML = s.bars.map((b, i) => `
-      <div class="bar"><div class="row"><b>${b.label}</b><span>${b.pct}%</span></div>
-      <div class="track"><div class="fill" style="width:${b.pct}%;background:${colors[i % colors.length]}"></div></div>
-      <div class="note">${b.note}</div></div>`).join('');
-    document.getElementById('summary').textContent = s.summary;
-    if (s.popTitle) document.getElementById('popTitle').textContent = s.popTitle;
-    document.getElementById('pop').innerHTML = Object.entries(s.population).map(([k, v]) => `<tr><td>${k}</td><td>${fmt(v)}</td></tr>`).join('');
-    if (s.achieved) document.getElementById('ach').innerHTML = s.achieved.map(a => `<div class="ach"><b>${a.title}</b><span>${a.line}</span></div>`).join('');
-    document.getElementById('upd').textContent = 'updated ' + new Date(s.updated).toLocaleTimeString();
-  } catch (e) { document.getElementById('upd').textContent = 'reconnecting…'; }
+  const remote = location.hostname.endsWith('vercel.app');
+  const urls = remote ? ['https://raw.githubusercontent.com/Jaiminp007/afterwing/l3-continue/dashboard/status.json?t=' + Date.now(), '/status.json?t=' + Date.now()] : ['/status.json'];
+  for (const u of urls) { try { render(await getJSON(u)); return; } catch (e) {} }
 }
 tick(); setInterval(tick, location.hostname.endsWith('vercel.app') ? 60000 : 5000);
 </script>
