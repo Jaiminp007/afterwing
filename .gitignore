@@ -18,3 +18,4 @@ evidence/challenge-release/*world.json
 /evidence/
 /handoff/runtime-snapshot/
 /.vercel/
+.vercel

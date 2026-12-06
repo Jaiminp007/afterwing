@@ -129,10 +129,12 @@ input[type=number]{width:100px;font-family:var(--mono)}
 .about-col h3,.ladder-h{margin:0 0 10px;font:600 17px var(--sans)}
 .about-col p{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
 .ladder-h{margin:72px 0 18px 96px}
-.ladder{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 0 96px;padding:0}
+.ladder{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 0 0 96px;padding:0}
 .ladder li{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 24px 0 0;font-size:14px;line-height:1.45}
 .ladder li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sage)}
 .ladder li.no::before{background:repeating-linear-gradient(90deg,var(--rule-2) 0 5px,transparent 5px 10px)}
+.ladder li.part::before{background:linear-gradient(90deg,var(--sage) 0 50%,transparent 50%),repeating-linear-gradient(90deg,var(--rule-2) 0 5px,transparent 5px 10px)}
+.ladder li.part .ls{color:var(--terra)}
 .ladder li.on::before{background:var(--tan)}
 .ladder b{font:500 12px var(--mono);color:var(--muted)}
 .ladder li.on b{color:var(--terra)}
@@ -505,7 +507,8 @@ td.vs{font-weight:400;color:var(--ink-2);padding-left:14px}
       <li data-rung="L0"><b>L0</b><span class="lt">Lifetime learning</span><span class="ld">A fly gets better at telling food from poison during its own life.</span><span class="ls">Shown</span></li>
       <li data-rung="L1"><b>L1</b><span class="lt">Program revision</span><span class="ld">Lineages add and drop the features their learning uses, from their own evidence.</span><span class="ls">Shown</span></li>
       <li data-rung="L2"><b>L2</b><span class="lt">Reviser tuning</span><span class="ld">Flies retune the settings of the thing that revises them, from a perfect reading of the current brain-cost price.</span><span class="ls">Shown</span></li>
-      <li data-rung="L3" class="no"><b>L3</b><span class="lt">Compounding</span><span class="ld">Each level makes the next pay off more, at least 1.5×. Eight designs and screens tried; none cleared the bar.</span><span class="ls">Not shown</span></li>
+      <li data-rung="L3" class="part"><b>L3</b><span class="lt">Compounding</span><span class="ld">An inherited search prior makes self-revision pay 2.01× as much as the best fixed search (bar: 1.5×), on 48 fresh worlds. Shown in a purpose-built world and in 1 of 3 worlds written blind by outsiders; not in the default world on this page.</span><span class="ls">Shown, narrowly</span></li>
+      <li data-rung="L4" class="part"><b>L4</b><span class="lt">Improving the improver</span><span class="ld">An inherited frame makes L2's learning pay 2.58× as much as the best plain L2, on 48 fresh worlds. Only in its purpose-built world (0 of 2 blind worlds), and a flat learner still does better.</span><span class="ls">Shown in one world</span></li>
     </ol>
     <p class="about-scope">This is bounded self-improvement in a hand-built world, not open-ended intelligence, and the flies are not models of real insects. Richer minds, larger worlds and societies remain the long-term direction, not something this code has shown.</p>
   </div>
@@ -592,7 +595,7 @@ td.vs{font-weight:400;color:var(--ink-2);padding-left:14px}
       <article class="here">
         <span class="k">1 · this page</span>
         <h3>Microverse</h3>
-        <p>A <span class="num">40 × 40</span> browser torus. L0–L2 shown on fresh seeds; L3 compounding not shown.</p>
+        <p>A <span class="num">40 × 40</span> browser torus. L0–L2 shown on fresh seeds here. L3 and L4 were shown in purpose-built worlds (below), not in this one.</p>
         <a class="go" href="#stage">Back to the live world ↑</a>
       </article>
       <article>
@@ -613,7 +616,9 @@ td.vs{font-weight:400;color:var(--ink-2);padding-left:14px}
         <ul class="doclinks" aria-label="Full logs">
           <li><a href="https://github.com/Jaiminp007/fly-ecosystem/blob/main/docs/VISION.md" rel="noopener">docs/VISION.md ↗</a></li>
           <li><a href="https://github.com/Jaiminp007/fly-ecosystem/blob/main/docs/MICROVERSE_LOG.md" rel="noopener">docs/MICROVERSE_LOG.md ↗</a></li>
-          <li><a href="https://github.com/Jaiminp007/fly-ecosystem/blob/main/docs/FLY_RSI_LOG.md" rel="noopener">docs/FLY_RSI_LOG.md ↗</a></li>
+          <li><a href="https://github.com/Jaiminp007/afterwing/blob/l3-continue/docs/FLY_RSI_LOG.md" rel="noopener">docs/FLY_RSI_LOG.md ↗</a></li>
+          <li><a href="https://github.com/Jaiminp007/afterwing/blob/l3-continue/docs/FLY_RSI_GOALS.md" rel="noopener">docs/FLY_RSI_GOALS.md ↗</a></li>
+          <li><a href="/status">Live status ↗</a></li>
           <li><a href="https://github.com/Jaiminp007/fly-ecosystem/blob/main/docs/MALECNS.md" rel="noopener">docs/MALECNS.md ↗</a></li>
           <li><a href="https://github.com/Jaiminp007/fly-ecosystem/blob/main/docs/SPENT_BANKS_RSI.md" rel="noopener">docs/SPENT_BANKS_RSI.md ↗</a></li>
         </ul>
@@ -641,9 +646,33 @@ td.vs{font-weight:400;color:var(--ink-2);padding-left:14px}
             <tr class="sub"><td class="vs">vs no tuning</td><td class="n">+3.16 flies</td><td class="n">48 (43/48)</td><td class="n">p &lt; 0.00001</td></tr>
           </tbody>
           <tbody>
-            <tr><td data-label="Test">Fly-RSI L3</td><td data-label="Comparison">Compounding: level 1 pays ≥ 1.5× more with level 2</td><td colspan="3" data-label="Result">No design cleared pre-registered practice (L3 through L3-IV; best L3 practice ratio <span class="nw">1.44 &lt; 1.5</span>); no final run.</td><td data-label="Status"><span class="st no">not shown</span></td></tr>
+            <tr><td data-label="Test">Fly-RSI L3</td><td data-label="Comparison">Compounding in this world: level 1 pays ≥ 1.5× more with level 2</td><td colspan="3" data-label="Result">No design cleared pre-registered practice (L3 through L3-IV; best practice ratio <span class="nw">1.44 &lt; 1.5</span>); no final run.</td><td data-label="Status"><span class="st no">not shown</span></td></tr>
           </tbody>
         </table>
+        <h3>L3 and L4: purpose-built and blind worlds</h3>
+        <p class="lead">Same rules: registered before testing, one final on fresh seeds, the 1.5× bar never moved. These worlds are separate from the one running above; the blind worlds were written by outside authors who never saw the learner.</p>
+        <table>
+          <thead><tr><th>Test</th><th>Comparison</th><th>Result</th><th>Fresh worlds</th><th>p-value</th><th>Status</th></tr></thead>
+          <tbody class="grp">
+            <tr><td data-label="Test" rowspan="4">L3-V</td><td colspan="4" data-label="Comparison">Inherited proposal prior, purpose-built world. Ratio <span class="n">2.01×</span> (bar 1.5×)</td><td class="st-cell" data-label="Status" rowspan="4"><span class="st pass">shown</span></td></tr>
+            <tr class="sub"><td class="vs">compounding d</td><td class="n">+4.28 flies</td><td class="n">48 (46/48)</td><td class="n">p &lt; 0.00001</td></tr>
+            <tr class="sub"><td class="vs">vs evolution</td><td class="n">+7.91 flies</td><td class="n">48 (48/48)</td><td class="n">p &lt; 0.00001</td></tr>
+            <tr class="sub"><td class="vs">vs sham</td><td class="n">+8.72 flies</td><td class="n">48 (48/48)</td><td class="n">p &lt; 0.00001</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td data-label="Test">L3-X</td><td data-label="Comparison">The frozen L3-V learner in worlds written blind by outsiders</td><td class="n" data-label="Result">1 of 3 pass (ratio 2.71×, d +3.09); 2 fail at practice</td><td class="n" data-label="Fresh worlds">48 (35/48)</td><td class="n" data-label="p-value">&lt; 0.0001</td><td data-label="Status"><span class="st pass">1 of 3</span></td></tr>
+          </tbody>
+          <tbody class="grp">
+            <tr><td data-label="Test" rowspan="3">L4-D2</td><td colspan="4" data-label="Comparison">Inherited frame over L2's learning, purpose-built world. Ratio <span class="n">2.58×</span> (bar 1.5×)</td><td class="st-cell" data-label="Status" rowspan="3"><span class="st pass">shown, L3 standard</span></td></tr>
+            <tr class="sub"><td class="vs">compounding d₄</td><td class="n">+3.31 flies</td><td class="n">48 (43/48)</td><td class="n">p &lt; 0.00001</td></tr>
+            <tr class="sub"><td class="vs">vs best plain L2</td><td class="n">+2.42 flies</td><td class="n">48 (48/48)</td><td class="n">p &lt; 0.00001</td></tr>
+          </tbody>
+          <tbody>
+            <tr><td data-label="Test">L4-X</td><td data-label="Comparison">The frozen L4-D2 learner in worlds written blind by outsiders</td><td colspan="3" data-label="Result">0 of 2 pass; both fail at practice (ratios 1.12× and 0.68×)</td><td data-label="Status"><span class="st no">not shown</span></td></tr>
+            <tr><td data-label="Test">Strict L4</td><td data-label="Comparison">Beat every equally informed flat learner</td><td colspan="3" data-label="Result">Ruled unachievable as specified: a fixed program over the same state can always reproduce the hierarchy.</td><td data-label="Status"><span class="st no">not achievable</span></td></tr>
+          </tbody>
+        </table>
+        <p class="scope">L3 and L4 caveats: both worlds were built so the method had something to find; the update rules are hand-written; inheritance is Lamarckian; designs were chosen after exploratory runs on other seeds. For L4, a flat block Kalman learner beat the hierarchy (102.73 vs 92.22 flies), so the hierarchy helps but is not shown to be necessary. Later milestones (the written hive, no fade on long runs, blind universes, the full RSI test) are tracked on the <a href="/status">status page</a>.</p>
         <h3>Separate tracks in the repository</h3>
         <p class="lead">Different worlds and models. Their numbers do not describe the Microverse.</p>
         <table>
