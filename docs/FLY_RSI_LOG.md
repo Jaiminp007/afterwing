@@ -819,3 +819,15 @@ Banks 978501–978548 and 979401–979448 were never run.
 - **Operational full RSI is NOT SHOWN.** Parts 1 and 2 passed at home (fresh final), and part 3 fails.
 - **What part 3 found.** R's no-fade-plus-learning advantage depends on its home world's drift regime. In both failed blind worlds, FULL's solve rate grew too little: it never reached the required 1.2× speed-up between quarters, and it did not out-grow a constant-rate handout schedule.
 - **Count so far.** The blind count is 0 of 2 decided, with 1 still running; across milestones 6–7 it is 0 of 4 decided.
+
+### Incident: round 1, family 4, stage B aborted (no result)
+
+Family 4's stage B (983901–983948) started at 2026-11-30T18:17Z. A tool time limit and a server restart killed its process after 16 of 48 seeds had printed "done". The result file is empty, with no metrics, no verdict and no completion record, so no outcome was seen. The start record stays in place, and the runner refuses to start the stage again.
+
+**Decision.** It is not rerun.
+- Round 1's verdict (**not shown**) was already fixed by families 3 and 5.
+- Rerunning past the guard would need an amendment for a result that cannot change anything.
+
+Family 4 is reported as **undecided (aborted)**. Round 1's blind count is 0 passes of 2 decided, with 1 aborted.
+
+**Lesson for round 2.** Any stage expected to run longer than about 20 minutes is launched as a detached process that tool time limits cannot stop.
