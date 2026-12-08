@@ -1,0 +1,4 @@
+valid: blind/r-world-4.mjs (development seeds 1 and 2; no simulation)
+valid: blind/r-world-3.mjs (development seeds 1 and 2; no simulation)
+valid: blind/r-world-5.mjs (development seeds 1 and 2; no simulation)
+valid: planet/design-r/toy-ragged.mjs (development seeds 1 and 2; no simulation)

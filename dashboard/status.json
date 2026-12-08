@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T18:44:25.303Z",
- "summary": "Round 1 of the full RSI test: NOT SHOWN (passed at home, failed in blind worlds). Round 2 is registered with the same bar and new seeds. The diagnosis: in the blind worlds, rules drifted faster than the flies could re-learn them. The new design must learn to re-learn faster in any world, then face 3 new blind worlds.",
+ "updated": "2026-12-08T01:04:37.612Z",
+ "summary": "Round 2: the first new design (R2) re-learns faster, but passed in only 3 of 8 practice worlds and in none of the old blind worlds, so it was NOT frozen. The bottleneck is finding new deep sites, not repairing old ones. One more design try is allowed. It must pass at least 6 of 9 practice worlds, including 2 of the 3 old blind worlds, or round 2 stops.",
  "bars": [
   {
    "label": "Journey to full RSI",
@@ -9,8 +9,8 @@
   },
   {
    "label": "Round 2: design",
-   "pct": 5,
-   "note": "bar re-registered unchanged; designing faster re-learning"
+   "pct": 40,
+   "note": "R2 failed generality screen (3/8); trying R3 under a fixed stopping rule"
   },
   {
    "label": "Part 1: no fade at home",

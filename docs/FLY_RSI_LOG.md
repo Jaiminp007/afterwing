@@ -831,3 +831,18 @@ Family 4's stage B (983901–983948) started at 2026-11-30T18:17Z. A tool time l
 Family 4 is reported as **undecided (aborted)**. Round 1's blind count is 0 passes of 2 decided, with 1 aborted.
 
 **Lesson for round 2.** Any stage expected to run longer than about 20 minutes is launched as a detached process that tool time limits cannot stop.
+
+### Full RSI round 2: design R2 explored and NOT frozen
+
+R2 lets each plot learn, from its own history, whether a site's slope tends to survive drift, and then repairs a fit from one label. The same machinery is given to every learning arm. Exploration only, on dev seeds 1–5 and 9301–9364; no registered bank was touched.
+
+**Result.** The full gate passed in 3 of 8 exploration forests: R2 home, estuary and scree. That is 0 of the 3 exposed former blind families. Uniform drift and pilot home failed too. The report is `planet/design-r2/report.md`.
+
+**Diagnosis.**
+- Faster repair does not speed up the acquisition of *new* interior sites. A new site still needs two labels, and labels arrive only when the wind matches its frequency.
+- Family 4 fails (b), the exhaustion bound: the median share of reachable sites that had ever been fitted was 0.68, above the 0.5 limit.
+
+**Decision.**
+- R2 is not frozen, and no blind draw is made for it.
+- **One further design iteration (R3) is allowed, with a stopping rule fixed now.** R3 may be frozen only if one fixed design passes the full gate on exploration seeds in at least 6 of the 9 screened forests, including at least 2 of the 3 exposed former blind families. Otherwise round 2 ends without a freeze, is reported as **not shown (no design reached the generality screen)**, and is returned to the user.
+- The bar, the gate and the banks are unchanged.
