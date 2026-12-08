@@ -846,3 +846,28 @@ R2 lets each plot learn, from its own history, whether a site's slope tends to s
 - R2 is not frozen, and no blind draw is made for it.
 - **One further design iteration (R3) is allowed, with a stopping rule fixed now.** R3 may be frozen only if one fixed design passes the full gate on exploration seeds in at least 6 of the 9 screened forests, including at least 2 of the 3 exposed former blind families. Otherwise round 2 ends without a freeze, is reported as **not shown (no design reached the generality screen)**, and is returned to the user.
 - The bar, the gate and the banks are unchanged.
+
+## Full RSI round 2: design R3 fails the stopping rule. Round 2 is NOT SHOWN, and full RSI is not shown.
+
+R3 adds directed discovery: the lineage chooses which child to read and reserves a paid return reading, and every learning arm gets identical machinery. Exploration only, on 9401–9416; no registered bank was touched.
+
+**Result.**
+- The full gate passed in **0 of 9 forests**, including 0 of the 3 exposed families. The stopping rule required 6 of 9, with 2 of those 3.
+- Part 2 passed in 8 of 9 forests, and part 1 failed in all 9.
+- The failures were mostly structural, not lost growth:
+  - **Band headroom** failed in the non-exposed forests: FULL occupied at least half of all plot-frequency slots.
+  - **Exhaustion (b)** failed in families 3 and 4: the median share of reachable sites that had ever been fitted was 0.855 and 0.618.
+  - **Family 5** also failed on growth.
+- Linear CLOCK still solved more in total on all 144 forest-seeds.
+
+**Verdict.**
+- Per the stopping rule fixed in advance, **round 2 ends NOT SHOWN (no design reached the generality screen)**.
+- No round-2 bank was used, and banks 984201–986848 are unused.
+- Across both rounds, **operational full RSI is not shown**.
+
+**What the rounds found.**
+- **Round 1 (R).** The design compounded only in its home drift regime.
+- **Round 2, R2.** Faster repair did not speed up discovery.
+- **Round 2, R3.** Once discovery was fast enough to keep accelerating in blind worlds, the lineage saturated the finite frequency bands or the reachable forest within 80k ticks, which breaks the bar's no-exhaustion and headroom conditions.
+
+In these ecologies, accelerating improvement and open-ended headroom over 80k ticks were not achieved together by any design tried. No further round is started without an explicit request.

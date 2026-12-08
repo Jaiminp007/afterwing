@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-08T01:04:37.612Z",
- "summary": "Round 2: the first new design (R2) re-learns faster, but passed in only 3 of 8 practice worlds and in none of the old blind worlds, so it was NOT frozen. The bottleneck is finding new deep sites, not repairing old ones. One more design try is allowed. It must pass at least 6 of 9 practice worlds, including 2 of the 3 old blind worlds, or round 2 stops.",
+ "updated": "2026-12-08T01:33:07.369Z",
+ "summary": "Full RSI: NOT SHOWN after two registered rounds. Round 1 passed at home but failed in blind worlds. In round 2, R2 re-learned faster but did not generalize. R3 discovered new sites fast enough to keep speeding up, but it filled the finite worlds before the run ended, which breaks the no-exhaustion rule. It passed 0 of 9 practice worlds, so by the rule fixed in advance, round 2 stops.",
  "bars": [
   {
    "label": "Journey to full RSI",
    "pct": 80,
-   "note": "round 1 not shown; round 2 started"
+   "note": "6 of 7 milestones done; full RSI not shown (2 rounds)"
   },
   {
    "label": "Round 2: design",
-   "pct": 40,
-   "note": "R2 failed generality screen (3/8); trying R3 under a fixed stopping rule"
+   "pct": 100,
+   "note": "R2 3/8, R3 0/9 practice worlds: stopping rule hit"
   },
   {
    "label": "Part 1: no fade at home",
-   "pct": 0,
-   "note": "round 2 not run yet"
+   "pct": 100,
+   "note": "round 1: PASSED"
   },
   {
    "label": "Part 2: learning beats volume",
-   "pct": 0,
-   "note": "round 2 not run yet"
+   "pct": 100,
+   "note": "round 1: PASSED"
   },
   {
    "label": "Part 3: 2 of 3 blind worlds",
    "pct": 0,
-   "note": "round 2 not run yet (round 1: 0 of 2 decided)"
+   "note": "FAILED (round 1: 0 of 2 decided, 1 aborted); round 2 never reached blind draws"
   }
  ],
  "popTitle": "Last passed: tube forest (solves per tick in the last quarter, 48 fresh worlds)",
@@ -71,8 +71,8 @@
    "line": "In outsiders’ worlds the flies still beat every control, but the speed-up was too small and small worlds ran out."
   },
   {
-   "title": "Full RSI (combined test) — Not shown",
-   "line": "Passed at home on 48 fresh seeds, beating learners that ignore right and wrong, but failed in 2 of 3 blind worlds."
+   "title": "Full RSI (combined test) — Not shown (2 rounds)",
+   "line": "Passed at home, but no design both kept accelerating and stayed within the limits of worlds it was not built for."
   }
  ]
 }

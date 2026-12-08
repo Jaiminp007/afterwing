@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-12-08T01:07:30Z	design	Use a single paid return slot and choose outlets by label-observed call and fanout.	A second label for a new site otherwise waits on the parent's wind again.	world.mjs; definitions.md	fixed before screen
+2026-12-08T01:11:19.626Z	screen	Run all 16 seeds including family 4; spread independent seeds across six workers.	Preserve every matched seed without risking a monolithic interrupted stage.	campaign.mjs; screen/	detached run started
+2026-12-08T01:19:13Z	decision	Do not freeze or run a home extension; finish all nine screens without design changes.	Two exposed families violate the every-seed exhaustion bound on the first seed alone.	screen/family3-9401.json.gz; screen/family5-9401.json.gz	qualification impossible
+2026-12-08T01:31:22Z	audit	Use the combined 16-seed bank verdicts, not the singleton-stage verdicts.	The stop counts complete forest gates on paired banks.	screen/banks.json; screen/tables.md	0/9 pass; 0/3 exposed; no extension

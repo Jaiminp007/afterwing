@@ -1,0 +1,4343 @@
+{
+  "qualifies": false,
+  "banks": {
+    "home": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 15,
+              "n": 16,
+              "ties": 0,
+              "tail": "17/65536",
+              "p": 0.0002593994140625,
+              "pass": true
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 9,
+              "n": 16,
+              "ties": 0,
+              "tail": "26333/65536",
+              "p": 0.4018096923828125,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 7,
+              "n": 16,
+              "ties": 0,
+              "tail": "50643/65536",
+              "p": 0.7727508544921875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 15,
+              "n": 16,
+              "ties": 0,
+              "tail": "17/65536",
+              "p": 0.0002593994140625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": true,
+        "headroom": false,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "rhome": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 9,
+              "n": 16,
+              "ties": 0,
+              "tail": "26333/65536",
+              "p": 0.4018096923828125,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 8,
+              "n": 16,
+              "ties": 0,
+              "tail": "39203/65536",
+              "p": 0.5981903076171875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 9,
+              "n": 16,
+              "ties": 0,
+              "tail": "26333/65536",
+              "p": 0.4018096923828125,
+              "pass": false
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 9,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": true,
+        "headroom": false,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "estuary": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 3,
+              "n": 16,
+              "ties": 0,
+              "tail": "65399/65536",
+              "p": 0.9979095458984375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 10,
+              "n": 16,
+              "ties": 0,
+              "tail": "14893/65536",
+              "p": 0.2272491455078125,
+              "pass": false
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 3,
+              "n": 16,
+              "ties": 0,
+              "tail": "65399/65536",
+              "p": 0.9979095458984375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 8,
+              "n": 16,
+              "ties": 0,
+              "tail": "39203/65536",
+              "p": 0.5981903076171875,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 8,
+              "n": 16,
+              "ties": 0,
+              "tail": "39203/65536",
+              "p": 0.5981903076171875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 2,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": true,
+        "headroom": false,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "scree": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 4,
+              "n": 16,
+              "ties": 0,
+              "tail": "64839/65536",
+              "p": 0.9893646240234375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 7,
+              "n": 16,
+              "ties": 0,
+              "tail": "50643/65536",
+              "p": 0.7727508544921875,
+              "pass": false
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 6,
+              "n": 16,
+              "ties": 0,
+              "tail": "58651/65536",
+              "p": 0.8949432373046875,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 9,
+              "n": 16,
+              "ties": 0,
+              "tail": "26333/65536",
+              "p": 0.4018096923828125,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 13,
+              "n": 16,
+              "ties": 0,
+              "tail": "697/65536",
+              "p": 0.0106353759765625,
+              "pass": false
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": true,
+        "headroom": false,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "family3": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 3,
+              "n": 16,
+              "ties": 0,
+              "tail": "65399/65536",
+              "p": 0.9979095458984375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 3,
+              "n": 16,
+              "ties": 0,
+              "tail": "65399/65536",
+              "p": 0.9979095458984375,
+              "pass": false
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 7,
+              "n": 16,
+              "ties": 0,
+              "tail": "50643/65536",
+              "p": 0.7727508544921875,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 7,
+              "n": 16,
+              "ties": 0,
+              "tail": "50643/65536",
+              "p": 0.7727508544921875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 12,
+              "n": 16,
+              "ties": 0,
+              "tail": "2517/65536",
+              "p": 0.0384063720703125,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 10,
+              "n": 16,
+              "ties": 0,
+              "tail": "14893/65536",
+              "p": 0.2272491455078125,
+              "pass": false
+            },
+            "allThree": 9,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": false,
+        "headroom": true,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "family4": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 12,
+              "n": 16,
+              "ties": 0,
+              "tail": "2517/65536",
+              "p": 0.0384063720703125,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 3,
+              "n": 16,
+              "ties": 0,
+              "tail": "65399/65536",
+              "p": 0.9979095458984375,
+              "pass": false
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 10,
+              "n": 16,
+              "ties": 0,
+              "tail": "14893/65536",
+              "p": 0.2272491455078125,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 6,
+              "n": 16,
+              "ties": 0,
+              "tail": "58651/65536",
+              "p": 0.8949432373046875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": false,
+        "headroom": true,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "family5": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 9,
+              "n": 16,
+              "ties": 0,
+              "tail": "26333/65536",
+              "p": 0.4018096923828125,
+              "pass": false
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 9,
+              "n": 16,
+              "ties": 0,
+              "tail": "26333/65536",
+              "p": 0.4018096923828125,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 6,
+              "n": 16,
+              "ties": 0,
+              "tail": "58651/65536",
+              "p": 0.8949432373046875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 6,
+              "n": 16,
+              "ties": 0,
+              "tail": "58651/65536",
+              "p": 0.8949432373046875,
+              "pass": false
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 8,
+              "n": 16,
+              "ties": 0,
+              "tail": "39203/65536",
+              "p": 0.5981903076171875,
+              "pass": false
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 3,
+              "n": 16,
+              "ties": 0,
+              "tail": "65399/65536",
+              "p": 0.9979095458984375,
+              "pass": false
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 7,
+              "n": 16,
+              "ties": 0,
+              "tail": "50643/65536",
+              "p": 0.7727508544921875,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 7,
+            "n": 16,
+            "ties": 0,
+            "tail": "50643/65536",
+            "p": 0.7727508544921875,
+            "pass": false
+          },
+          "ALLGRANT": {
+            "wins": 6,
+            "n": 16,
+            "ties": 0,
+            "tail": "58651/65536",
+            "p": 0.8949432373046875,
+            "pass": false
+          },
+          "CLOCK": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 1,
+            "n": 16,
+            "ties": 0,
+            "tail": "65535/65536",
+            "p": 0.9999847412109375,
+            "pass": false
+          },
+          "FROZEN": {
+            "wins": 1,
+            "n": 16,
+            "ties": 0,
+            "tail": "65535/65536",
+            "p": 0.9999847412109375,
+            "pass": false
+          },
+          "WIPE": {
+            "wins": 1,
+            "n": 16,
+            "ties": 0,
+            "tail": "65535/65536",
+            "p": 0.9999847412109375,
+            "pass": false
+          },
+          "NOINHERIT": {
+            "wins": 3,
+            "n": 16,
+            "ties": 0,
+            "tail": "65399/65536",
+            "p": 0.9979095458984375,
+            "pass": false
+          },
+          "VMFEED": {
+            "wins": 1,
+            "n": 16,
+            "ties": 0,
+            "tail": "65535/65536",
+            "p": 0.9999847412109375,
+            "pass": false
+          },
+          "SRCONLY": {
+            "wins": 3,
+            "n": 16,
+            "ties": 0,
+            "tail": "65399/65536",
+            "p": 0.9979095458984375,
+            "pass": false
+          },
+          "ALLGRANT": {
+            "wins": 5,
+            "n": 16,
+            "ties": 0,
+            "tail": "63019/65536",
+            "p": 0.9615936279296875,
+            "pass": false
+          },
+          "CLOCK": {
+            "wins": 2,
+            "n": 16,
+            "ties": 0,
+            "tail": "65519/65536",
+            "p": 0.9997406005859375,
+            "pass": false
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "knowledge": {
+          "wins": 1,
+          "n": 16,
+          "ties": 0,
+          "tail": "65535/65536",
+          "p": 0.9999847412109375,
+          "pass": false
+        },
+        "lateWindow": {
+          "wins": 8,
+          "n": 16,
+          "ties": 0,
+          "tail": "39203/65536",
+          "p": 0.5981903076171875,
+          "pass": false
+        },
+        "a": false,
+        "b": false,
+        "headroom": true,
+        "c": true,
+        "d": false,
+        "e": true,
+        "late": false,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": false,
+        "pass": false
+      }
+    },
+    "uniform": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 5,
+              "n": 16,
+              "ties": 0,
+              "tail": "63019/65536",
+              "p": 0.9615936279296875,
+              "pass": false
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 10,
+              "n": 16,
+              "ties": 0,
+              "tail": "14893/65536",
+              "p": 0.2272491455078125,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 6,
+              "n": 16,
+              "ties": 0,
+              "tail": "58651/65536",
+              "p": 0.8949432373046875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 15,
+              "n": 16,
+              "ties": 0,
+              "tail": "17/65536",
+              "p": 0.0002593994140625,
+              "pass": true
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": true,
+        "headroom": false,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    },
+    "pilot": {
+      "seeds": [
+        9401,
+        9402,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9415,
+        9416
+      ],
+      "verdict": {
+        "own": {
+          "FULL": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "FEED": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 14,
+              "n": 16,
+              "ties": 0,
+              "tail": "137/65536",
+              "p": 0.0020904541015625,
+              "pass": true
+            }
+          },
+          "FROZEN": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 16,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "WIPE": {
+            "order": {
+              "wins": 1,
+              "n": 16,
+              "ties": 0,
+              "tail": "65535/65536",
+              "p": 0.9999847412109375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 10,
+              "n": 16,
+              "ties": 0,
+              "tail": "14893/65536",
+              "p": 0.2272491455078125,
+              "pass": false
+            }
+          },
+          "NOINHERIT": {
+            "order": {
+              "wins": 2,
+              "n": 16,
+              "ties": 0,
+              "tail": "65519/65536",
+              "p": 0.9997406005859375,
+              "pass": false
+            },
+            "factor": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 7,
+              "n": 16,
+              "ties": 0,
+              "tail": "50643/65536",
+              "p": 0.7727508544921875,
+              "pass": false
+            }
+          },
+          "VMFEED": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 6,
+              "n": 16,
+              "ties": 0,
+              "tail": "58651/65536",
+              "p": 0.8949432373046875,
+              "pass": false
+            },
+            "allThree": 6,
+            "passesA": false,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "SRCONLY": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "ALLGRANT": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          },
+          "CLOCK": {
+            "order": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 0,
+            "passesA": false,
+            "Aplus": {
+              "wins": 0,
+              "n": 16,
+              "ties": 0,
+              "tail": "65536/65536",
+              "p": 1,
+              "pass": false
+            }
+          },
+          "CLOCK3": {
+            "order": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "factor": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            },
+            "allThree": 16,
+            "passesA": true,
+            "Aplus": {
+              "wins": 16,
+              "n": 16,
+              "ties": 0,
+              "tail": "1/65536",
+              "p": 0.0000152587890625,
+              "pass": true
+            }
+          }
+        },
+        "paired": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 0,
+            "n": 16,
+            "ties": 0,
+            "tail": "65536/65536",
+            "p": 1,
+            "pass": false
+          }
+        },
+        "pairedA": {
+          "FEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "FROZEN": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "WIPE": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "NOINHERIT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "VMFEED": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "SRCONLY": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "ALLGRANT": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          },
+          "CLOCK3": {
+            "wins": 16,
+            "n": 16,
+            "ties": 0,
+            "tail": "1/65536",
+            "p": 0.0000152587890625,
+            "pass": true
+          }
+        },
+        "knowledge": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "lateWindow": {
+          "wins": 16,
+          "n": 16,
+          "ties": 0,
+          "tail": "1/65536",
+          "p": 0.0000152587890625,
+          "pass": true
+        },
+        "a": true,
+        "b": true,
+        "headroom": false,
+        "c": true,
+        "d": true,
+        "e": true,
+        "late": true,
+        "vmMatched": true,
+        "clockMatched": true,
+        "clock3Matched": true,
+        "integrity": true,
+        "part1": false,
+        "part2": true,
+        "pass": false
+      }
+    }
+  }
+}
