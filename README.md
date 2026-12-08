@@ -8,7 +8,17 @@
 
 Afterwing is an artificial-life research project built to test that question honestly. Its main experiment is the **Microverse**: a closed 40 × 40 world where simulated flies forage, breed and die, while a hidden rule about which food is poison keeps changing under them.
 
-**[Open it live: afterwing.vercel.app](https://afterwing.vercel.app)** · [Run it locally](#run-it) · [What has been shown](#what-has-been-shown) · [Reproduce every number](REPRODUCE.md) · [Read the paper](docs/paper/microverse-bounded-self-improvement.pdf)
+**[Open the Microverse live](https://afterwing.vercel.app/microverse)** · [Live research progress](https://afterwing.vercel.app) · [Run it locally](#run-it) · [What has been shown](#what-has-been-shown) · [Reproduce every number](REPRODUCE.md) · [Read the paper](docs/paper/microverse-bounded-self-improvement.pdf)
+
+## Start here
+
+New to the repo? This is the whole core experiment, in order:
+
+1. **Run it.** `node server.mjs`, then open `/microverse` ([details](#run-it)).
+2. **Read the result.** [The paper](docs/paper/microverse-bounded-self-improvement.pdf), and [what it claims and doesn't](docs/paper/claims.md).
+3. **Follow the reasoning.** The [goals](docs/MICROVERSE_GOALS.md) say what each experiment had to show, and the [Microverse log](docs/MICROVERSE_LOG.md) records what happened. The [Fly-RSI log](docs/FLY_RSI_LOG.md) carries the later self-improvement ladder.
+
+Everything outside `microverse/`, `dist/`, `tests/`, `docs/paper/` and those three logs is supporting material or an earlier track. You can ignore it on a first read (see [Repository](#repository)).
 
 ---
 
@@ -58,8 +68,8 @@ Every goal and its pass bar are written down before testing. Designs are tuned o
 Requires Node.js 22 or newer. There is nothing to install.
 
 ```sh
-git clone https://github.com/Jaiminp007/fly-ecosystem.git
-cd fly-ecosystem
+git clone https://github.com/Jaiminp007/afterwing.git
+cd afterwing
 node server.mjs
 ```
 
@@ -74,14 +84,18 @@ node microverse/run.mjs 101 6000 SELF,FIXED   # one world, headless
 
 | Path | Contents |
 |---|---|
+| **Core** | |
 | `microverse/` | The simulator (`sim.mjs`), lineages (`strains.mjs`) and experiment runners |
 | `dist/` | The browser front end |
 | `tests/` | Test suite |
-| `docs/` | Goals, logs and results for every experiment; [goals](docs/MICROVERSE_GOALS.md), [Microverse log](docs/MICROVERSE_LOG.md), [Fly-RSI log](docs/FLY_RSI_LOG.md) |
+| `docs/paper/` | The paper, its claims and its verification |
+| **Supporting** | |
+| `docs/` | Goals, logs and results for every experiment (most files record individual sub-experiments); [goals](docs/MICROVERSE_GOALS.md), [Microverse log](docs/MICROVERSE_LOG.md), [Fly-RSI log](docs/FLY_RSI_LOG.md) |
 | `docs/img/` | Every figure on this page, rebuilt by `node scripts/figures/build.mjs` |
 | `evidence/` | Raw output of the recorded runs |
 | `handoff/` | Checksummed archives of large run data ([restore](REPRODUCE.md#other-tracks)) |
-| `scripts/` | Runners for the other research tracks |
+| **Earlier tracks (archive)** | |
+| `scripts/` | Runners for the offline-search and earlier research tracks (hundreds of one-off studies) |
 | `connectome/`, `vendor/` | The separate MaleCNS whole-connectome arena |
 | `platform/`, `learning/`, `engine.mjs` | Earlier compact-brain platform and learning experiments |
 
